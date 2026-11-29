@@ -58,17 +58,30 @@ Edit in place. When a decision changes or a test passes, change the mark and the
 
 ## Chapter 2 Background and Related Work ([[02 Background and Related Work]])
 
-Status: not drafted; thesis plan §8 still lists "Draft the related-work outline" as open. Material that exists:
+Outline gathered 2026-11-29 from the existing research notes and the 36 keys in `thesis/literature.bib`. Mark 🟡 = outline only, text not written. Keys marked "title only" were placed from the bib title; their content was not read in this pass and must be read in the original before citing (h_da rule: read every cited source). Thesis plan §8 "Draft the related-work outline" can be ticked once Martyn accepts this outline.
 
-| Topic | Mark | Where the material is |
+| Section (proposed) | Mark | Bib keys and facts already gathered | Source note |
+| --- | --- | --- | --- |
+| 2.1 Imitation learning and VLA policies (GR00T, π0.5) | 🟡 | Policy papers are **not** in the bib yet (Zotero additions pending: ACT, robomimic, Diffusion Policy, Open X-Embodiment, LeRobot; [[Waiting]], Writing). In the bib: ze2024 (3D Diffusion Policy, title only), xie2026 (LieSpline-DP; reviewed in [[2026-11-12 LieSpline-DP review for Dex1-1 on the UR10e]]). Action formats of GR00T N1.7 and openpi: relative actions, state handling | [[2026-11-18 GR00T and pi0.5 action format for handheld data]] |
+| 2.2 Observation space: camera and depth | 🟡 | xue2026 (fisheye camera properties: a lens change collapses policies; wide field of view best evidenced); zhu2024 (Point Cloud Matters: depth helps inconsistently); yuan2025 (DepthVLA, title only); chen2024 (Mirage, title only) | D02 (policy camera), D03 (depth sensing) evidence |
+| 2.3 UMI and its variants | 🟡 | chi2024 (UMI, GoPro SLAM, relative actions, about 6 mm); li2025 (ViTaMIn-B, Quest controllers, latency alignment 20 % to 70 % final-step success); zeng2025 (ActiveUMI, Quest controllers, robot gripper copy, 1–10 % teleop mix); ai2026 (HiFi-UMI, π0.5 on handheld data alone, relative actions, hardware trigger below 40 µs); cheng2026 (TacUMI, Vive Tracker, 540 g, encoder); liu2026 (RDT2, passive replica, Vive Trackers); zhaxizhuoma2025 (FastUMI, T265, nearest-timestamp pairing); wang2026 (UMI-3D, STM32 clock); choi2026 (UMI-FT, iPhone tracking); yin2026 (RAPID, MCAP, ZeroMQ, 25 ms window); xu2025 (DexUMI, delay config at export); nai2026 (humanoid manipulation interface); meza2026 (HandUMI), avdiu2026 (RUMI), kelemen2026 (soft fingers), georgadarellis2026 (gripper design vs demonstration quality), seo2025 (LEGATO), ohkawa2026 (YUBI), yang2026 (VISTA): title only | [[2026-11-18 UMI variants pose tracking and policy actions]]; `docs/research-notes.md` (twelve-system table) |
+| 2.4 Handheld vs teleoperation: the closest prior work | 🟡 | surendran2026 (DM-UMI: handheld and teleop on a Franka, naive mix worse than handheld alone); zeng2025; ai2026; vanc2026 (comparison of kinesthetic, joystick, gesture; title only); zhou2026a (VR vs SpaceMouse; title only). Gap list: no equal-data and equal-time comparison, no workload measure, no sync residual | [[2026-11-02 Research gaps]] |
+| 2.5 VR tracking accuracy | 🟡 | banaszczyk2024 (VR positioning with motion capture and a robot; method reused for the UR10e error budget); hu2024 (Apple vs Meta headset tracking, title only); kuhlmanndecanaviri2023 (SteamVR 2.0 accuracy and occlusion); kulozik2024 (Vive Ultimate Tracker precision); zhao2025 (XRoboToolkit, the input layer) | D04 (pose tracking) evidence; `docs/research-notes.md` "Tracking options" |
+| 2.6 Recording, synchronisation and data formats | 🟡 | li2025, xu2025, chi2024, zhaxizhuoma2025, yin2026 (see 2.3); murooka2026 (RoboManipBaselines, one class per robot, basis of the SwapKit plug design). Outside the bib: UMI, DexUMI and ViTaMIn-B code lines, ethz-asl hand_eye_calibration, Kalibr, MCAP spec, LeRobot docs (marked "not in bib" in the source notes) | [[2026-11-27 Latency sync method comparison]], [[2026-11-23 Robot data formats]], [[2026-11-24 SwapKit modular framework options]] |
+| 2.7 Positioning of this thesis | 🟡 | Contributions list ([[2026-11-24 Contributions and own-work table]]); DM-UMI (surendran2026) as closest work; HandUMI, RUMI and FastUMI as passive-handheld alternatives ([[2026-11-25 Handheld Rethink real gripper vs passive design]]) | as listed |
+
+Not in the bib and needed for 2.x: [[2026-11-27 Sources to add to Zotero]]; DM-UMI (the closest work) is already in the bib as surendran2026.
+
+**Added in the second pass (Daily and Meetings notes, 2026-11-29):**
+
+| Item | Mark | Content and source |
 | --- | --- | --- |
-| UMI and variants (tracking, action format, calibration) | 🟡 research done, text not written | [[2026-11-18 UMI variants pose tracking and policy actions]] (bib), [[2026-11-19 UMI-style recording and training pipelines]] (bib), [[2026-11-02 Handheld trigger survey]] (bib) |
-| Policy action formats for GR00T and π0.5 | 🟡 | [[2026-11-18 GR00T and pi0.5 action format for handheld data]] (bib) |
-| Gaps in published work (no sync-residual reports, no workload measures, sample size) | 🟡 | [[2026-11-02 Research gaps]] (wide); item A5 (no residual sync error reported), A6 (dropouts and episode rejection) |
-| Robot data formats (MCAP, HDF5, LeRobot) | 🟡 | [[2026-11-23 Robot data formats]] (wide) |
-| Latency handling in prior work | 🟡 | [[2026-11-27 Latency sync method comparison]] (wide; code read, not run) |
-| Handheld with swappable tips (HandUMI, RUMI, FastUMI) | 🟡 | [[2026-11-25 Handheld Rethink real gripper vs passive design]] (wide); nothing decided |
-| Sources not yet in the bib | 🟡 | [[2026-11-27 Sources to add to Zotero]]; Zotero additions listed in [[Waiting]], Writing. Thesis text may cite only keys present in `thesis/literature.bib` |
+| Supervisor talk 2026-11-16 | ✅ happened | Supervisor accepted the real Dex1-1 as main path with the printed copy as unlikely fallback; one Jetson at the station approved (Path 2); UR10e first, bimanual only on the H2; station supply for the Dex1-1 (24–64 V, 3.5 A peak) still to be validated with a colleague ([[2026-11-16 Yanmei]], reported by Martyn) |
+| VR-baseline trigger mapping | ✅ reported | The team's VR stack maps the trigger to open/close only (binary), reported by Martyn after the 2026-11-16 talk; the handheld mapping is therefore ours to choose (G2) ([[2026-11-16 Yanmei]]) |
+| Force when a part resists (G9) | 🟡 | `dex1_1_service` has no force limit, so the control program must set it; Unitree's teleop clips the target at ±0.18 rad with kp = 5.0, about 0.9 N·m, about 54 N estimated, unverified ([[2026-11-16 Dex1-1 force limiting on contact]]) |
+| Print findings behind the sleeve | ✅ measured | PETG sleeve v22 passed 20 snap cycles; PLA v21 snap loosened with use; seam tongue prints about 0.35–0.45 mm over CAD, holes about 0.1 mm under; insert hole CAD Ø4.1 prints 3.99 mm; PETG stringing came from wet filament; no brim ([[2026-11-16 PETG plate 1 stringing and snap fit]], [[2026-11-18 Plate 2c fit and sleeve slip diagnosis]], Daily 2026-11-17 and 2026-11-18) |
+| Sleeve slip fix | ✅ measured, computed | Relief band leaves 0.9 mm gap at the adapter boss; one tape layer (0.29–0.30 mm, calipers) stops slip and twist; prototype comfort good, tracking works worn and neck-hung (Martyn's observation; [[D10 Handheld mechanism]]) |
+| Rigid back-half offsets (v24) | ⚪ dropped | 0.2 and 0.3 mm offsets did not snap and broke the groove wall (D10, 2026-11-19) |
 
 ## Chapter 3 Handheld Interface Design ([[03 Handheld Interface Design]])
 
@@ -101,6 +114,15 @@ Status: not drafted; thesis plan §8 still lists "Draft the related-work outline
 | Demo rejection rules | 🟡 | Deliberately undecided until after the Replay Ladder; evidence log [[2026-11-24 Demo rejection rules evidence log]] |
 | Dropped sync ideas | ⚪ | Screen clock, robot sine run, board wave with `delay_xcorr` (archived; [[2026-11-23 RL5 sync test findings]]) |
 
+**Added in the second pass:**
+
+| Item | Mark | Content and source |
+| --- | --- | --- |
+| Link headset to Jetson to SDK | ✅ measured | Station Jetson received 1558 trigger packets in about 52 s, 3 lost (0.19 %), one 0.66 s gap; the SDK returns zeros for about 6.5 s after `init()`; trigger arrives in 8-bit steps (multiples of 1/255) (Daily 2026-11-17, 2026-11-18, 2026-11-25; [[2026-11-17 Station Jetson setup and install plan]]) |
+| Team VR stack facts | ✅ read from code | `servoJ` at 125 Hz, joint limit 0.3 rad/s, TCP 0.174 m along tool0, Robotiq binary open/close over Modbus, closed = 215/255 (read from a ZIP copy on 2026-11-20; the clone pinned at 7e6c754 was made 2026-11-23; whether the ZIP values match what runs at the station is not checked) ([[2026-11-20 Replay Ladder RL1-RL2 setup]]) |
+| Jetson replay performance | ✅ measured | Precompute of take-01 on the Jetson 46.4 s (30 W mode), 11.8 ms per tick; commands identical to fractal-pc (8.9×10⁻¹⁶ rad) ([[2026-11-25 Jetson Move replay install plan]]) |
+| Table layout | 🟡 | One shared start mark plus pick and place outlines on the robot's table (Daily 2026-11-20); start pose HOME_FACE, table 113 mm below the UR base face, pads 345 mm above the table (ruler, RL4 note §7) |
+
 ## Chapter 5 Data Pipeline and Policy Training ([[05 Data Pipeline and Policy Training]])
 
 | Item | Mark | Content and source |
@@ -128,6 +150,14 @@ Plan (`thesis-plan.md` §4): tracking error, sync residual, and replica vs real 
 | Data gaps in recordings | ✅ observed | Gaps of 0.66 s (2026-11-18) and 0.78 s (take-01, 2026-11-23) in pose logs, cause unknown ([[2026-11-23 RL1 replay in MuJoCo first run]]) |
 | Camera on the test rig | ✅ | The flange D435i sees only the 2F-85 fingertips in the bottom ~30 % of its frame, so RL5 images are sync-test data, not vision training data |
 
+**Added in the second pass:**
+
+| Item | Mark | Content and source |
+| --- | --- | --- |
+| Candidate task parts | 🟡 | Task not yet chosen (see below). Parts measured 2026-11-16: zinc-plated steel sleeve 59.70 mm high, outer Ø 27.16 mm, inner Ø 16.42 mm; orange elastomer bushing 60 mm high, outer Ø 52.77 mm, bore not measurable; the sleeve slides in by hand, a loose fit, not a press fit (calipers, Martyn; `msc-thesis/docs/hardware-specs.md`). Open questions asked at the 2026-11-16 talk (real parts or stand-ins, success criterion, tolerance, presentation) were not covered in Martyn's report ([[2026-11-16 Yanmei]]) |
+| Robot availability | ✅ | UR10e free for Martyn without booking (2026-11-19) |
+| GPU access | 🟡 | fractal-pc: one RTX 3080 Ti, 12 GB; the team has a couple of PCs with NVIDIA GPUs; larger PC being asked (openpi LoRA above 22.5 GB; GR00T N1.7 fine-tuning 40 GB+ recommended; Daily 2026-11-19) |
+
 ## Chapter 7 Experimental Design ([[07 Experimental Design]])
 
 | Item | Mark | Content and source |
@@ -142,15 +172,15 @@ Plan (`thesis-plan.md` §4): tracking error, sync residual, and replica vs real 
 
 ## Chapter 8 Results ([[08 Results]])
 
-No thesis results exist yet (training is planned for February). Results of the pipeline checks are listed below in "Replay Ladder evidence" and belong in Chapters 4–6 as method validation, not in the results chapter, unless Martyn decides otherwise.
+No thesis results exist yet (training is planned for February; 80 evaluation rollouts, schedule `thesis-plan.md` §5). Planned tables and figures, all unproduced: success rate per condition with Wilson intervals and Fisher tests; per-stage success; demonstrations per hour, setup time and unusable share; NASA-TLX; cost per successful demonstration; the error-budget figures of Chapter 6. `msc-thesis/analysis/` is empty, so every figure script is still to be written. Results of the pipeline checks are listed below in "Replay Ladder evidence" and belong in Chapters 4–6 as method validation, not in the results chapter, unless Martyn decides otherwise.
 
 ## Chapter 9 Discussion ([[09 Discussion]])
 
-Not gathered. Items already known that the discussion will need: the printed copy vs real gripper trade-off (weight, camera match); the Handheld Rethink outcome; limits of the Replay Ladder (Robotiq stand-in, wrong camera view, no accuracy measured against the room); sample-size power (Chapter 7); AI-use limits ([[2026-11-24 AI use register]]).
+Items already known that the discussion will need (second pass, from the sources above): the printed copy vs real gripper trade-off (weight, camera match); the Handheld Rethink outcome; limits of the Replay Ladder (Robotiq stand-in, wrong camera view, no accuracy measured against the room); sample-size power (Chapter 7); AI-use limits ([[2026-11-24 AI use register]]).
 
 ## Chapter 10 Conclusion and Outlook ([[10 Conclusion and Outlook]])
 
-Not gathered. Stretch goals (bimanual and H2, SwapKit portability test, depth comparison) are future work if not reached; they are dropped if replay with the Dex1-1 does not succeed by mid-January 2027 (`thesis-plan.md` §5).
+Gathered from the plan and roadmap: stretch goals (bimanual and H2, SwapKit portability test, depth comparison) are future work if not reached; they are dropped if replay with the Dex1-1 does not succeed by mid-January 2027 (`thesis-plan.md` §5).
 
 ---
 
@@ -176,7 +206,8 @@ Dated decisions with reason and "revisit if": `msc-thesis/docs/thesis-plan.md` �
 
 ## Not yet gathered
 
-- Chapter 2 text and outline; Chapters 8–10 content (no results yet).
-- Daily notes and meeting notes (`Daily/`, `Meetings/`) were not read for this pass; a second pass can add items only they hold (e.g. supervisor talk 2026-11-16, [[2026-11-16 Yanmei]]).
+- Chapter 2 text (an outline is gathered); Chapters 8–10 hold only plans, since no results exist.
+- Second pass 2026-11-29 read `Meetings/` and the Daily notes of 2026-11-16 to 2026-11-25. Daily notes of 2026-10-23 to 2026-11-13 and 2026-11-26 to 2026-11-30 were not read in full; the 2026-11-03 intern meeting was never held (dropped 2026-11-19) and holds only a question list.
+- Papers in the bib marked "title only" in Chapter 2 were not read in this pass.
 - Experiment records: none exist; the first one should be written when the next real-robot or recorder run is done (copy `msc-thesis/experiments/_template/`).
 - Bill of materials and costs (`proposal.md`, "Bill of materials") for the cost metric.
