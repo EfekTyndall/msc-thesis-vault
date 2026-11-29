@@ -34,14 +34,21 @@ Internal codes and topic names (found 2026-11-24, Repo Cleanup; not caught by th
 - [ ] "Replay Ladder" and RL1–RL3 (replay in MuJoCo, against URSim, on the real UR10e): `software/sim/README.md:8,10,30,53,55,67,69`, `software/sim/ur10e_replay.py:1,15,22`, `software/sim/ur10e_replay_rtde.py:1,4,9,10,48,50,53`, `software/xr/pose_log.py:3`; replace with plain names (e.g. "replay in simulation") or keep (company's choice)
 - [ ] Research-gap codes G1 (trigger value vs travel) and G8 (does pressing a control move the controller): `software/xr/trigger_log.py:1,10,20`
 
+Found 2026-11-29 (weekly audit; step 1 grep on `main` at 3d12de9). Line numbers of the 2026-11-24 items above have moved; current hits are listed here:
+- [ ] Vault decision IDs in code docs: `software/sim/README.md:50` "relative-action choice in the thesis data format (D07 (software and data format))"; `:55` "controller-to-gripper-tip offset (D09 (calibration))"; `:59` "The later recorder writes raw MCAP (D07 (software and data format), 2026-11-23)"; `software/sim/ur10e_replay.py:22` "The controller-to-gripper-tip offset (D09 (calibration)) is not applied"
+- [ ] Replay Ladder codes RL1, RL2, RL4, RL5 (replay in MuJoCo, against URSim, gripper during replay, camera + recorder), new since 2026-11-24: `software/recorder/README.md:1` "# Recorder (RL5: camera + recorder)"; `software/config/rl4_robotiq.json:2` "Replay Ladder RL4 setup" (file name `rl4_robotiq.json` too); `software/sim/README.md:11,18,32,57,71,91` (e.g. `:69` "## RL2: replay against URSim on fractal-pc", `:91` "## RL4: gripper during replay"); `software/sim/fetch_models.sh:4` "for RL4"; `software/sim/ur10e_replay.py:45,67,68,219,245,422,452,462,470` (help texts "RL4 setup file", variable `rl4`, default folder `rl1-synthetic/`); `software/sim/ur10e_replay_rtde.py:1,4,9,10,30,53,55,61,66,67,78,82,85,93,100,105,194,196,211-215` (module alias `rl1`, variable `rl4`); `.gitignore:5` "rl1-synthetic/"
+- [ ] Research-gap code G1 (trigger value vs travel): `software/config/rl4_robotiq.json:20` "To be revisited with G1 (trigger value vs travel)."
+- [ ] Commit subjects with Replay Ladder codes, e.g. 6f02f87 "RL5 recorder: …", 071b957 "RL4: gripper during replay …", 0867f71 "RL2: replay …", 59470b3 "RL1 replay in MuJoCo …" (dropped with a history rewrite or a fresh repository)
+
 Internal values:
 - [ ] `software/xr/trigger_udp.py` usage example: Mac IP `10.36.1.125`; replace with a placeholder
+- [ ] UR10e IP `10.36.11.3` in usage examples: `software/sim/README.md:112,113`, `software/sim/ur10e_replay_rtde.py:39,40`; lab PC name `fractal-pc` in `software/sim/README.md` (5 lines) and `software/sim/ur10e_replay_rtde.py` (2 lines); replace with placeholders or keep (company's choice) (found 2026-11-29)
 - [ ] Personal names in test notes ("Martyn", e.g. `PRINT-TEST-QUEUE.md`, `SLICER-SETTINGS.md`): keep or neutralise (company's choice)
 
 Git history and GitHub:
-- [ ] 43 commits authored by `Claude <noreply@anthropic.com>` and 66 `Co-Authored-By: Claude` lines on `main` (count of 2026-11-22, weekly audit; was 34 and 55 on 2026-11-19; re-count with step 1). The step 1 author grep also matches merge subjects naming `claude/…` branches (68 lines in all)
+- [ ] 51 commits authored by `Claude <noreply@anthropic.com>` and 75 `Co-Authored-By: Claude` lines on `main` (count of 2026-11-29, weekly audit; was 43 and 66 on 2026-11-22, 34 and 55 on 2026-11-19; re-count with step 1). The step 1 author grep also matches merge subjects naming `claude/…` branches (87 lines in all)
 - [ ] Commit messages with vault or thesis references, e.g. 046fe49 "Name the vault decision codes in reference notes", f32681e "(rules carried over from msc-thesis)", 9ed8bb1 "Thesis plan §7: …", 1887328 "(D01 work order)", e15efe4 "assemblies per D01 path" (found 2026-11-22; dropped with a history rewrite or a fresh repository)
-- [ ] PR history: PRs #1–#15 (count of 2026-11-22) came from `claude/…` and similar branches; PR titles and bodies stay on GitHub
+- [ ] PR history: PRs #1–#26 (count of 2026-11-29; #1–#15 on 2026-11-22) came from `claude/…` and similar branches; PR titles and bodies stay on GitHub
 - [ ] Before any history rewrite: regenerate the AI-assisted commit list (`Agent/Live/2026-11-24 AI-assisted commits.csv`) as evidence for the thesis AI register ([[2026-11-24 AI use register]])
 - [ ] Decide: rewrite history (`git filter-repo` for authors and message lines) or hand over a fresh repository with one initial commit. A fresh repository drops both the history and the PR list
 

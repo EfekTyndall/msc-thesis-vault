@@ -58,13 +58,13 @@ Numbered as in the flyer's example 2. Add a prompt when its output enters the th
 
 ## Commit evidence
 
-`2026-11-24 AI-assisted commits.csv` (same folder) lists every non-merge commit on `main` of the three repositories, with date, author, subject and whether it was AI-assisted (author Claude, a `Co-Authored-By: Claude` line or a Claude session link). Count of 2026-11-24:
+`2026-11-24 AI-assisted commits.csv` (same folder) lists every non-merge commit on `main` of the three repositories, with date, author, subject and whether it was AI-assisted (author Claude, a `Co-Authored-By: Claude` line or a Claude session link). Count of 2026-11-29:
 
 | Repository | Commits (no merges) | AI-assisted |
 | --- | --- | --- |
-| msc-thesis | 115 | 108 |
-| msc-thesis-vault | 430 | 324 |
-| dex1-1-handheld | 81 | 69 |
+| msc-thesis | 128 | 119 |
+| msc-thesis-vault | 534 | 418 |
+| dex1-1-handheld | 91 | 77 |
 
 Note: "AI-assisted" means Claude wrote or co-wrote the commit; Martyn's review, tests and decisions are not visible in this count.
 

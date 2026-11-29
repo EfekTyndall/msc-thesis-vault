@@ -1,4 +1,17 @@
 repo,commit,date,author,ai_assisted,subject
+msc-thesis,b6321a0ba3,2026-11-27,Claude,yes,Decision log: sync method (D06 recording and synchronisation)
+msc-thesis,f198821f63,2026-11-27,Claude,yes,docs: add reference-before-building to research rule
+msc-thesis,98e8260b20,2026-11-27,Claude,yes,docs: add reference-before-building rule to project-instructions mirror
+msc-thesis,fb1d2a91db,2026-11-27,Martyn,no,Add new papers
+msc-thesis,52ef58b381,2026-11-26,Claude,yes,"Project instructions copy: add 'Plain version first' rule (Martyn, 2026-11-26)"
+msc-thesis,bd3336e1eb,2026-11-26,Claude,yes,"Decision log: recorder in the team's bag layout without ROS 2 runtime (D07, 26 Nov)"
+msc-thesis,f0dc5fbf87,2026-11-26,Martyn,no,Added HandUMI & UMI papers
+msc-thesis,56c40a6391,2026-11-24,Claude,yes,"thesis-plan §7: SwapKit framework, option A (Martyn, 2026-11-24)"
+msc-thesis,b3a8ae7ed8,2026-11-24,Claude,yes,Repo Cleanup: README start page; baseline note on proposal; Pi option marked superseded; SETUP tidy; CLAUDE.md export line matches D07 relative actions; thesis-plan date
+msc-thesis,634e59edfa,2026-11-24,Claude,yes,"CLAUDE.md: keep vault Agent/Start here.md current when notes are added or replaced (Martyn, 2026-11-24)"
+msc-thesis,1be3a4acfe,2026-11-24,Claude,yes,"Vault Cleanup: new vault Agent/ paths, Start here pointer, deep-research rule"
+msc-thesis,1721181ea0,2026-11-24,Claude,yes,"Thesis plan §8: private Wi-Fi access point item dropped (not needed, Martyn 2026-11-24)"
+msc-thesis,f168e30ba2,2026-11-24,Claude,yes,"CLAUDE.md: rule 11, keep the AI use register and own-work table current (Martyn, 2026-11-24)"
 msc-thesis,87e061bf69,2026-11-24,Claude,yes,thesis-plan: Dec – mid-Jan row uses the CAD tip offset (D09 calibration) instead of hand-eye
 msc-thesis,4b98b227c3,2026-11-23,Martyn,no,"hardware-specs: fractal-pc CPU, RAM, disk and the RL2 installs (2026-11-23)"
 msc-thesis,1bcfb4d345,2026-11-23,Martyn,no,"hardware-specs: UR10e software version, serial number and IP (pendant, 2026-11-23)"
@@ -114,6 +127,110 @@ msc-thesis,fd878ec944,2026-10-23,Martyn,no,Add references from Zotero
 msc-thesis,99150c7f5e,2026-10-23,Martyn Devin Somba,yes,"Update thesis plan: proposal approval, open items, docs master copy"
 msc-thesis,91af3448e4,2026-10-23,Martyn Devin Somba,yes,"Add proposal, research notes and thesis plan as Markdown; drop proposal PDF"
 msc-thesis,3d03fbdf19,2026-10-23,Martyn Devin Somba,yes,"Initial thesis repository: structure, conventions, h_da LaTeX template"
+msc-thesis-vault,faa86a8199,2026-11-27,Claude,yes,"End of day 2026-11-27: daily note, Monday note, Waiting, sources to add to Zotero"
+msc-thesis-vault,ff87ef62a7,2026-11-27,Claude,yes,Start here: note deleted sync artifact pages
+msc-thesis-vault,f914763214,2026-11-27,Claude,yes,"Lock sync method in D06; archive superseded RL5 sync notes; update index, Waiting, roadmap, daily"
+msc-thesis-vault,30d8b20048,2026-11-27,Claude,yes,Add relative-to-PICO sync comparison
+msc-thesis-vault,2af46411b6,2026-11-27,Claude,yes,Add PICO latency search pass 2; fix Warburton citation
+msc-thesis-vault,b9dce67563,2026-11-27,Claude,yes,Add plug-and-play check to latency sync comparison
+msc-thesis-vault,5dc654c29b,2026-11-27,Claude,yes,Add latency sync method comparison note
+msc-thesis-vault,69b2da6fd9,2026-11-27,Claude,yes,"Archive earlier sync explainers and prior-work survey (scrapped by Martyn, fresh start)"
+msc-thesis-vault,181e7512bf,2026-11-27,Martyn,no,vault backup: 2026-11-27 16:02:29
+msc-thesis-vault,84b9dfa565,2026-11-27,Claude,yes,Add Latency in Prior Work explainer
+msc-thesis-vault,3ccba16a8b,2026-11-27,Claude,yes,"Add latency sync prior-work code survey (UMI, DexUMI, ViTaMIn-B, FastUMI)"
+msc-thesis-vault,734ea5e755,2026-11-27,Claude,yes,CLAUDE.md: add reference-before-building to research rule
+msc-thesis-vault,ff5dc1819e,2026-11-27,Claude,yes,"Sync Explainer v2: UMI get_latency code, step-by-step delay_xcorr, interpolation, robot sine run, fixes"
+msc-thesis-vault,d46d69606d,2026-11-27,Claude,yes,"Add Sync Explainer (team diag, UMI, thesis board wave); index and AI use rows"
+msc-thesis-vault,7c74c60405,2026-11-27,Martyn,no,G8: cancel on side grip
+msc-thesis-vault,aa04ff4d6d,2026-11-27,Martyn,no,G8: start/stop follows team double-click A/B
+msc-thesis-vault,8de130b134,2026-11-27,Martyn,no,G8 press test result and start/stop button choice A
+msc-thesis-vault,357506fde3,2026-11-26,Claude,yes,"Day close 2026-11-26: RL5 R1–R4 ticked, open items moved to Friday 2026-11-27, Waiting installs and camera closed, AI register row and P7"
+msc-thesis-vault,1e276b5ce8,2026-11-26,Claude,yes,"Explainer: Why Sync Matters (RL5 camera and recorder): delay bench, real take data, board wave"
+msc-thesis-vault,75ab766045,2026-11-26,Martyn,yes,Test data layout: all Replay Ladder data in msc-thesis/data on the Mac; paths in RL3/RL4/RL5/Jetson notes updated
+msc-thesis-vault,8d0d7d2b65,2026-11-26,Claude,yes,RL5 plan: chart of camera holes in the four Jetson takes
+msc-thesis-vault,1619452a2e,2026-11-26,Claude,yes,"RL5 plan: Jetson camera retest, no mid-take stall in 3 x 60 s"
+msc-thesis-vault,4feff525fb,2026-11-26,Claude,yes,"RL5 plan: camera moved to the station Jetson; R4b results (no offset, no drift, one 2.5 s stall)"
+msc-thesis-vault,5ad0b1d46b,2026-11-26,Claude,yes,"RL5 R4: line fit on take-01, drift about 65 ppm"
+msc-thesis-vault,59a538e707,2026-11-26,Claude,yes,"RL5 R4 passed: 30 fps, no drops, Pi offset drifts ~50 ppm, 11.7 GB/h; per-take line fit proposed"
+msc-thesis-vault,327fed7f88,2026-11-26,Claude,yes,"RL5 plan: agreed order (camera on the Pi first, Jetson webcam path next, D435i plugged back before leaving)"
+msc-thesis-vault,1cc67f9135,2026-11-26,Martyn,no,vault backup: 2026-11-26 11:29:00
+msc-thesis-vault,000b32503c,2026-11-26,Claude,yes,RL5 R1: station Pi clock about 16.3 s behind the Jetson; options for the camera time
+msc-thesis-vault,b78e966e64,2026-11-26,Claude,yes,"RL5 R1: Jetson clock, disk and rosbag2 MCAP plugin present; Pi not reached (no SSH key)"
+msc-thesis-vault,f0b1a5fa5e,2026-11-26,Claude,yes,"CLAUDE.md rule 11: notes and decision replies start with a plain version (worked example, why each part, effect on the comparison) (Martyn, 2026-11-26)"
+msc-thesis-vault,5d93c154a0,2026-11-26,Claude,yes,"D07: recorder writes the team's bag layout (ROS 2 topics and types, CDR) with an own writer, no ROS 2 runtime (Martyn, 2026-11-26)"
+msc-thesis-vault,044c011608,2026-11-26,Claude,yes,"Team bag recorder note: why the shared format matters, CDR vs JSON depends on the team's VR format"
+msc-thesis-vault,47f439087c,2026-11-26,Martyn,no,vault backup: 2026-11-26 09:38:46
+msc-thesis-vault,a0e24f91fd,2026-11-26,Claude,yes,Team bag recorder read (ROS 2 MCAP per episode); RL5 format options; origin of the No ROS 2 rule
+msc-thesis-vault,4f56708acd,2026-11-26,Claude,yes,Red Line roadmap: Graphify trial on dex1-1-handheld after RL5 (Off the path)
+msc-thesis-vault,5c95724a15,2026-11-25,Claude,yes,"End day 2026-11-25: daily note closed, 2026-11-26 = RL5 R1-R2, G2 stage 2 to Waiting, roadmap now RL5, AI register P6"
+msc-thesis-vault,508ddfaf86,2026-11-25,Claude,yes,"RL5 (D435i camera + recorder): plan note, index, roadmap and Waiting rows"
+msc-thesis-vault,3974a08878,2026-11-25,Martyn,yes,Jetson Move passed: real-robot replay from the station Jetson matches fractal-pc
+msc-thesis-vault,ca6068eb89,2026-11-25,Martyn,yes,"Jetson Move: J1-J6 installed, desk comparison identical to fractal-pc"
+msc-thesis-vault,39e377d367,2026-11-25,Martyn,yes,Jetson Move: wording
+msc-thesis-vault,a881552ea5,2026-11-25,Martyn,yes,Jetson Move: use Miniforge (conda) instead of a venv (Martyn)
+msc-thesis-vault,1528b18f38,2026-11-25,Martyn,yes,Jetson Move: team ur_rtde most likely built from source (Martyn)
+msc-thesis-vault,85128e3ffc,2026-11-25,Martyn,yes,Jetson Move: how the team teleop stack reaches the UR10e
+msc-thesis-vault,0e9c1ee75f,2026-11-25,Martyn,yes,"Roadmap: park saved joint targets for replay (Martyn, later)"
+msc-thesis-vault,296525a094,2026-11-25,Martyn,yes,Jetson Move: station Jetson inventory and replay install plan (plan only)
+msc-thesis-vault,225cae8982,2026-11-25,Claude,yes,"D07: MuJoCo as test simulator, end-product simulator deferred (Martyn, 2026-11-25); Waiting item; SwapKit note"
+msc-thesis-vault,8ca47fb68f,2026-11-25,Claude,yes,"SwapKit note: Martyn's picture checked (modes, inputs, plugs), simulation recommendation MuJoCo"
+msc-thesis-vault,dfde757ac1,2026-11-25,Martyn,no,"RL4 results at a glance, explainer From Recording to Robot, rejection evidence rows"
+msc-thesis-vault,298a5b1295,2026-11-25,Martyn,no,RL4 note: hysteresis confirmed on the real UR10e
+msc-thesis-vault,f5ae9b4134,2026-11-25,Martyn,no,RL4 note: trigger hysteresis and simulation gripper plug
+msc-thesis-vault,5a11d17014,2026-11-25,Martyn,yes,RL4 passed 2026-11-25 (Martyn's visual check); roadmap and index updated
+msc-thesis-vault,7c86177303,2026-11-25,Martyn,yes,"RL4: first real run (gripper 8/8 commands in order, 56-63 ms to movement, tracking RMS 6.5 mm)"
+msc-thesis-vault,dfc4913521,2026-11-25,Martyn,yes,RL4: radius 0.22 m for take-01 (Martyn)
+msc-thesis-vault,fa72a0ce81,2026-11-25,Martyn,yes,"RL4: first take simulated; floor check passed, horizontal 201 mm exceeds 150 mm radius"
+msc-thesis-vault,871e2cce73,2026-11-25,Martyn,yes,"RL4: gripper test alone passed (5/5, fractal-pc and Mac)"
+msc-thesis-vault,8cf61bf9ae,2026-11-25,Martyn,yes,"Roadmap: move replay and gripper to the station Jetson after RL4, before RL5 (Martyn, 2026-11-25)"
+msc-thesis-vault,b9624d24c0,2026-11-25,Martyn,yes,RL4: open item simulation gripper plug (same path as the real robot)
+msc-thesis-vault,23b08ea082,2026-11-25,Martyn,yes,RL4: code PR #22 recorded; AI use register row extended
+msc-thesis-vault,5b46d448d3,2026-11-25,Martyn,yes,"RL4 scope: no pick; sim first, then real open/close (Martyn); roadmap updated"
+msc-thesis-vault,077e3320f6,2026-11-25,Martyn,yes,RL4 procedure: HOME_FACE kept as start (Martyn); table-based floor limit
+msc-thesis-vault,722ce9abc3,2026-11-25,Martyn,yes,RL4 procedure: start pose A chosen (pads ~156 mm above table)
+msc-thesis-vault,c4a74068e6,2026-11-25,Martyn,yes,RL4 procedure: jaws horizontal at HOME_FACE (Martyn); photo reading corrected
+msc-thesis-vault,3dea1489a6,2026-11-25,Martyn,yes,"RL4 procedure: linear axis, table 113 mm below base, jaw direction from photos"
+msc-thesis-vault,2f51b8a0ee,2026-11-25,Martyn,yes,"RL4 procedure: measurements at HOME_FACE, fingertip reference 154 mm, table height, lower start option"
+msc-thesis-vault,0c529d5642,2026-11-25,Claude,yes,"HandUMI fallback adaptation plan (Dex1-1 tips, camera options, parts, timeline); Start here, roadmap, Waiting, AI register P5"
+msc-thesis-vault,4ac9e7eafb,2026-11-25,Claude,yes,"Handheld Rethink: openness check of HandUMI (Apache-2.0, open) and RUMI (files not yet online)"
+msc-thesis-vault,933943dffc,2026-11-25,Claude,yes,Handheld Rethink: Martyn's own rationale (simplicity vs modularity) as discussion draft
+msc-thesis-vault,7e1ca6d3eb,2026-11-25,Claude,yes,Handheld Rethink: open items on the Red Line roadmap and in Waiting (all can wait)
+msc-thesis-vault,cd031f8275,2026-11-25,Claude,yes,"Handheld Rethink: research note on real Dex1-1 vs passive swappable-tip handheld (wide search), Start here line, AI register P4"
+msc-thesis-vault,86aff2b82a,2026-11-25,Claude,yes,"Red Line: place Camera View items on the roadmap and in Waiting (all can wait), rule for new findings"
+msc-thesis-vault,de884ecec7,2026-11-25,Claude,yes,"Camera View: embed all images (mount axes, cloud render, Mac spec-vs-calibration render, real D435i frame) and D435i frame findings"
+msc-thesis-vault,aebe846c63,2026-11-25,Claude,yes,"Camera View: add unitree_sim_isaaclab wrist calibration (74x59 deg pinhole, ~90x66 deg undistorted; unverified as Dex1-1), Mac render checked, D435i stream needs no installs"
+msc-thesis-vault,86348f7ae1,2026-11-25,Claude,yes,Contributions table: Dex1-1 camera view scene row
+msc-thesis-vault,62b5a5e906,2026-11-25,Claude,yes,"Camera View: Dex1-1 camera pose from Unitree URDF, first MuJoCo render, D435i frame options; index, AI register row and P3"
+msc-thesis-vault,a825b7bf53,2026-11-24,Claude,yes,"Day close 2026-11-24: daily note filled, open TODOs moved to 2026-11-25 (RL4 at the robot first), AI rules item in Waiting, AI use register RL4 row and P2"
+msc-thesis-vault,09f1995ae3,2026-11-24,Martyn,yes,"RL4 procedure: camera adapter between flange and Robotiq; manual-based fingertip value invalid, measure directly"
+msc-thesis-vault,105465561b,2026-11-24,Martyn,yes,RL4 procedure: jaw direction and fingertip length measured on the robot
+msc-thesis-vault,75ca3da350,2026-11-24,Martyn,yes,RL4 procedure: fingertip references on handheld and robot (Robotiq pad centre from manual/STEP)
+msc-thesis-vault,2d357a6ef7,2026-11-24,Martyn,yes,"CLAUDE.md: state assumptions, compare options, mark checked vs reasoned (Martyn, 2026-11-24)"
+msc-thesis-vault,bf975601c7,2026-11-24,Martyn,yes,RL4 procedure: start pose facing the operator (HOME_FACE) replaces HOME_FWD; turned layout for replay
+msc-thesis-vault,9d96142482,2026-11-24,Martyn,yes,"RL4 procedure: no mirroring; replay in the gripper frame (UMI relative actions), tape-cross check"
+msc-thesis-vault,c237ab4151,2026-11-24,Martyn,yes,RL4 procedure: direction mapping confirmed mirrored in RL3; fix planned
+msc-thesis-vault,e24cbbfed6,2026-11-24,Martyn,yes,"RL4 procedure: HOME_FWD forward-pointing start pose (simulation), direction-mapping question"
+msc-thesis-vault,2235c2d42d,2026-11-24,Martyn,yes,"RL4 procedure: CAD reference choice agreed (PICO model for new parts, sleeve stays on scan)"
+msc-thesis-vault,b8bcdd4298,2026-11-24,Martyn,yes,RL4 procedure: PICO model added to controller-grip; scan vs model in the sleeve region
+msc-thesis-vault,556638bc23,2026-11-24,Martyn,yes,RL4 procedure: PICO tracked point added in controller-grip (Fusion)
+msc-thesis-vault,715defe214,2026-11-24,Martyn,yes,RL4 procedure: PICO pose axes from code; handheld tip offset in the pose frame
+msc-thesis-vault,51081e79f7,2026-11-24,Martyn,yes,"RL4 procedure: tracked point in the handheld assembly, offset to the Dex1-1 pads; axis convention open"
+msc-thesis-vault,f0214e77f7,2026-11-24,Martyn,yes,"RL4 procedure: refined PICO model line-up (0.22 mm median), tracked point located"
+msc-thesis-vault,eff5acd095,2026-11-24,Martyn,yes,RL4 procedure: fix leftover pivot wording
+msc-thesis-vault,cfafbb07b5,2026-11-24,Martyn,yes,"RL4 procedure: drop the pivot test; CAD tip offset, pick result as the check"
+msc-thesis-vault,aeb5ace310,2026-11-24,Martyn,yes,RL4 procedure: Fusion check of the official model fit; tracked point estimate
+msc-thesis-vault,1f66406946,2026-11-24,Martyn,yes,RL4 procedure: official PICO 4U model converted; automatic alignment inconclusive
+msc-thesis-vault,a2d00632f4,2026-11-24,Martyn,yes,RL4 procedure: PICO SDK controller model locates the tracked point
+msc-thesis-vault,c99a701eb4,2026-11-24,Martyn,yes,"RL4 procedure: bare controller, pivot test for the tip offset, pendant TCP and payload"
+msc-thesis-vault,139135fd83,2026-11-24,Martyn,yes,"RL4 (Robotiq pick-and-place) procedure: team driver findings, build list, lab steps"
+msc-thesis-vault,0635843823,2026-11-24,Claude,yes,Own-work table: contribution 5 follows SwapKit option A
+msc-thesis-vault,25dea7f1fe,2026-11-24,Claude,yes,"D07: SwapKit framework, option A (Martyn, 2026-11-24); roadmap, Start here and options note updated"
+msc-thesis-vault,5a623a8f3f,2026-11-24,Claude,yes,Handover: check also catches Replay Ladder (RL) and research-gap (G) codes; known items listed (Repo Cleanup)
+msc-thesis-vault,644f03643f,2026-11-24,Claude,yes,"CLAUDE.md: keep Agent/Start here.md current when notes are added or replaced (Martyn, 2026-11-24)"
+msc-thesis-vault,195afd271a,2026-11-24,Claude,yes,"Vault Cleanup: Agent/ index (Start here), Live/, Explainers/, Archive/; Drafts/ removed"
+msc-thesis-vault,57999fafb4,2026-11-24,Martyn,no,vault backup: 2026-11-24 13:12:13
+msc-thesis-vault,0f8a155ffb,2026-11-24,Claude,yes,"CLAUDE.md: rule 9, keep the AI use register and own-work table current (Martyn, 2026-11-24)"
+msc-thesis-vault,4bdbfa9fb2,2026-11-24,Claude,yes,"AI use register, AI-assisted commit list, contributions and own-work table draft; Handover: keep commit evidence before rewrite"
 msc-thesis-vault,f63fef1135,2026-11-24,Claude,yes,"Research: SwapKit modular framework options (feasibility, prior work, thesis impact)"
 msc-thesis-vault,e3b7781455,2026-11-24,Claude,yes,"Red Line roadmap: workstream order, needs/unlocks, every open item placed with a priority tag; framework placeholder"
 msc-thesis-vault,580e78beaf,2026-11-24,Claude,yes,"Clean-up applied (Martyn OK 2026-11-24): Waiting regrouped by Replay Ladder step (RL5, Export, Dex1-1/RL6, Writing, Only if time allows), duplicates merged, done/moot items closed with reasons; daily TODO trimmed to RL4 + trigger tests + task/GPU; Research Open sections annotated"
@@ -544,6 +661,16 @@ msc-thesis-vault,8c82029ce4,2026-10-23,Martyn,no,vault: 2026-10-23 21:07:27
 msc-thesis-vault,35ac95af0c,2026-10-23,Martyn,no,vault backup: 2026-10-23 21:01:12
 msc-thesis-vault,86c106c5fc,2026-10-23,Martyn Devin Somba,yes,Templates: switch back to Templater syntax
 msc-thesis-vault,48ee03086b,2026-10-23,Martyn Devin Somba,yes,"Initial vault: notes, decisions, templates, CLAUDE.md, record-decision skill"
+dex1-1-handheld,f511c05468,2026-11-27,Claude,yes,recorder: remove delay_xcorr.py (delay method not adopted)
+dex1-1-handheld,e0eeee32f8,2026-11-26,Martyn,no,"sim docs: copy the joint log from the replay computer, not a fixed fractal-pc/Desktop path"
+dex1-1-handheld,2d6019c47b,2026-11-26,Claude,yes,inspect_take: list every hole in the camera stream with its time and frames missing
+dex1-1-handheld,e9575240c8,2026-11-26,Claude,yes,Recorder: camera-only waits 1 s for the camera; drop frames without a kernel timestamp
+dex1-1-handheld,7f2d5046d0,2026-11-26,Claude,yes,Recorder: write the file from its own thread; report long writes and camera gaps
+dex1-1-handheld,e6e52782d8,2026-11-26,Claude,yes,Recorder: local V4L2 camera source and --camera-only takes
+dex1-1-handheld,6f02f87611,2026-11-26,Claude,yes,"RL5 recorder: MCAP takes in the team's bag layout (CDR, no ROS), delay cross-correlation, wall-clock time in the replay log"
+dex1-1-handheld,1dfaa087fb,2026-11-25,Martyn,no,RL4 follow-ups: trigger hysteresis and simulation gripper plug
+dex1-1-handheld,071b957d22,2026-11-25,Martyn,yes,"RL4: gripper during replay (sim first, then real UR10e)"
+dex1-1-handheld,1505686ef1,2026-11-24,Claude,yes,Top-level README and software/xr README; scan README names the grip sleeve; remove empty-folder placeholders
 dex1-1-handheld,e97d2c447f,2026-11-23,Martyn,no,"Replay: progress line while computing, and Ctrl-C that works inside the team IK"
 dex1-1-handheld,31af490d4c,2026-11-23,Martyn,no,"ur10e_replay_rtde.py: allowed-box check before connecting, and --dry-run"
 dex1-1-handheld,fa883e067e,2026-11-23,Martyn,no,view_joint_log.py: play a URSim/robot joint log on the MuJoCo UR10e
