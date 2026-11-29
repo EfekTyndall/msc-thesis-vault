@@ -20,3 +20,4 @@ Each design decision for the handheld with its options and evidence.
 
 
 ## Open points
+- Gathered material (not yet text): [[2026-11-29 Thesis draft gathering]], section "Chapter 3 Handheld Interface Design"

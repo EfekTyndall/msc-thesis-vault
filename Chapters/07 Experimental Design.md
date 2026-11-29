@@ -16,3 +16,4 @@ Task, conditions C1–C4, fairness rules, evaluation protocol and metrics.
 - Conditions C1–C4
 
 ## Open points
+- Gathered material (not yet text): [[2026-11-29 Thesis draft gathering]], section "Chapter 7 Experimental Design"

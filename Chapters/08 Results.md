@@ -16,3 +16,4 @@ Policy performance, collection efficiency and operator effort per condition.
 
 
 ## Open points
+- Gathered material (not yet text): [[2026-11-29 Thesis draft gathering]], section "Chapter 8 Results"

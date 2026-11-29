@@ -1,0 +1,182 @@
+---
+date: 2026-11-29
+tags: [live, thesis-draft, chapters]
+status: living, gathering only; no polished thesis prose
+---
+# Thesis draft: everything so far, by chapter
+
+## Plain version
+
+**What this is.** One working note that collects what has been decided, built and measured so far, sorted by the ten thesis chapters in `Chapters/`. It is a shelf, not a text: each item says what it is, how sure it is, and where the proof lives. Nothing here is written as thesis prose yet.
+
+**Why it is useful.** When a chapter is written (Writing step of the [[2026-11-24 Red Line roadmap]], final text April), the writer opens the chapter's section below, finds every fact with its source, and sees which parts were still moving. Example: for Chapter 4 the section lists the sync method (locked 2026-11-27) next to the fact that its test has not been run, so the text cannot claim a measured sync residual.
+
+**What each mark means.** Designs and tests are still changing, so every item carries one mark:
+
+| Mark | Meaning |
+| --- | --- |
+| 🔒 Locked | Decision recorded in `Decisions/` with status accepted; Martyn can still change it (his call alone) |
+| ✅ Tested | Run on hardware or in simulation and passed; the result is in the linked report |
+| 🟡 Open | Not decided, not run, or run only partly; must be checked before it is written as fact |
+| ⚪ Dropped | Replaced or dropped; kept only so the thesis does not repeat a dead end |
+
+Where a number has no measurement or source behind it in the linked note, it is marked "unverified". Codes always carry a plain name: D06 (recording and synchronisation), D07 (software and data format), D09 (calibration), RL1 (replay in MuJoCo on the Mac), RL2 (replay on URSim, the robot maker's simulator), RL3 (replay on the real UR10e in the air), RL4 (Robotiq open/close during replay), RL5 (D435i camera + recorder), RL6 (swap to the Dex1-1), G1 (trigger value vs travel), G8 (does pressing a button move the controller).
+
+**What it changes for the comparison.** Nothing yet. It only records which parts of the method are already firm enough to describe (the replay pipeline RL1–RL4, the recorder format) and which are not (sync residual, trigger mapping, Dex1-1 data, all of C1–C4 (VR baseline, handheld equal data, handheld equal time, handheld + 10% teleop)).
+
+**Depends on.** Marks were taken from the source notes on 2026-11-29 (read, not re-run). Newer lab results after 2026-11-27 are not included. Checked: every row links its source. Unverified: whether open PRs listed under "Software" have merged since 2026-11-27.
+
+## How this note is kept up to date
+
+Edit in place. When a decision changes or a test passes, change the mark and the link in the same edit and add the date in the row. Chapter hubs in `Chapters/` link here under "Open points". When a chapter's text is written, move its section's items into the hub and archive the section here.
+
+## Source map
+
+| Source | What it holds |
+| --- | --- |
+| `msc-thesis/docs/thesis-plan.md` | Research question, H1–H3, scope, conditions C1–C4, fairness rules, metrics, error budget, schedule, risks, decision log (§7) |
+| `msc-thesis/docs/proposal.md`, `docs/research-notes.md`, `docs/hardware-specs.md` | Design baseline, evidence, part dimensions |
+| `Decisions/D01`–`D10` | One note per design decision (all status accepted on 2026-11-29) |
+| `Agent/Reports/`, `Agent/Research/` | What was done or measured; why options were chosen |
+| [[2026-11-24 Red Line roadmap]], [[Waiting]] | Order of steps; open items |
+| `msc-thesis/experiments/` | Only `_template/` exists; no experiment record has been written yet. Lab results so far are reports in the vault and logs under `msc-thesis/data/` (Mac only, not in Git; index [[2026-11-26 Test data layout]]; `data/DATA.md` has no rows yet) |
+| `msc-thesis/analysis/` | Empty; no thesis figure script exists yet, so no figure below is final |
+| `msc-thesis/thesis/chapters/*.tex` | Skeleton only (about 100–200 bytes each) |
+
+---
+
+## Chapter 1 Introduction ([[01 Introduction]])
+
+| Item | Mark | Content and source |
+| --- | --- | --- |
+| Research question | 🔒 | Handheld vs VR teleoperation data for an industrial pick-and-place task with fine alignment: policy performance, collection efficiency, operator effort, and how much teleop data the handheld can replace (`thesis-plan.md` §1; approved with the proposal 2026-10-19) |
+| Hypotheses H1–H3 | 🔒 | H1 equal operator time, handheld at least as good; H2 equal demonstrations, handheld somewhat weaker; H3 handheld + about 10% teleop closes most of the gap (`thesis-plan.md` §1). H3 should be framed as an open question: the mixing literature is mixed ([[2026-11-02 Research gaps]], summary 3) |
+| Scope | 🔒 | Core: one arm, UR10e, one task, one policy family (π0.5 default). Stretch: H2 humanoid, bimanual (only on the H2), second task. Out: second policy family, RGB vs RGB-D experiment (`thesis-plan.md` §2; D08 (deployment)) |
+| Contributions (draft numbering 1–5) | 🟡 | Draft list with status per contribution: [[2026-11-24 Contributions and own-work table]]. Contribution 1 (the C1–C4 comparison) and 2 (error budget) are planned, not yet measured. Martyn decides the final wording |
+| Novelty framing | 🟡 | No paper in the bib compares handheld and VR teleop at equal demonstrations and equal operator time on one arm; closest is DM-UMI (surendran2026) ([[2026-11-02 Research gaps]], summary 1). The claim must be framed against DM-UMI |
+| Company context | 🟡 | Daimler Truck; supervisor on leave until early 2027 (email only); a company AI-use guideline has not been checked ([[2026-11-24 AI use register]]) |
+
+## Chapter 2 Background and Related Work ([[02 Background and Related Work]])
+
+Status: not drafted; thesis plan §8 still lists "Draft the related-work outline" as open. Material that exists:
+
+| Topic | Mark | Where the material is |
+| --- | --- | --- |
+| UMI and variants (tracking, action format, calibration) | 🟡 research done, text not written | [[2026-11-18 UMI variants pose tracking and policy actions]] (bib), [[2026-11-19 UMI-style recording and training pipelines]] (bib), [[2026-11-02 Handheld trigger survey]] (bib) |
+| Policy action formats for GR00T and π0.5 | 🟡 | [[2026-11-18 GR00T and pi0.5 action format for handheld data]] (bib) |
+| Gaps in published work (no sync-residual reports, no workload measures, sample size) | 🟡 | [[2026-11-02 Research gaps]] (wide); item A5 (no residual sync error reported), A6 (dropouts and episode rejection) |
+| Robot data formats (MCAP, HDF5, LeRobot) | 🟡 | [[2026-11-23 Robot data formats]] (wide) |
+| Latency handling in prior work | 🟡 | [[2026-11-27 Latency sync method comparison]] (wide; code read, not run) |
+| Handheld with swappable tips (HandUMI, RUMI, FastUMI) | 🟡 | [[2026-11-25 Handheld Rethink real gripper vs passive design]] (wide); nothing decided |
+| Sources not yet in the bib | 🟡 | [[2026-11-27 Sources to add to Zotero]]; Zotero additions listed in [[Waiting]], Writing. Thesis text may cite only keys present in `thesis/literature.bib` |
+
+## Chapter 3 Handheld Interface Design ([[03 Handheld Interface Design]])
+
+| Item | Mark | Content and source |
+| --- | --- | --- |
+| Gripper body: the real Dex1-1 is the handheld | 🔒 | D01 (handheld gripper body), 2026-11-16; printed passive copy frozen as documented fallback (frozen state 2026-11-05) |
+| Policy camera: the Dex1-1's own RGB camera, moved between robot and handheld | 🔒 | D02 (policy camera). The Dex1-1 has not been delivered (expected about late Dec 2026 – early Jan 2027, unconfirmed), so this is not yet tested |
+| Depth | 🔒 | D03 (depth sensing): RGB only; RGB vs RGB-D test optional, only if time remains |
+| Pose tracking: PICO 4 Ultra Enterprise controller via XRoboToolkit | 🔒 | D04 (pose tracking); Vive Tracker 3.0 as fallback. Tracking accuracy on the UR10e is not yet measured (planned December) |
+| Gripper width from the Dex1-1's own motor angle | 🔒 | D05 (gripper width sensing). Angle-to-width mapping untested (needs the gripper); ArUco or magnetic encoder only if the printed copy is resumed |
+| Grip: controller as gun-hold grip inside a two-part PETG sleeve; real-adapter rod and two-piece clamp ring to the Dex1-1 | 🔒 design; ✅ prototype printed | D10 (handheld mechanism). Prototype: plate 4 v23 front + plate 1 v22 back + one tape layer; adapter v10 rod with clamp v14 (2026-11-19 to 2026-11-24). Sleeve slip not fully solved ([[2026-11-18 Plate 2c fit and sleeve slip diagnosis]]); M3 inserts pending ([[Waiting]]) |
+| Controller geometry reference | ✅ | Scan fitted to PICO's model within 0.22 mm median, 0.45 mm for 95 % of points; tracked point 5.5 mm below the nearest surface ([[2026-11-24 RL4 Robotiq pick-and-place procedure]], step 0.1) |
+| Weight | 🟡 | Real Dex1-1 path about 846 g incl. controller vs printed copy about 438 g (project memory; source note not re-checked here, unverified). Delivered-gripper weighing pending |
+| Handheld Rethink: real Dex1-1 vs passive swappable-tip handheld | 🟡 | Comparison note is ready; Martyn put it aside until the Replay Ladder is done (2026-11-29). Adapted HandUMI fallback plan: [[2026-11-25 HandUMI fallback adaptation plan]] (nothing ordered) |
+| Trigger to gripper | 🟡 | G1 (trigger value vs travel) not yet run; G2 (trigger-to-gripper mapping): stage 1 binary with hysteresis close ≥ 0.9, open < 0.8 passed on the Robotiq in RL4 (dex1-1-handheld PR #23); stage 2 proportional vs binary waits for the Dex1-1. Test log: [[2026-11-10 PICO trigger test review]]. G9 (force cap on contact) needs gauge tests on the gripper |
+| Camera field of view and occlusion | 🟡 | Unitree page 118×87° vs about 90×66° from a simulator calibration; unverified which applies ([[2026-11-25 Camera View Dex1-1 and D435i field of view]]) |
+
+## Chapter 4 Recording, Synchronisation and Calibration ([[04 Recording, Synchronisation and Calibration]])
+
+| Item | Mark | Content and source |
+| --- | --- | --- |
+| One station computer, one clock | 🔒 | D06 (recording and synchronisation): one Jetson AGX Orin at the UR10e station runs the gripper program, camera, XRoboToolkit and recording (approved by the supervisor 2026-11-16). Target: residual sync error about 10 ms or less. The 500 Hz gripper loop with a real gripper is untested |
+| Sync method | 🔒 locked 2026-11-27; 🟡 not tested | One delay number per device in the versioned calibration file; at export every stream is shifted onto the camera frame times (as UMI, DexUMI, ViTaMIn-B do, code read not run). Camera matched to the PICO pose by rotation at a fixed marker board; gripper delay by UMI's sine test; robot / VR teleop delay a separate topic. Martyn is asking whether the marker-board check is still needed (2026-11-29), so this part may change. Source: [[2026-11-27 Latency sync method comparison]] |
+| No measured PICO controller delay exists in prior work | 🟡 | Deep research 2026-11-27 found none, so the thesis would report the first |
+| Clock facts | ✅ measured | Pi clock about 16.3 s behind the station Jetson; D435i read on the Jetson as a plain V4L2 webcam instead (no offset, no drift): receive − kernel stamp median 32.2–32.5 ms, SD 1.4 ms over three 60 s takes ([[2026-11-25 RL5 camera and recorder plan]], R4b and Retest) |
+| Camera stall | 🟡 | One 2.5 s stall in a 60 s take, none in three further 60 s takes after the writer-thread fix (dex1-1-handheld PR #24); cause not proven; a 10 min take is still to do |
+| Calibration subsystem | 🔒 | D09 (calibration): versioned files; three cadences (per build, after reprint, per session); every dataset records its calibration version |
+| Controller-to-tip transform | 🔒 | D09: fixed offset read from the Fusion CAD assembly (no robot hand-eye); basis TacUMI, RDT2 and the UMI code; revisit if a replay misses grasps from tip offset error |
+| Recording buttons | ✅ | G8 (press test) 2026-11-27: a press moves the pose about 1 mm median (max 2.7 mm), the same size as normal hand motion; start by double-click A, stop B, cancel by side grip (team bindings); cut first and last 2 s of each take (2 s is a proposal, not measured). Trigger and menu button not measured. Recorder code not yet changed to these buttons ([[2026-11-27 G8 press test result]]) |
+| Demo rejection rules | 🟡 | Deliberately undecided until after the Replay Ladder; evidence log [[2026-11-24 Demo rejection rules evidence log]] |
+| Dropped sync ideas | ⚪ | Screen clock, robot sine run, board wave with `delay_xcorr` (archived; [[2026-11-23 RL5 sync test findings]]) |
+
+## Chapter 5 Data Pipeline and Policy Training ([[05 Data Pipeline and Policy Training]])
+
+| Item | Mark | Content and source |
+| --- | --- | --- |
+| Raw recording | 🔒 | D07 (software and data format), 2026-11-23: every stream raw in MCAP with original ns timestamps; alignment offline; export to LeRobot; no HDF5 step. Reason: multi-rate timing, append-only crash safety, alignment can be redone ([[2026-11-23 Robot data formats]]) |
+| Recorder file layout | 🔒 | D07, 2026-11-26: MCAP in the team's VR bag layout (ROS 2 topic names and types, CDR, one file per take), own Python writer, no ROS 2 runtime; robot control stays on `ur_rtde` ([[2026-11-26 Team bag recorder and RL5 format]]) |
+| Recorder implementation | ✅ camera-only tests; 🟡 full take | dex1-1-handheld `software/recorder/` (PR #24): 60 s camera-only takes pass (about 1780 frames per take, 29.8 fps, 161 MB per minute). A recorded handheld take with controller + camera + replay (step R6) has not been done |
+| Action representation | 🔒 | D07, 2026-11-18: end-effector actions relative to the current pose plus absolute gripper width; pose state relative or left out; no per-session room-to-robot-base calibration. Basis: UMI, HiFi-UMI. Whether GR00T N1.7 / openpi train with it is untried ([[2026-11-18 GR00T and pi0.5 action format for handheld data]]) |
+| Export to LeRobot | 🟡 | Not written. Open: one v2.1 export for both models or two outputs; video compression loss ([[Waiting]], Export). Training layout 30 Hz, LeRobot v2 for GR00T (`msc-thesis/CLAUDE.md`) |
+| Policy and training | 🔒 plan; 🟡 resources | π0.5 (openpi) first; 100–300 demonstrations per task and condition; fine-tuning needs a GPU of at least 24 GB (openpi README: more than 22.5 GB for LoRA). fractal-pc has 12 GB; a larger team PC is being asked for ([[2026-11-19 UMI-style recording and training pipelines]]) |
+| Framework "SwapKit" | 🔒 | D07, 2026-11-24, option A: thin framework with three modes (teleoperation, recording, replay), robot / gripper / camera / input as swappable plugs, built inside RL4–RL6; team stack stays an outside dependency at a pinned commit; H2 stays a stretch goal ([[2026-11-24 SwapKit modular framework options]]). Portability test (same episode on two grippers) only in the March buffer |
+| Simulator | 🔒 | MuJoCo for all tests; the end-product simulator is decided near the end |
+| Where recordings live | ✅ | One place on the Mac, `msc-thesis/data/`; lab machines hold only clones ([[2026-11-26 Test data layout]]) |
+
+## Chapter 6 Device Characterisation ([[06 Device Characterisation]])
+
+Plan (`thesis-plan.md` §4): tracking error, sync residual, and replica vs real gripper (only if the printed copy is resumed). None of the three is measured yet. What exists is pipeline evidence that is not an error budget:
+
+| Item | Mark | Content and source |
+| --- | --- | --- |
+| PICO controller pose error at the gripper (controller on the UR10e flange, robot pose as ground truth) | 🟡 planned, December | Method of Banaszczyk et al. (`thesis-plan.md` §4). Not run; RL3 compares robot commands with robot encoders, not the room, so it is **not** a tracking-accuracy measurement |
+| Headset placement (worn vs neck-hung) | 🟡 | A 120 s neck-hung SDK test kept tracking (0.4 % stalled samples, longest 0.27 s); to be measured on the UR10e (D04) |
+| Sync residual | 🟡 | Method locked, test not run (see Chapter 4) |
+| Trigger and press data | ✅ measured, small sample | MuJoCo trigger run 2026-11-09: 425 UDP messages in about 14 s, 0 lost; 90 Hz source rate read from code ([[2026-11-10 PICO trigger test review]]). G8 table in Chapter 4. Data rate in the G8 run was 52–71 rows/s, not 90 (cause not checked) |
+| Data gaps in recordings | ✅ observed | Gaps of 0.66 s (2026-11-18) and 0.78 s (take-01, 2026-11-23) in pose logs, cause unknown ([[2026-11-23 RL1 replay in MuJoCo first run]]) |
+| Camera on the test rig | ✅ | The flange D435i sees only the 2F-85 fingertips in the bottom ~30 % of its frame, so RL5 images are sync-test data, not vision training data |
+
+## Chapter 7 Experimental Design ([[07 Experimental Design]])
+
+| Item | Mark | Content and source |
+| --- | --- | --- |
+| Conditions C1–C4 | 🔒 | C1 VR teleop N demos (baseline), C2 handheld N demos, C3 handheld at the operator time of C1, C4 C3 + about 10% teleop (`thesis-plan.md` §3) |
+| Fairness rules | 🔒 | Same observation space, same start-position grid, same operators with alternated order, same policy and settings, operator time from first start to last end incl. resets (`thesis-plan.md` §3) |
+| Evaluation | 🔒 plan; 🟡 power | 20 rollouts per condition (80 total), Wilson 95% intervals, Fisher's exact test. At 20 vs 20, Fisher detects 50 % vs 80 % with only about 41 % power; keep or change is open ([[2026-11-02 Research gaps]], summary 4) |
+| Metrics | 🔒 | Success rate and per-stage success; demonstrations per hour, setup time, unusable share; NASA-TLX and usability questionnaire; hardware cost and cost per successful demonstration |
+| Task | 🟡 | Not defined: objects, alignment tolerance, start-position grid. The 19 Nov definition was wrong and not restarted ([[2026-11-24 Red Line roadmap]], step 5) |
+| Data collection plan | 🟡 | January, after the mid-January gate; confirm teleop data format, policy family and camera views with the team ([[Waiting]]) |
+| Deployment | 🔒 | D08: validate on the UR10e; H2 only if time remains; demonstrations the robot cannot execute are filtered out |
+
+## Chapter 8 Results ([[08 Results]])
+
+No thesis results exist yet (training is planned for February). Results of the pipeline checks are listed below in "Replay Ladder evidence" and belong in Chapters 4–6 as method validation, not in the results chapter, unless Martyn decides otherwise.
+
+## Chapter 9 Discussion ([[09 Discussion]])
+
+Not gathered. Items already known that the discussion will need: the printed copy vs real gripper trade-off (weight, camera match); the Handheld Rethink outcome; limits of the Replay Ladder (Robotiq stand-in, wrong camera view, no accuracy measured against the room); sample-size power (Chapter 7); AI-use limits ([[2026-11-24 AI use register]]).
+
+## Chapter 10 Conclusion and Outlook ([[10 Conclusion and Outlook]])
+
+Not gathered. Stretch goals (bimanual and H2, SwapKit portability test, depth comparison) are future work if not reached; they are dropped if replay with the Dex1-1 does not succeed by mid-January 2027 (`thesis-plan.md` §5).
+
+---
+
+## Replay Ladder evidence (method validation, gathered)
+
+The Replay Ladder is the interim plan (decided 2026-11-20) while the Dex1-1 and its camera are delayed: the same pipeline rig is built and tested step by step on a replacement gripper and camera, so only the gripper driver and camera change when the Dex1-1 arrives. Placement in the thesis is my assumption: a short "pipeline validation" section in Chapter 5, with the timing results in Chapter 4. Martyn decides. Rationale and hardware: [[2026-11-20 Interim hardware while the Dex1-1 is delayed]]. Explainer of the four replay steps: `Agent/Explainers/2026-11-25 From Recording to Robot.html`.
+
+| Step | Mark | What was done and measured | Source |
+| --- | --- | --- | --- |
+| RL1 (replay in MuJoCo on the Mac) | ✅ passed 2026-11-23 (Martyn's visual check) | Recorded controller path drives the MuJoCo UR10e through the team's inverse kinematics (imported at pinned commit 7e6c754, not copied). Take-01 (43.2 s, 3377 samples, 78 Hz mean): IK error RMS 0.8 mm; sim tracking RMS 6.8 mm, max 66.1 mm from servo lag on a fast move. Team URDF vs MuJoCo model: 0.7 mm mean after a 16.55 mm flange correction. The headset-axis assumptions hold qualitatively, not measured | [[2026-11-23 RL1 replay in MuJoCo first run]] |
+| RL2 (replay on URSim on fractal-pc) | ✅ passed 2026-11-23 | No protective stop; URSim vs MuJoCo tool path per tick RMS 1.8 mm, max 9.5 mm; ends 0.0 mm from target. Fixes: Remote Control must be on in the pendant; joint targets computed before streaming (IK about 20 ms per solve vs 8 ms tick); RTDE frequency set to 125 Hz | [[2026-11-23 RL2 replay against URSim first run]] |
+| RL3 (replay on the real UR10e in the air) | ✅ passed 2026-11-23 (Martyn's visual check) | Take-02 (28.2 s, 8–10 cm slow moves): robot tracking RMS 3.3 mm, max 8.7 mm; robot vs MuJoCo per tick RMS 1.0 mm, max 2.2 mm; highest joint speed 0.15 rad/s; no protective stop. Safety layers: small take, allowed box, 0.3 rad/s limit, dry runs, person at the emergency stop. "Actual TCP" comes from the robot's own encoders, so it shows the robot followed commands, not where the tool was in the room | [[2026-11-23 RL3 real UR10e replay procedure]] |
+| RL4 (Robotiq open/close during replay) | ✅ passed 2026-11-25 | Take with the Dex1-1 dummy (30.4 s). Real UR10e with hysteresis: tracking RMS 6.5 mm, max 21.8 mm; 6 gripper commands each within 40 ms of the simulation; no flicker. Scope narrowed on 2026-11-25: no object picked (moved to RL6). Not covered: collisions other than the table plane, G1 | [[2026-11-24 RL4 Robotiq pick-and-place procedure]] |
+| Jetson Move (replay on the station Jetson) | ✅ passed 2026-11-25 | Same take: tracking RMS 6.49 vs 6.48 mm on fractal-pc; gripper commands within 33 ms | [[2026-11-25 Jetson Move replay install plan]] |
+| RL5 (D435i camera + recorder) | 🟡 in progress, not passed | Done: Jetson and Pi read-only checks, 60 s camera-only takes (Pi path and Jetson path), writer fix, G8 press test. Open: 10 min take, recorder with the G8 button bindings, sync test (plan not yet written; Martyn says when), controller + camera + replay take (R6), then export | [[2026-11-25 RL5 camera and recorder plan]] |
+| RL6 (swap to the Dex1-1) | 🟡 waits for delivery | RS-485 check, delivery check list, G9, G2 stage 2, first real plug swap, pick-and-place; gate mid-January 2027 | [[2026-11-24 Red Line roadmap]] |
+
+Open question for RL5: Martyn asked (2026-11-29) whether the marker-board camera check is still needed because the camera is rigidly fixed relative to the controller pose. The locked method uses that rigidity to avoid knowing the PICO's own delay, but it still has to measure the camera-to-pose time offset; this has to be answered in the sync thread, not here.
+
+## Decision log pointer
+
+Dated decisions with reason and "revisit if": `msc-thesis/docs/thesis-plan.md` §7 (rows up to 2026-11-27). Details: `Decisions/D01`–`D10`. Not copied here to keep one master.
+
+## Not yet gathered
+
+- Chapter 2 text and outline; Chapters 8–10 content (no results yet).
+- Daily notes and meeting notes (`Daily/`, `Meetings/`) were not read for this pass; a second pass can add items only they hold (e.g. supervisor talk 2026-11-16, [[2026-11-16 Yanmei]]).
+- Experiment records: none exist; the first one should be written when the next real-robot or recorder run is done (copy `msc-thesis/experiments/_template/`).
+- Bill of materials and costs (`proposal.md`, "Bill of materials") for the cost metric.

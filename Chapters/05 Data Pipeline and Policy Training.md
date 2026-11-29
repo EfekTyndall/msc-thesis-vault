@@ -16,3 +16,4 @@ Recorder, raw MCAP to LeRobot export, action representation and the training set
 
 
 ## Open points
+- Gathered material (not yet text): [[2026-11-29 Thesis draft gathering]], section "Chapter 5 Data Pipeline and Policy Training"

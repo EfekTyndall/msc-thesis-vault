@@ -16,3 +16,4 @@ Summary; stretch goals (bimanual, H2 deployment) as future work if not reached.
 
 
 ## Open points
+- Gathered material (not yet text): [[2026-11-29 Thesis draft gathering]], section "Chapter 10 Conclusion and Outlook"

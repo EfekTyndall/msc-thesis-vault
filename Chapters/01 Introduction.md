@@ -16,3 +16,4 @@ Industrial robot data collection is costly; a low-cost handheld could replace pa
 
 
 ## Open points
+- Gathered material (not yet text): [[2026-11-29 Thesis draft gathering]], section "Chapter 1 Introduction"

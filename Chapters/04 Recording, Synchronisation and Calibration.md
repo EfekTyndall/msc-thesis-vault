@@ -17,3 +17,4 @@ Station layout, data paths, time synchronisation and the versioned calibration s
 
 
 ## Open points
+- Gathered material (not yet text): [[2026-11-29 Thesis draft gathering]], section "Chapter 4 Recording, Synchronisation and Calibration"

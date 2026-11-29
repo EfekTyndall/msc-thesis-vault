@@ -16,3 +16,4 @@ Imitation learning and VLA policies (GR00T, π0.5), VR teleoperation, UMI and it
 
 
 ## Open points
+- Gathered material (not yet text): [[2026-11-29 Thesis draft gathering]], section "Chapter 2 Background and Related Work"

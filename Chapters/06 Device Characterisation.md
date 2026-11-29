@@ -20,3 +20,4 @@ Error budget of the handheld: tracking error, sync residual, and printed copy vs
 - Replica vs real gripper image match
 
 ## Open points
+- Gathered material (not yet text): [[2026-11-29 Thesis draft gathering]], section "Chapter 6 Device Characterisation"
