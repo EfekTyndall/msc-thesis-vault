@@ -37,6 +37,9 @@ Source tags in the Research list: **bib** = papers in `msc-thesis/thesis/literat
 
 ## By Red Line step
 
+**Off path**
+- [[2026-11-30 Token use review]] (report): why usage burns fast (long threads, measured), ranked edits for Martyn to approve
+
 **Step 1, RL4 (Robotiq open/close during replay), passed 2026-11-25**
 - [[2026-11-24 RL4 Robotiq pick-and-place procedure]] (report): team Robotiq driver (how it connects), what gets built, lab steps
 - [[2026-11-20 Interim hardware while the Dex1-1 is delayed]] (report): why the Replay Ladder exists, interim hardware
