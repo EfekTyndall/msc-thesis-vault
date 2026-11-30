@@ -4,7 +4,7 @@ tags: [live, sync, replay-ladder, rl5, plan]
 ---
 # Sync test plan (camera vs PICO, gripper sine test)
 
-Plan for the sync method locked in [[D06 Recording and synchronisation]] (2026-11-27). **Plan only: no script written, nothing installed, nothing run.** Scripts in section 8 are proposals; they are built only when Martyn says go. Method comparison and prior work: [[2026-11-27 Latency sync method comparison]].
+Plan for the sync method locked in [[D06 Recording and synchronisation]] (2026-11-27). Plan written first; scripts built after Martyn's yes (dependencies OpenCV `aruco` and SciPy approved 2026-11-30): dex1-1-handheld PR #31, `software/sync/`. Desk self-test passes (synthetic data); nothing run on real data or hardware yet. Method comparison and prior work: [[2026-11-27 Latency sync method comparison]].
 
 ## 1. Plain version
 
@@ -91,7 +91,7 @@ G4. Same copy and cleanup steps as T1 step 7.
 |---|---|---|
 | A. Board pose per picture (ChArUco, intrinsics from step 4) | Camera rotation curve | At least 90 % of pictures with 6 or more board corners (my assumption); reprojection error reported |
 | B. Put PICO samples on the Jetson clock (headset stamp plus the straight line fitted to receive minus stamp, as RL5 did for the Pi) | Coarse alignment, within a second | Fit residual under about 5 ms; drift reported (the headset clock is about 596 s off, fine) |
-| C. Rotation speed curves, same smoothing width (about 0.1 s) for both; resample 1 ms; cross-correlate within ±1 s; parabola refine | One offset per take (camera minus PICO) | Self-test (desk) recovers 0.037 s and 0.100 s within 2 ms |
+| C. Rotation speed curves, same smoothing width (0.05 s default) for both; resample 1 ms; cross-correlate within ±1 s; parabola refine | One offset per take (camera minus PICO) | Self-test (desk) recovers 0.037 s and 0.100 s within 2 ms |
 | D. Repeatability | Mean and SD of the 5 takes | **SD at most 5 ms** (same bar as the RL5 plan's R5 row) and mean usable for the 10 ms target; otherwise Revisit-if of D06 (recording and synchronisation) applies: rotation matching cannot reach about 10 ms |
 | E. Start vs steady | Offsets of the burst takes vs continuous takes | Difference at most 10 ms; if larger, a single number is not enough and that is reported as a finding |
 | F. Independent consistency | Same takes with a second estimator (Kalibr-style spline fit or per-segment offsets) | Within 10 ms of step C. There is no outside reference clock; so no "true" value is claimed (limit stated in the thesis) |
@@ -100,7 +100,7 @@ G4. Same copy and cleanup steps as T1 step 7.
 
 **Delay file (proposal, no earlier design exists beyond "versioned delay file" in the RL5 plan and a `/meta` entry for its version).** `software/config/delays-<setup>-vN.json`, one entry per device: `{"camera_d435i": {"camera_minus_pose_s": ..., "sd_s": ..., "n_takes": 5, "method": "rotation matching", "board_distance_m": ..., "date": ..., "code_commit": ...}, "gripper_robotiq": {"reading_delay_s": ..., "sd_s": ..., "method": "UMI sine", ...}}`. Sign rule: the same real moment has stamp `t_cam` on the camera and `t_pose` on the pose; `camera_minus_pose_s = t_cam - t_pose`; export reads the pose at `t_cam - camera_minus_pose_s`. The export step only reads these numbers and knows no device, so the Dex1-1 and another camera plug in by adding their own entry. The recorder's `/meta` stores the delay-file version, every dataset records it next to the calibration version.
 
-## 8. Scripts proposed (not built; Martyn says go)
+## 8. Scripts (built 2026-11-30, PR #31 open; desk-tested on synthetic data only)
 
 All in `dex1-1-handheld` `software/sync/` via pull request, no Claude files; Martyn merges.
 - `board_pose.py`: take file to camera rotation curve (ChArUco, UMI board code).
@@ -108,10 +108,11 @@ All in `dex1-1-handheld` `software/sync/` via pull request, no Claude files; Mar
 - `hand_eye_check.py`: rotation vs CAD (T1b).
 - `gripper_sine.py` plus the UMI `get_latency` function (MIT, credited).
 - Delay-file writer and reader.
-Dependencies to confirm before building (Martyn's yes needed): OpenCV `aruco` (recorder already uses `opencv-python-headless`; whether its version includes `aruco` is unchecked), SciPy (UMI's `get_latency` needs it; not checked on the Jetson), the hand_eye_calibration code (reference only, not installed unless T1b needs its dual quaternion module).
+Dependencies (approved by Martyn 2026-11-30): OpenCV `aruco` (`opencv-python-headless` 5.1 has `cv2.aruco`, checked on the cloud machine; the Jetson's version is unchecked), SciPy (UMI's `get_latency` needs it; not checked on the Jetson), the hand_eye_calibration code (reference only, not installed unless T1b needs its dual quaternion module).
 
 ## 9. Open points and risks
 
+0. Desk finding: with abrupt on/off motion the synthetic offset was off by about 3 ms at 0.1 s smoothing (1.3 ms at 0.05 s), so smoother turning and 0.05 s smoothing are used.
 1. **Gripper vs camera/pose gap (new).** D06 places the gripper "on PICO time". T1 aligns camera and pose with each other without knowing PICO's own delay; T2 aligns the gripper to the Jetson clock. The remaining gripper-vs-pose error is therefore PICO's own delay (plus the command-vs-physical-motion lag inside the T2 number), unmeasured and with no prior measurement (Warburton: 21 to 42 ms on other headsets; unverified for PICO). Option **T3 (recommended to decide after T1 and T2 numbers):** let the camera watch the Robotiq fingers while the sine runs; compare finger position in the picture with the gripper reading, which links gripper to camera and so to pose without PICO's absolute delay. No prior work found for this; reasoned only. Alternative: accept the residual and report it.
 2. T2 measures command to reading, which includes the gripper's own motion lag; for aligning readings with pictures this is an upper bound of the reading delay (UMI uses the same quantity for `gripper_obs_latency`, `umi.yaml` l.5; whether UMI treats it as exact is not checked, its paper appendix not read).
 3. Camera frame stamp is the kernel buffer time; which moment of the exposure it marks is unverified (the T1 number absorbs it).
