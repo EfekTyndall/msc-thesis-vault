@@ -70,6 +70,8 @@ Fix in dex1-1-handheld PR #24 (7f2d504, desk-tested with `--fake` only): the fil
 - Chart of all four takes, drawn from the measured summary numbers: ![[2026-11-26 RL5 Jetson camera holes.png]]
 - Fix e957524, desk-tested only: `--camera-only` waits 1 s before the take, and frames without a kernel timestamp are dropped. With the headset, the camera is already open before the double-click (not checked).
 
+**10 min take, 2026-11-30 (passed).** Recorder eadc143 (dex1-1-handheld main, PR #24 included), `record.py --camera /dev/video4 --camera-only 600`, D435i on the Jetson as V4L2 webcam, Jetson freshly rebooted. `inspect_take.py`: 17 981 frames in 600 s (30.0 Hz), largest gap between frames 36.2 ms (limit 200 ms), no camera hole over 50 ms; receive − source median 32.47 ms (min 31.09, max 48.99). File 1 764 605 531 bytes (about 176 MB per minute). The recorder reported a longest single file write of 4081.5 ms (the writer thread's queue absorbed it; no frame was lost); cause not investigated (unverified: eMMC flush). Copied to Mac `msc-thesis/data/rl5/2026-11-30-10min/take-01.mcap`, sha256 `155e7429bd075122bb8c0e63df9b258fa32a04233c1ae6ecf0699b822ece45d9` (same on Jetson and Mac), then deleted on the Jetson.
+
 ## 2. Where the camera is read: options
 
 | Option | How | For | Against | Precedent |
@@ -137,7 +139,7 @@ RL5 passes when R6 passes. Then step 3 (export to LeRobot) can start on R6 data.
 ## Open
 
 - ~~Martyn's go for the three Jetson packages (R3) and for `mcap` on the Mac (R2).~~ Resolved 2026-11-26: installed on both (see R4, R4b).
-- 10 min camera-only take on the Jetson (Retest above): moved to daily [[2026-11-27]].
+- ~~10 min camera-only take on the Jetson~~ Done 2026-11-30 (see above).
 - Delay method, proposed 2026-11-26, not yet chosen by Martyn: a desk board wave (controller taped to a printed marker, waved at the camera, `delay_xcorr.py`, same method as the team's `diag/analyze_diag.py`) instead of the R5 (sync run) sine motion; plus a table marker at the next ordinary replay for the camera-to-robot delay. Moved to daily [[2026-11-27]].
 - Whether a screen can be plugged into the Jetson (only for the S1 cross-check). In [[Waiting]] (RL5); moot if the board wave is chosen.
 - Whether the 2F-85 can hold the handheld sleeve safely for S3 (look at the robot).
