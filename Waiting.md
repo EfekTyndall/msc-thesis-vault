@@ -45,7 +45,6 @@ Sorted 2026-11-11 (Martyn): before the gripper arrives vs after. Storefront orde
 
 **Before the gripper arrives**
 Inserts expected 23–27 Nov; not arrived on 2026-11-24. Screws collected 2026-11-23; clamp-ring joint screwed 2026-11-24.
-- [ ] M3 heat-set inserts: ruthex set GE-KASTEN-001 (100 × RX-M3x5.7, same dims as the CNC Kitchen M3 × 5.7 picked 2026-11-06, [[2026-11-06 M3 heat-set inserts for the adapter boss]]); ordered 2026-11-11 via the Storefront, delivery 1 day per the Storefront, but not arrived by 2026-11-13, date unknown. On arrival: insert fit and pull-out check on the hole-size coupon (4.0 / 4.1 / 4.2 mm; holes measured 2026-11-17, Ø4.1 chosen for the boss) (`PRINT-TEST-QUEUE.md` §3); iron 10–15 °C above the PETG print temperature, max 300 °C; first insert on the coupon. (since 2026-11-04)
 - [ ] Screwed sleeve-boss joint, once the inserts are here: 2 × M3 × 10 into inserts at the sleeve boss; until then sleeve–rod and rod–base are superglued ([[2026-11-18 Plate 2c fit and sleeve slip diagnosis]]). (since 2026-11-18)
 - [ ] Digital scale: Martyn borrows one from a friend; tells Claude when it is there. Then weigh the controller, the printed parts and (after delivery) the gripper; Fusion masses assume PETG at 100 % infill ([[2026-11-05 D01 real vs copy side-by-side]], [[2026-11-12 Real-path handheld improvement proposals]]). (since 2026-11-11)
 - Ballast for the dummy: spare lab screws and nuts, nothing to buy.
