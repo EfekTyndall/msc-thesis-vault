@@ -124,3 +124,26 @@ Dependencies (approved by Martyn 2026-11-30): OpenCV `aruco` (`opencv-python-hea
 ## 10. Sources
 
 `chi2024`, `furrer2018`, `furgale2013`, `warburton2023`, `li2025`, `xu2025` (all in `literature.bib`). Code read 2026-11-30: UMI (`real-stanford/universal_manipulation_interface`, MIT), `ethz-asl/hand_eye_calibration`, `ethz-asl/kalibr` (default branches, cloned, not run). Not in bib: Robotiq 2F-85 manual (speed limit, to be read in G1), Intel D435 datasheet. Nothing to add to Zotero beyond [[2026-11-27 Sources to add to Zotero]].
+
+## 11. Status 2026-12-01 (T1 first session, stopped for the day)
+
+**Plain version.** T1 (camera vs PICO delay) was set up on the station Jetson and the calibration take passed. One delay take was recorded and failed the quality bar, so it was deleted. No delay number exists yet. Example: take 2 lost the board in about half of the pictures (the wrist turns were too fast or too large), so the camera's turning speed had holes and the two speed curves could not be matched (peak match 0.28, segments disagreeing by hundreds of ms). Tomorrow's takes are slower and smaller, and now have a live check so Martyn sees the board status while recording.
+
+**Passed.**
+- Station Jetson reachable, clone on main (dbe322f), D435i on the Jetson (V4L2 `/dev/video4`, 848 x 480, 30 fps), SciPy 1.15.3 and matplotlib 3.10.9 installed in `~/venvs/xrobotoolkit` (approved by Martyn 2026-12-01). OpenCV 5.1.0 with `aruco` was already there.
+- Board on the whiteboard, 35 mm squares: 28 of 28 corners found at about 0.6 to 0.7 m (live view, Martyn).
+- Calibration take: 37.9 s, camera 30.0 Hz with no hole, controller 89.2 Hz (the plan assumed about 80 Hz; PR #29 saw 79 to 80 Hz; now 89), receive minus source 32.4 ms. Intrinsics from 179 pictures, reprojection RMS 0.15 px (bar: under 1): fx 607.1, fy 609.0, cx 434.5, cy 237.7 at 848 x 480 (factory fx 605.6, fy 604.0 at 640 x 480).
+- Files: `msc-thesis/data/rl5/2026-12-01-t1-sync-calibration/` (calibration take, `intrinsics.json`, md5 b4c6670e…, checked before deleting on the Jetson).
+
+**Failed.** Take 2 (delay take, 49.9 s, files fine): board found (6 or more corners) in **53 %** of the pictures, bar 90 % (section 7 A). Deleted.
+
+**Findings for next time.**
+- The headset drops off the Jetson when taken off or asleep ("device missing" in the recorder log); the first 5 takes Martyn did were not recorded. Keep the headset on and awake; reconnect in the XRoboToolkit app to the Jetson (10.42.0.124 Wi-Fi) if the recorder prints "device missing".
+- The recorder only encodes pictures during a take, so the camera cannot be seen without a helper. `~/t1-record.sh` (Mac) runs the unchanged recorder via `record_preview.py` (helper kept outside the repo, copy at `~/record_preview.py` on the Mac and `~/record_preview.py` on the Jetson) and shows a live page: picture with detected corners, REC time, board-found percentage, controller and camera rates. Not tested with a real take yet.
+- The Jetson clock is wrong by days (shows 27 Nov); it has no network time. This does not matter for T1 (delay by rotation matching, clock offsets cancel) but is worth fixing before datasets are written.
+
+**Left for tomorrow.**
+1. Plug the D435i into the Jetson, make sure the PC Service runs (`cd /opt/apps/roboticsservice && QT_QPA_PLATFORM=offscreen nohup ./runService.sh &`), headset connected to 10.42.0.124.
+2. On the Mac: `~/t1-record.sh` (opens http://localhost:8080 after 8 s; Ctrl-C ends it). Double-click A starts, B stops, side grip cancels.
+3. Delay takes: 3 continuous (slow rocking of the wrist, half the speed of take 2, about ±15°, keep the frame green) and 2 burst takes (1 s turn, 2 s pause); each must show board found at 90 % or more.
+4. Then `board_pose.py pose`, `camera_pose_offset.py` on the Jetson (intrinsics at `~/t1/intrinsics.json`), checks C to F (section 7), copy takes to `msc-thesis/data/`, checksum, delete on the Jetson, D435i back on the Pi, line in `data/DATA.md`.
