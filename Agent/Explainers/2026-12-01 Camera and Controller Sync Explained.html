@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera and Controller Sync Explained</title>
+<style>
+:root{--bg:#f4f5f7;--surface:#fff;--ink:#151a22;--muted:#5b6575;--line:#d7dce4;--cam:#b45f06;--pose:#0b7a6b;--grip:#7a3d8a;--good:#1f7a3a;--bad:#b3261e;--code:#eef0f4}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1217;--surface:#171c24;--ink:#e8ebf0;--muted:#9aa4b3;--line:#2a313c;--cam:#f0a24a;--pose:#3cc6b0;--grip:#d69be8;--good:#6cd08a;--bad:#ff8a80;--code:#1e242e}}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:clamp(28px,6vw,40px);margin:0 0 8px;line-height:1.15}h2{font-size:22px;margin:0 0 10px}
+section{border-top:1px solid var(--line);padding:30px 0;display:flex;flex-direction:column;gap:12px}
+p{margin:0;max-width:68ch}.muted,.cap{color:var(--muted)}.cap{font-size:13px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em;overflow-wrap:anywhere}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:560px;height:auto}
+svg text{fill:var(--ink);font:13px system-ui,sans-serif}svg .m{fill:var(--muted)}svg .b{font-weight:700}
+.box{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.cam{stroke:var(--cam);fill:none;stroke-width:2.5}.pose{stroke:var(--pose);fill:none;stroke-width:2.5}
+.camf{fill:var(--cam)}.posef{fill:var(--pose)}.ln{stroke:var(--muted);stroke-width:1.5;fill:none}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--code)}
+.tag{font-size:12px;color:var(--muted)}
+</style></head><body><div class="wrap">
+<header><div class="tag">EXPLAINER · 2026-12-01 · for Martyn</div>
+<h1>Camera and controller sync, explained</h1>
+<p class="muted">What "calibration" means here, what the delay is, why a checker board and a wrist twist measure it, and how UMI does it. Built only from existing notes and code; no new research. Short facts are cited at the end of each part; anything marked <b>reasoned only</b> is not checked.</p></header>
+
+<section><h2>1. The plain version</h2>
+<p><b>Question:</b> the camera and the PICO controller each report with their own small delay, so a picture and a hand pose with the same time stamp show slightly different moments. <b>Answer:</b> measure that delay once, store it as one number, and shift the pose by that number when exporting training data (decision D06, recording and synchronisation, locked 2026-11-27).</p>
+<p><b>One concrete case.</b> You swing the handheld at a bottle. Say the hand moves at 0.5 m/s (assumed round number) and the camera frame is 45 ms later than the pose it is paired with. The pose then belongs to a hand position about 0.5 × 0.045 = 22 mm away from what the picture shows. The policy learns "this picture → that hand position" with a 22 mm lie built in, in every frame. Measuring the 45 ms once and shifting removes the lie. <i>(arithmetic is reasoned only; the 45 ms is an example, not a measurement)</i></p>
+<p><b>What it changes for the thesis comparison:</b> handheld data becomes time-matched to the roughly 10 ms target, and we can report a measured sync error (gap A5, "no residual sync error reported in prior work"). The VR-teleop side has its own, separate delay topic. Source: <code>Agent/Live/2026-11-30 Sync test plan.md</code> §1.</p></section>
+
+<section><h2>2. Three different things called "calibration"</h2>
+<div class="fig"><svg viewBox="0 0 720 230" role="img" aria-label="Three kinds of calibration">
+<rect class="box" x="10" y="10" width="220" height="205" rx="8"/><rect class="box" x="250" y="10" width="220" height="205" rx="8"/><rect class="box" x="490" y="10" width="220" height="205" rx="8"/>
+<text class="b" x="24" y="35">A. The lens (intrinsics)</text>
+<circle cx="70" cy="95" r="26" fill="none" stroke="var(--cam)" stroke-width="2.5"/><path class="cam" d="M96 95 L190 60 M96 95 L190 130"/>
+<text class="m" x="24" y="160">How the lens bends the view:</text><text class="m" x="24" y="178">zoom and distortion.</text>
+<text x="24" y="203" class="b">From: a 30 s board take</text>
+<text class="b" x="264" y="35">B. Where it sits (mount)</text>
+<rect x="290" y="70" width="90" height="26" fill="none" stroke="var(--pose)" stroke-width="2.5"/><rect x="380" y="62" width="30" height="42" fill="none" stroke="var(--cam)" stroke-width="2.5"/>
+<text class="m" x="264" y="135">Where the camera head is and how</text><text class="m" x="264" y="153">it points, relative to the controller.</text>
+<text x="264" y="178" class="b">From: CAD (rod v16)</text><text class="m" x="264" y="198">checked by T1b (rotation only)</text>
+<text class="b" x="504" y="35">C. When it reports (delay)</text>
+<path class="ln" d="M510 100 H690"/><circle cx="560" cy="100" r="6" class="posef"/><circle cx="640" cy="100" r="6" class="camf"/><path class="ln" d="M560 120 H640"/>
+<text class="m" x="504" y="150">How late each device reports</text><text class="m" x="504" y="168">the same real moment.</text>
+<text x="504" y="193" class="b">From: T1 (camera) and T2 (gripper)</text><text class="m" x="504" y="210">this is what the sync tests measure</text></svg>
+<p class="cap">Our tests measure C (delay). A needs one extra board take (plan §5, "camera intrinsics", option 1). B is taken from CAD and only its rotation is checked by T1b (plan §7). A and B are about <i>space</i>; C is about <i>time</i>. Sources: sync test plan §3, §5, §7.</p></div></section>
+
+<section><h2>3. The delay, drawn</h2>
+<div class="fig"><svg viewBox="0 0 720 200" role="img" aria-label="Timeline with camera and pose delays">
+<path class="ln" d="M20 40 H700"/><text x="20" y="25" class="b">Real moment: the hand is here</text><circle cx="200" cy="40" r="7" fill="var(--ink)"/>
+<text class="m" x="20" y="75">Pose says "now" at</text><path class="pose" d="M200 85 V120"/><circle cx="240" cy="120" r="7" class="posef"/><path class="ln" d="M20 120 H700"/><text x="250" y="124" class="m">(its own delay)</text>
+<text class="m" x="20" y="150">Camera says "now" at</text><circle cx="330" cy="150" r="7" class="camf"/><path class="ln" d="M20 150 H700"/><text x="340" y="154" class="m">(its own, longer delay)</text>
+<path d="M240 172 H330" stroke="var(--bad)" stroke-width="2.5" fill="none"/><text x="250" y="190" fill="var(--bad)" style="fill:var(--bad)" class="b">gap = what we measure</text>
+</svg><p class="cap">We never learn either delay alone, only the gap between them. That is enough: shifting the pose by the gap lines the pose up with the picture (sign rule: <code>camera_minus_pose_s = t_cam − t_pose</code>; export reads the pose at <code>t_cam − camera_minus_pose_s</code>; software/sync README).</p></div></section>
+
+<section><h2>4. The ChArUco board and why a wrist twist works</h2>
+<p><b>The board:</b> a printed chessboard with a small black-and-white code in each white square. Software finds it in a picture and works out the camera's tilt and turn relative to the board. We need it because the camera has no turning sensor of its own. Ours is UMI's board: 8 × 5 squares of 50 mm, tags 30 mm, dictionary <code>DICT_4X4_100</code> from tag 50 (UMI <code>cv_util.py</code> l.194-207).</p>
+<div class="fig"><svg viewBox="0 0 720 270" role="img" aria-label="Two turning-speed curves and sliding one over the other">
+<g transform="translate(20,20)"><rect class="box" x="0" y="0" width="150" height="100"/>
+<g fill="var(--ink)" opacity=".75"><rect x="0" y="0" width="30" height="20"/><rect x="60" y="0" width="30" height="20"/><rect x="120" y="0" width="30" height="20"/><rect x="30" y="20" width="30" height="20"/><rect x="90" y="20" width="30" height="20"/><rect x="0" y="40" width="30" height="20"/><rect x="60" y="40" width="30" height="20"/><rect x="120" y="40" width="30" height="20"/><rect x="30" y="60" width="30" height="20"/><rect x="90" y="60" width="30" height="20"/><rect x="0" y="80" width="30" height="20"/><rect x="60" y="80" width="30" height="20"/><rect x="120" y="80" width="30" height="20"/></g>
+<text class="m" x="0" y="122">fixed on a wall</text></g>
+<text x="210" y="40" class="b">1. Twist the wrist for a minute.</text>
+<text class="m" x="210" y="60">Camera and controller are bolted together, so both turn at exactly the same rate.</text>
+<text class="m" x="210" y="80">2. Camera: board tilt in each picture → how fast it turns.</text>
+<text class="m" x="210" y="100">3. PICO: pose list → how fast the controller turns.</text>
+<text class="m" x="210" y="120">4. Slide one curve until the bumps line up. The slide = the delay.</text>
+<path class="ln" d="M20 140 V250 H700"/>
+<path class="pose" d="M30 235 C60 235 70 165 100 165 S140 235 180 235 S230 175 270 175 S320 235 360 235 S410 160 450 160 S500 235 540 235 S590 190 620 190 S660 235 690 235"/>
+<path class="cam" stroke-dasharray="6 4" d="M60 235 C90 235 100 165 130 165 S170 235 210 235 S260 175 300 175 S350 235 390 235 S440 160 480 160 S530 235 570 235 S620 190 650 190 S690 235 700 235"/>
+<path d="M100 158 H130" stroke="var(--bad)" stroke-width="2.5"/><text x="96" y="152" style="fill:var(--bad)" class="b">delay</text>
+<text x="40" y="190" class="m">solid = PICO turn speed</text><text x="40" y="206" class="m" style="fill:var(--cam)">dashed = camera turn speed</text></svg>
+<p class="cap">Analogy: two people film a spinning top with watches that disagree; matching when it speeds up and slows down tells how far apart the watches are, without knowing either watch's error. Because it is a comparison, PICO's own delay and the headset clock offset cancel (sync plan §1; research note "Relative to PICO"). Curves above are schematic, not real data.</p></div>
+<p>Why <i>turning</i> and not moving: a rigid body turns at one rate everywhere on it, so the camera and controller give the same curve even though they sit in different places (Kalibr comment, <code>IccSensors.py</code> l.208-215).</p></section>
+
+<section><h2>5. How UMI does it</h2>
+<table><tr><th>Part</th><th>UMI source</th><th>What it does in plain words</th></tr>
+<tr><td>Where the number lives</td><td><code>umi.yaml</code> l.3-5, <code>sampler.py</code> l.131-151</td><td>One delay per device in a config; at export each stream is moved back by its number and read at the camera frame times. We do the same (option 1 of the comparison note).</td></tr>
+<tr><td>Gripper delay test</td><td><code>scripts/calibrate_gripper_latency.py</code> l.28-33, 47-63</td><td>Gripper opens and closes in a 10 s sine wave; commands and readings are time-stamped.</td></tr>
+<tr><td>Sliding the curves</td><td><code>umi/common/latency_util.py</code> l.5-43</td><td>Both curves resampled to 1 ms steps, cross-correlated; the lag of the peak is the delay. We reuse this (MIT, credited).</td></tr>
+<tr><td>The board</td><td><code>umi/common/cv_util.py</code> l.194-207</td><td>Same ChArUco board as ours.</td></tr></table>
+<p class="muted">UMI uses the board for camera checks, not for camera-vs-controller timing. That part follows ethz-asl <code>hand_eye_calibration</code> <code>time_alignment.py</code> l.23-60, 103-180 (rotation speed, smooth, cross-correlate, peak), plus a fine parabola step. No prior work measures the PICO controller delay itself (research note). Our script: <code>software/sync/camera_pose_offset.py</code>, desk self-test only, no real take yet.</p></section>
+
+<section><h2>6. The two tests, step by step</h2>
+<div class="fig"><svg viewBox="0 0 720 150" role="img" aria-label="T1 and T2 steps">
+<text class="b" x="10" y="20">T1 (camera vs PICO pose), about 45 min</text>
+<g class="m"><rect class="box" x="10" y="30" width="125" height="46" rx="6"/><text x="18" y="50">Fix board on wall,</text><text x="18" y="66">measure a square</text>
+<rect class="box" x="150" y="30" width="125" height="46" rx="6"/><text x="158" y="50">30 s slow take:</text><text x="158" y="66">lens calibration (A)</text>
+<rect class="box" x="290" y="30" width="125" height="46" rx="6"/><text x="298" y="50">5 × 60 s wrist</text><text x="298" y="66">twists, A,A to start</text>
+<rect class="box" x="430" y="30" width="125" height="46" rx="6"/><text x="438" y="50">Script: board pose,</text><text x="438" y="66">slide curves</text>
+<rect class="box" x="570" y="30" width="140" height="46" rx="6"/><text x="578" y="50">One delay number;</text><text x="578" y="66">SD of 5 takes ≤ 5 ms</text></g>
+<text class="b" x="10" y="106">T2 (gripper sine), about 30 min</text>
+<g class="m"><text x="10" y="128">Gripper opens/closes in a smooth 10 s wave (0.5 Hz and 1 Hz, 3 runs each) → script logs command time and reading time → slide readings over commands → gripper delay (UMI's test, Robotiq now, Dex1-1 later).</text></g></svg>
+<p class="cap">Pass bars (SD ≤ 5 ms, the two wave rates agree within 10 ms) are the plan's own assumptions, not from literature. Source: sync test plan §6, §7.</p></div>
+<p><b>Still open (reasoned only):</b> the gripper number is aligned to the Jetson clock, the camera to PICO, so gripper vs pose still carries PICO's own unknown delay. An optional T3 (camera watches the fingers) would close it; no prior work found (plan §9, point 1).</p></section>
+
+<section><h2>7. A3 board or a smaller one?</h2>
+<table><tr><th>Option</th><th>Board size</th><th>What it means</th></tr>
+<tr><td>A3 (recommended)</td><td>400 × 250 mm, 50 mm squares = UMI's exact board</td><td>Same board and detection code as UMI. At 1.0 m the camera view is about 1.37 × 0.77 m, so the board fits with margin for ±26° yaw and ±14° pitch (calculated, unverified on the real camera). Print 1:1, no "fit to page"; UMI's own PDF with padding does not fit A3.</td></tr>
+<tr><td>Smaller on A3</td><td>40 mm squares, 320 × 200 mm</td><td>Smaller squares, so fewer pixels per square at the same distance; stand closer. Not UMI's board (reasoned only).</td></tr>
+<tr><td>A4</td><td>280 × 200 mm</td><td>Fallback if no A3 printer; same trade-off, even less margin (reasoned only).</td></tr></table>
+<p class="muted">Source: sync test plan §5 (parts and set-up). The deciding point is practical: A3 matches UMI's tested board; smaller boards are only a fallback.</p></section>
+
+<section><h2>Sources</h2>
+<p class="muted">Vault: <code>Agent/Research/2026-11-27 Latency sync method comparison.md</code>, <code>Agent/Live/2026-11-30 Sync test plan.md</code>, D06 decision. Code: <code>dex1-1-handheld/software/sync/</code> README and scripts. Prior work cited by file and line is as read in those notes (UMI, ethz-asl hand_eye_calibration, Kalibr); not re-read for this page.</p></section>
+</div></body></html>

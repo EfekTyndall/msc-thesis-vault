@@ -34,6 +34,7 @@ Source tags in the Research list: **bib** = papers in `msc-thesis/thesis/literat
 - [[2026-11-29 Thesis draft gathering]]: everything done so far sorted by thesis chapter, each item marked locked / tested / open / dropped, with sources; gathering only, no thesis prose
 - [[2026-11-26 Test data layout]]: where every recording and replay log lives (Mac `msc-thesis/data/`), rules for new data
 - [[2026-11-30 Sync test plan]]: plan for the locked sync method (D06): T1 camera vs PICO pose at a marker board, T2 gripper sine test, delay file, checks; scripts proposed, not built
+- [[2026-12-01 Camera and Controller Sync Explained]] (explainer): plain-words picture guide to camera calibration, the delay, the ChArUco board, UMI's method, T1/T2 and the A3 board
 
 ## By Red Line step
 
