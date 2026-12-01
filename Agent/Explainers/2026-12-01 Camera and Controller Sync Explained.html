@@ -96,9 +96,9 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid 
 
 <section><h2>7. A3 board or a smaller one?</h2>
 <table><tr><th>Option</th><th>Board size</th><th>What it means</th></tr>
-<tr><td>A3 (recommended)</td><td>400 × 250 mm, 50 mm squares = UMI's exact board</td><td>Same board and detection code as UMI. At 1.0 m the camera view is about 1.37 × 0.77 m, so the board fits with margin for ±26° yaw and ±14° pitch (calculated, unverified on the real camera). UMI gives a script, not a PDF (<code>scripts/gen_charuco_board.py</code>); its default 15 mm padding makes 430 × 280 mm, which does not fit A3, so generate it with padding 0. Print 1:1, no "fit to page".</td></tr>
+<tr><td>A3 (not available)</td><td>400 × 250 mm, 50 mm squares = UMI's exact board</td><td>Same board and detection code as UMI. At 1.0 m the camera view is about 1.37 × 0.77 m, so the board fits with margin for ±26° yaw and ±14° pitch (calculated, unverified on the real camera). UMI gives a script, not a PDF (<code>scripts/gen_charuco_board.py</code>); its default 15 mm padding makes 430 × 280 mm, which does not fit A3, so generate it with padding 0. Print 1:1, no "fit to page".</td></tr>
 <tr><td>Smaller on A3</td><td>40 mm squares, 320 × 200 mm</td><td>Smaller squares, so fewer pixels per square at the same distance; stand closer. Not UMI's board (reasoned only).</td></tr>
-<tr><td>A4</td><td>280 × 200 mm</td><td>Fallback if no A3 printer; same trade-off, even less margin (reasoned only).</td></tr></table>
+<tr><td>A4 (chosen 2026-12-01)</td><td>UMI board scaled: 35 mm squares, 280 × 175 mm</td><td>No A3 printer available. Same board and code, only <code>--square 0.035</code>. Film from about 0.6 to 0.7 m (about 31 px per square, calculated, unverified); less margin before the board leaves the picture. Backup: the lab robominds board (needs a script change, tag family unknown).</td></tr></table>
 <p class="muted">Source: sync test plan §5 (parts and set-up). The deciding point is practical: A3 matches UMI's tested board; smaller boards are only a fallback.</p></section>
 
 <section><h2>Sources</h2>
