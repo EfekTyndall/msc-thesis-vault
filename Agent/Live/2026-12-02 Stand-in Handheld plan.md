@@ -141,3 +141,8 @@ Source: Robotiq [2F-85 / 2F-140 General manual, 2021-06-23](https://blog.robotiq
 - Checked, coupling and gripper moved as in section 12: no overlap with coupling, cable or gripper (control 94.2 mm³ at 0.1 mm shift); overlap with the rod 0.23 mm³ (likely rounding at the shared face, not traced); camera overlap test failed, gap 0. Gaps (mm): spring to part 4.1, overmold to part 1.8. Camera to coupling 4.9 and to gripper base 5.0 (section 12, same positions). Offset as in section 12: provisional, in no config.
 - Not checked: strength. The robot's disc is backed by the flange, this one only by the 24 mm wide rod plate. Cable bend, print orientation, real parts.
 - Fusion: body `robotiq-head-team` in the unsaved "Untitled" document (draft 1 hidden there). STEP of that document: `robotiq-head-drafts-1-2.step`, git-ignored; it may contain all bodies.
+
+## 14. Saved and strength estimate (2026-12-02)
+
+- Martyn: save as `1 Parts/robotiq-head` (done, only the draft 2 body); thickening the back beside the rod is allowed; camera and gripper must keep the same position relative to each other. Not thickened for now, see estimate.
+- **Estimate (hand calculation, not FEA, not tested):** 0.921 kg (manual), centre of mass 60 mm from the coupling plus 7 mm disc: 0.61 Nm at rest, 1.8 Nm with an assumed factor of 3 for movement. 26 N per M6 screw, 12.7 mm between M6 and the M3 hole line, 25 x 7 mm section (assumed): 1.6 MPa and 0.012 mm bend (E 2000 MPa assumed). A drop or a knock, layer adhesion and the camera plate are not covered.
