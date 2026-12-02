@@ -154,3 +154,10 @@ Source: Robotiq [2F-85 / 2F-140 General manual, 2021-06-23](https://blog.robotiq
 - Checked in the assembly: camera screw holes line up with the part's holes (35.0 and -10.0, measured). Gaps (mm): camera to coupling 14.7, to gripper base 14.7; spring to part 4.1, to rod 20.9; overmold to part 1.8. No overlap except 0.23 mm³ with the rod (not traced); camera to part: overlap test failed, gap 0. Coupling to gripper model overlap as in section 10 (147.9 mm³, not resolved).
 - Section 11 view numbers and the camera pose used row 1 centred; not redone for row 2.
 - Offset unchanged, provisional, in no config.
+
+## 16. Camera row corrected (2026-12-02; replaces the camera row and camera gaps in section 15)
+
+- Martyn counted from the row farthest from the coupling, so the row is **row 3** (team z -80). Right pair as seen facing the camera: confirmed. Rim contact: Martyn answered yes.
+- `ASM robotiq-path` v4: camera holes (35.0, -0.99, 78.0) and (-10.0, -0.99, 78.0) mm match the part's row 3 holes (measured). Gaps (mm): camera to gripper base 24.3, to coupling 24.7, no overlap; camera to part: overlap test failed, gap 0 (they touch). Other gaps unchanged.
+- `real-adapter` (v16) and `2F85_Opened` (v1) not saved.
+- The printed d435i-head notes recommend row 1; the robot uses row 3.
