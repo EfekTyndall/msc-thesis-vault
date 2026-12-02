@@ -45,3 +45,11 @@ Source: Robotiq [2F-85 / 2F-140 General manual, 2021-06-23](https://blog.robotiq
 - **Option A (reuse head, print only the clamp):** a sandwich plate fixed to the head's front face with the same four M3 holes (longer screws, nut pockets in the new plate), carrying the Ø50 / 4 × M6 + dowel pattern of the Robotiq coupling and a cable exit. Needs the head's front face to be free and the camera (row 1, z 40 to 64) to clear the coupling disc (radius 37.5): to be checked in Fusion.
 - **Option B:** one new part that replaces the head and carries both the camera plate and the Robotiq pattern; reprints the head, so it goes against "print only the clamp".
 - **Lever arm (estimate):** manual 147.1 mm from the coupling face to the pad midpoint (open, RL4 note) plus the plate stack puts the pad about 245 to 250 mm from the tracked point, against 204.4 mm for the Dex1-1 v16. Computed in CAD later; the offset goes in its own versioned file.
+
+## 6. Option A check (2026-12-02, from `d435i-head-v4-cadframe.stl`, computed; Fusion not opened)
+
+- Head plate: y −16.94 to −7.94 (9 mm), x −27.5 to 18.0, z −33 to 22; its front face (y = −7.94) is a free flat 45.5 × 55 mm apart from the four nut pockets. The camera plate stands above it: y −16.9 to 4.2, z from 46 (rear part) and 52.6 (front part) up to 99.
+- Robotiq coupling disc radius 37.5 mm about the gripper axis (x 0, z 0) reaches z 37.5, so it clears the camera plate by at least 8.5 mm (computed). The robot photo also shows camera and Robotiq side by side on the UR adapter, and the head copies that pose.
+- Concept: sandwich plate (thickness t about 6 to 10 mm) on the head front face: shallow pocket 45.5 × 55 to locate on the head plate (the head front has no locating feature), 4 × Ø3.4 at x ±5, z ±15 with nut pockets and longer M3 screws (16 mm + t), Ø50 / 4 × M6 + dowel pattern on the front for the coupling, cable exit for the pigtail.
+- Lever arm: pad midpoint y = −7.94 + t + 147.1; tracked point (−13.21, −99.97, 0); distance 245.5 mm for t = 6, 249.2 mm for t = 10 (computed; 147.1 mm from the manual, open pads). Dex1-1 v16: 204.4 mm.
+- Unverified: jaw direction (the dowel position fixes the coupling's rotation; must be matched to the jaw axis x so `hand_tip_rot_cols` stays valid), real thread/hole fit of the printed plate.
