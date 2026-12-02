@@ -72,3 +72,11 @@ Source: Robotiq [2F-85 / 2F-140 General manual, 2021-06-23](https://blog.robotiq
 - Section 6 lever arm used 147.1 mm. In the CAD the gripper sinks 2.9 mm into the coupling and the flange sinks 3.0 mm into its back, so flange to open pad middle is 141.0 mm. `robot_tip_m` (0.154) may therefore be about 6 mm too long; the ruler gave 150 mm. Not changed; to be measured.
 - Section 2 "921 g with coupling": manual table, not weighed. Section 2 says the pendant TCP agrees; with the 7.25 mm adapter that is not settled.
 - v16 caliper check 4 is not valid: the rear cap face is covered by the clamp plate, and the sleeve "front end" is a bounding-box edge of a tilted part. All four readings repeat the CAD number because the caliper was set to it first; check 3 was reported that way by Martyn, the others are not known.
+
+## 8. Right coupling model (2026-12-02, later)
+
+- Martyn's coupling is GRP-CPL-062 (pigtail cable to the device cable CBL-COM-2065-10-HF). Photos (Martyn): the cable leaves sideways through a grommet in the coupling ring, in a metal strain-relief spring, then bends down. The model used in section 7 (GRP-ES-CPL-062) is the wrong one, so the plug collision reported there is void.
+- Official STEP: Robotiq support page entry "50 mm PCD with 4 x M6 (ISO 9409-1-50-4-M6)" for the 2F-85/140 grippers, file `GRP-CPL-062_20190819` ([source](https://blog.robotiq.com/hubfs/support-files/GRP-CPL-062_20190819-Sep-06-2024-02-27-08-1091-PM.step), 13.3 MB, sha256 62c7a97e...135b, downloaded 2026-12-02 on Martyn's yes). The entry "cable-to-wrist" is the ES coupling.
+- Local copy `hardware/robotiq-2f85-reference/files/GRP-CPL-062_20190819.step` (git-ignored); Fusion `0 Reference/GRP-CPL-062_20190819` (imported, not placed in any assembly).
+- Read from it: thickness 16.9 mm, Ø75, same 4 × Ø6.4 at 25 mm radius, dowel hole at 90 deg, locating spigot r31.5 on the robot side; the cable leaves radially, 90 deg around the ring from the dowel. Cable height along the axis and exact side not yet confirmed.
+- Next (fresh thread): replace the ES coupling in `ASM robotiq-path`, check the cable path against clamp and rod, fix the clamp's cable notch, then re-run the checks.
