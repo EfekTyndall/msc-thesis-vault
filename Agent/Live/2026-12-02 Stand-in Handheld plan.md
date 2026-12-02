@@ -14,16 +14,21 @@ Related: [[2026-12-02 v16 hold check caliper checklist]], [[2026-11-24 RL4 Robot
 
 **Constraints.** The lab has one 2F-85; it is on the UR10e, so RL4 (replay with gripper) waits whenever the handheld uses it (Martyn confirmed, 2026-12-02). Its RS-485 cable goes to a USB adapter and 24 V supply (photo, Martyn).
 
-## 2. Facts read 2026-12-02 (coupling plate STEP `GRP-ES-CPL-062`, `hardware/robotiq-2f85-reference/files`)
+## 2. Facts (coupling plate STEP `GRP-ES-CPL-062` read 2026-12-02; manual read the same day)
 
-- UR side: 4 holes Ø6.4 at 25.0 mm radius, 45° positions, i.e. bolt circle Ø50; this looks like the standard ISO 9409-1-50-4-M6 flange pattern (my reading, not checked against the Robotiq manual).
-- Gripper side: other holes (for example Ø4.2 at x ±27, y ±16, Ø5 pattern) not yet identified; manual needed.
-- Coupling thickness 16.9 mm (RL4 note, manual p. 64–65).
-- Team driver: `RobotiqModbusGripper` (xr_teleoperate `teleop/robot_control/robotiq_2f85_node.py`), Modbus RTU over TCP to the station Pi's `ser2net` (gripper ID 10); our plug `software/gripper/robotiq_2f85.py` wraps it. One client at a time.
+Source: Robotiq [2F-85 / 2F-140 General manual, 2021-06-23](https://blog.robotiq.com/hubfs/support-files/2F-85_2F-140_General_PDF_20210623.pdf) (page numbers not recorded; section names given).
+
+- **Mount pattern (manual §5, "Coupling for ISO 9409-1-50-4-M6"):** the coupling GRP-ES-CPL-062 has 50 mm pitch circle, 4 × M6 clearance (low-head socket cap screws) and 1 × M6 dowel pin, standard ISO 9409-1-50-4-M6. The STEP shows the same: 4 × Ø6.4 at 25 mm radius (45° positions) and one Ø6 hole at 25 mm radius (90°, the dowel). The earlier "looks like ISO" reading is now confirmed.
+- **Screws (manual §3, Multiple Grippers Installation):** coupling to mounting plate with the provided M6 × 12 mm screws and toothed lock washers; gripper to coupling with M5 × 25 mm. The coupling stays on the gripper, so the handheld clamp only has to take the M6 pattern.
+- **Electrical (manual §3.5.2 to 3.5.3):** the gripper meets its coupling through a 10-spring-pin connector on its outer surface; the coupling carries the pigtail cable (GRP-CPL-062), which joins the device cable, power supply and fuse. So the cable leaves at the coupling, not at the gripper body.
+- **Mass and centre (manual §5.2.3):** 2F-85 with coupling: 921 g, centre of mass 60 mm from the coupling along the gripper axis; TCP 174.0 mm (agrees with the pendant TCP in the RL4 note). Spec table also lists 925 g and 162.8 mm maximum height. For comparison the Dex1-1 handheld is about 846 g including controller (project memory, unverified), so the Robotiq handheld is heavier by roughly the controller + rod + sleeve mass on top of 921 g.
+- **Coupling thickness 16.9 mm** (RL4 note).
+- **Team driver:** `RobotiqModbusGripper` (xr_teleoperate `teleop/robot_control/robotiq_2f85_node.py`), Modbus RTU over TCP to the station Pi's `ser2net` (gripper ID 10); our plug `software/gripper/robotiq_2f85.py` wraps it. One client at a time.
+- **Related work (in the bib):** RUMI ([avdiu2026]) is a handheld matched to the 2F-85 using a replica mechanism with its own servo, not the real gripper in the hand; our stand-in differs because the real gripper is carried.
 
 ## 3. Proposed steps (not started)
 
-1. Read the manual pattern (gripper side, connector position, mass) and confirm the UR-side pattern.
+1. Done 2026-12-02: manual pattern, connector, mass (section 2).
 2. Concept for the clamp: a plate that takes the Ø50 / 4 hole pattern on one side and the v16 head interface (4 × Ø3.4, tongue) on the other. Design only after Martyn agrees.
 3. Hand tip offset for this combination from Fusion, in its own versioned file; caliper checklist as for v16.
 4. Cable and driver: first reuse the Pi bridge with long cables (no new code); Jetson-direct serial later if wanted.
