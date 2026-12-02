@@ -48,3 +48,9 @@ Recommendation: A. Fall back to C if painting the mesh is messy, since it needs 
 
 ## Next step if A is chosen (about 10 minutes of Martyn's time at the Mac, in Bambu Studio)
 Open the original file, scale uniformly to the target, paint with the Fill tool with edge detection (X red, Y green, Z blue, body neutral), enable flush into infill, slice, check the preview for colour bleed, print. No Fusion needed.
+
+## Update 2026-12-02: manager's requests (2× size, "Daimler Truck" text)
+- Scale 2× = cube 80 mm, whole model 170 mm (volume ×8; estimate unverified until sliced).
+- The original text "SOŠ SLAVIČÍN" is engraved 2 mm deep on the +X face of the 40 mm cube (y 7.2–37.4, z −32.3 to −16.2 mm in the file frame; measured from the mesh). Filled with a box, mesh checked closed and face area 1600 mm². Filled STL: `/mnt/project-files/axis-cube/axis-cube-text-filled.stl` (not in Git, licence).
+- New text via Bambu Studio Text tool as negative part, Daimler font from Martyn. Not yet tried on this mesh.
+- PLA available now: light green, yellow, grey, white; red and blue awaited from colleagues.
