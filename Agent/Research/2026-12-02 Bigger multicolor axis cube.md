@@ -54,3 +54,10 @@ Open the original file, scale uniformly to the target, paint with the Fill tool 
 - The original text "SOŠ SLAVIČÍN" is engraved 2 mm deep on the +X face of the 40 mm cube (y 7.2–37.4, z −32.3 to −16.2 mm in the file frame; measured from the mesh). Filled with a box, mesh checked closed and face area 1600 mm². Filled STL: `/mnt/project-files/axis-cube/axis-cube-text-filled.stl` (not in Git, licence).
 - New text via Bambu Studio Text tool as negative part, Daimler font from Martyn. Not yet tried on this mesh.
 - PLA available now: light green, yellow, grey, white; red and blue awaited from colleagues.
+
+## Outcome 2026-12-02 (print result)
+- AMS slots after sync: 1 blue (Bambu PLA Silk+), 2 grey, 3 orange, 4 green; X orange, Y green, Z blue, base grey. Red not available, orange stands in for X.
+- One plate, arrows painted, 2× size: about 15 h and 305 g (Martyn's slice): purge 90.6 g and 6 h 38 min, because the X and Y arrows and the cube share about 117 layers, three colours per layer (about 350 swaps). Flush into infill plus 0.24 mm layers gave 14 h 56 min: swaps, not purge volume, set the time.
+- Single plate with "By object" sequence: about 17 h (Martyn's slice).
+- Final approach: four parts (cube, X, Y, Z arrows) with 10 × 10 mm pegs into 10.4 mm sockets (0.2 mm clearance per side), glued, one colour per plate, four plates; files in `~/thesis/axis-cube/` on the Mac (not in Git, licence). Result of that slice: see Martyn's next report.
+- Learned: colour swaps per layer, not grams, drive multicolour print time on a single-nozzle printer; split into one-colour parts when colours overlap in height.
