@@ -32,6 +32,7 @@ Source tags in the Research list: **bib** = papers in `msc-thesis/thesis/literat
 - [[2026-11-10 PICO trigger test review]]: test log and facts register for the PICO trigger (G1 (trigger value vs travel), G8 trigger tests in RL4 (Robotiq pick-and-place))
 - [[2026-11-24 Demo rejection rules evidence log]]: tests that bear on which demonstrations to reject
 - [[2026-11-29 Thesis draft gathering]]: everything done so far sorted by thesis chapter, each item marked locked / tested / open / dropped, with sources; gathering only, no thesis prose
+- [[Explainers index]]: clickable list of all HTML explainers (Obsidian hides .html files); add a line when a new explainer is added
 - [[2026-11-26 Test data layout]]: where every recording and replay log lives (Mac `msc-thesis/data/`), rules for new data
 - [[2026-11-30 Sync test plan]]: plan for the locked sync method (D06): T1 camera vs PICO pose at a marker board, T2 gripper sine test, delay file, checks; scripts proposed, not built
 
