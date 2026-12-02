@@ -107,3 +107,13 @@ Source: Robotiq [2F-85 / 2F-140 General manual, 2021-06-23](https://blog.robotiq
 - **Screws (reasoned):** M6 × 12 reaches 8.5 mm past the contact face, 4.5 mm into a pocket with a nut about 5 mm thick; a lock washer makes it less. M6 × 16 would stick out past the clamp back unless a washer of about 1 mm or more is used (12.5 - 12.0 = 0.5 mm).
 - **Swap (reasoned):** the M6 heads sit inside the coupling, so the gripper must come off the coupling (4 × M5) to reach them. Each change between robot and handheld is 4 × M5 plus 4 × M6.
 - **Open:** save `robotiq-clamp` and `ASM robotiq-path` (Martyn's OK), then update the clamp reference in the assembly (it still shows v1) and repeat the check there.
+
+## 11. Camera view: handheld vs robot (2026-12-02, computed, nothing drawn)
+
+**Plain version.** On the robot a flat disc (7 mm in the team CAD, 7.25 mm measured) sits between flange and coupling. On the handheld the 9 mm head plate and 12 mm clamp sit there. Example: the coupling's rear rim is 18.0 mm in front of the reference face instead of 7.25 mm, so the gripper is 10.75 mm further from the camera. For the comparison: the pads look about 7 % smaller and about 19 px higher (640 × 480). Camera position and 15° tilt match by design.
+
+- Robot disc (`D435_Angled_Offset.step`): Ø75, flat (bore and holes only, no 63 mm raised ring among its cylinders), so the coupling is assumed to rest on its rim (not checked on the robot).
+- View numbers: pad middle from the camera in CAD, row 1, fy 604; 10.75 mm shift. Row and side used on the robot not checked.
+- The disc's dowel hole is on the camera-plate side. The CAD clamp has the dowel on the opposite side (-z): the gripper is turned 180°, so the cable leaves on the other side of the camera than on the robot. Jaw line is the same.
+- With rim contact the CAD gives flange to open pad middle 7.25 + 144.0 = 151.25 mm (ruler 150, `robot_tip_m` 154). The "about 6 mm" in section 9 becomes about 3 mm. Not changed, to be measured.
+- Option B (one new part replacing head and clamp, rim 7.25 mm in front of the rod plate, 10.25 mm thick at the ring) would remove the mismatch and is still one print. Strength and nut pockets not checked. Section 5 had rejected it only because it reprints the head.
