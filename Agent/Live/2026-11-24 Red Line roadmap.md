@@ -65,16 +65,16 @@ Gate and dates: `msc-thesis/docs/thesis-plan.md` §5. Task definition (step 5) r
 ### 1. RL4: Robotiq open/close during replay (sim, then real) — PASSED 2026-11-25
 
 Scope changed 2026-11-25 (Martyn): no pick; handheld episode replayed in simulation first, then slowly on the real UR10e with the Robotiq opening and closing; pick-and-place proposed for RL6 ([[2026-11-24 RL4 Robotiq pick-and-place procedure]], section 8).
-**Needs first:** RL3 passed ✓. **Unlocks:** RL5 (a working gripper command in the replay), the first real-gripper trigger data. **Status:** passed 2026-11-25; G1 (trigger value vs travel) and G8 (press test) carried into the daily TODO.
+**Needs first:** RL3 passed ✓. **Unlocks:** RL5 (a working gripper command in the replay), the first real-gripper trigger data. **Status:** passed 2026-11-25; G1 (trigger value vs travel) still open; G8 (press test) done 2026-11-27.
 
 | Item | Tag | Where |
 | --- | --- | --- |
-| RL4 procedure: find the Robotiq driver in the team repo, write the steps (written 2026-11-24: [[2026-11-24 RL4 Robotiq pick-and-place procedure]]; choices wait for Martyn) | 🔴 blocks next step | Daily TODO |
-| Gripper program, Robotiq plug (one shared trigger program + a plug per gripper; team driver = open/close); this is the SwapKit gripper plug, option A of [[D07 Software and data format]] | 🔴 blocks next step | Daily TODO (RL4) |
-| D09 (calibration) fingertip offset for the replay | 🔴 blocks next step | Daily TODO (RL4) |
-| G2 (trigger-to-gripper mapping), stage 1: binary on the Robotiq | 🔴 blocks next step | Daily TODO |
+| ~~RL4 procedure: find the Robotiq driver in the team repo, write the steps~~ **Done** (written 2026-11-24: [[2026-11-24 RL4 Robotiq pick-and-place procedure]]; RL4 passed 2026-11-25) | ✅ done | — |
+| Gripper program, Robotiq plug (one shared trigger program + a plug per gripper; team driver = open/close); this is the SwapKit gripper plug, option A of [[D07 Software and data format]]. **Done** (RL4 passed 2026-11-25, PRs #22 and #23) | ✅ done | — |
+| D09 (calibration) fingertip offset for the replay. **Done** (RL4 passed 2026-11-25) | ✅ done | — |
+| G2 (trigger-to-gripper mapping), stage 1: binary on the Robotiq. **Done** (hysteresis close ≥ 0.9, open < 0.8, passed in RL4) | ✅ done | — |
 | G1 (trigger value vs travel) run | 🟠 important (feeds G2) | Daily TODO |
-| G8 (does pressing move the controller) press test | 🟠 important (decides the start/stop button for RL5 recording) | Daily TODO |
+| G8 (does pressing move the controller) press test. **Done 2026-11-27** ([[2026-11-27 G8 press test result]]); buttons recorded in D06 | ✅ done | — |
 | M3 inserts and the screwed sleeve-boss joint (prototype holds up in longer runs) | 🟠 important | [[Waiting]], Purchases |
 
 ### 2. RL5: D435i + recorder
@@ -82,7 +82,7 @@ Scope changed 2026-11-25 (Martyn): no pick; handheld episode replayed in simulat
 
 | Item | Tag | Where |
 | --- | --- | --- |
-| Camera CAM1 (plug in and check), CAM2 (test frames), CAM3 (recorder venv, needs Martyn's go); the only D435i is on the robot flange | 🔴 blocks next step | [[Waiting]], RL5 |
+| ~~Camera CAM1 (plug in and check), CAM2 (test frames), CAM3 (recorder venv)~~ **Done 2026-11-26** (CAM1 and CAM2 done; CAM3 not needed, Waiting.md); the D435i is back on the station Pi | ✅ done | [[Waiting]], RL5 |
 | Sync test: method locked 2026-11-27 (one delay number per device, shifted at export; camera matched to the PICO pose at a fixed marker board; gripper by UMI's sine test); test plan not yet written (Martyn says when) | 🔴 blocks next step | [[D06 Recording and synchronisation]], [[2026-11-27 Latency sync method comparison]] |
 | SwapKit camera plug (D435i) and the recorder behind fixed interfaces, so the Dex1-1 camera is a plug swap later | 🔴 blocks next step | [[2026-11-24 SwapKit modular framework options]] |
 | Jetson disk and the unused 256 GB SD card (ask the supervisor first) | ⚪ can wait (until recordings grow) | [[Waiting]], RL5 |
