@@ -88,7 +88,7 @@ Not in the bib and needed for 2.x: [[2026-11-27 Sources to add to Zotero]]; DM-U
 | Item | Mark | Content and source |
 | --- | --- | --- |
 | Gripper body: the real Dex1-1 is the handheld | 🔒 | D01 (handheld gripper body), 2026-11-16; printed passive copy frozen as documented fallback (frozen state 2026-11-05) |
-| Policy camera: the Dex1-1's own RGB camera, moved between robot and handheld | 🔒 | D02 (policy camera). The Dex1-1 has not been delivered (expected about late Dec 2026 – early Jan 2027, unconfirmed), so this is not yet tested |
+| Policy camera: the Dex1-1's own RGB camera, moved between robot and handheld | 🔒 | D02 (policy camera). The Dex1-1 has not been delivered (expected around January 2027, at the latest mid-January, unconfirmed (Martyn 2026-12-02)), so this is not yet tested |
 | Depth | 🔒 | D03 (depth sensing): RGB only; RGB vs RGB-D test optional, only if time remains |
 | Pose tracking: PICO 4 Ultra Enterprise controller via XRoboToolkit | 🔒 | D04 (pose tracking); Vive Tracker 3.0 as fallback. Tracking accuracy on the UR10e is not yet measured (planned December) |
 | Gripper width from the Dex1-1's own motor angle | 🔒 | D05 (gripper width sensing). Angle-to-width mapping untested (needs the gripper); ArUco or magnetic encoder only if the printed copy is resumed |

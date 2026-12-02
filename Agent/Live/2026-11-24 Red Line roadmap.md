@@ -27,7 +27,7 @@ flowchart TD
   R4["1. RL4: Robotiq open/close<br/>(passed 25 Nov)"]:::done
   R5["2. RL5: D435i + recorder<br/>(sync test)<br/>NOW"]:::now
   EX["3. Export to LeRobot"]:::later
-  DX(["Dex1-1 delivery<br/>late Dec – early Jan, unconfirmed"]):::ext
+  DX(["Dex1-1 delivery<br/>January, latest mid-Jan 2027, unconfirmed"]):::ext
   R6["4. RL6: swap to the Dex1-1<br/>RS-485, G9, final G2"]:::later
   G{{"GATE mid-Jan 2027<br/>replay succeeds with the Dex1-1<br/>hardware frozen"}}:::gate
   T["5. Task definition"]:::later
@@ -98,7 +98,7 @@ Scope changed 2026-11-25 (Martyn): no pick; handheld episode replayed in simulat
 | Video compression loss in the export | ⚪ can wait | [[Waiting]], Export |
 
 ### 4. Dex1-1 delivery and RL6 (swap to the Dex1-1)
-**Needs first:** the gripper (late Dec – early Jan, unconfirmed); RL5 for recording with it. **Unlocks:** the mid-January gate. **Status:** waiting on delivery. Fallback if the RS-485 check fails by mid-Jan: Robotiq as main gripper (last resort) or the printed copy ([[D01 Handheld gripper body]]).
+**Needs first:** the gripper (around January, at the latest mid-January 2027, Martyn 2026-12-02, unconfirmed; the latest date equals the mid-January gate, so a slip leaves no time for RL6 before the gate: Robotiq-as-main-gripper fallback review point, no decision changed); RL5 for recording with it. **Unlocks:** the mid-January gate. **Status:** waiting on delivery. Fallback if the RS-485 check fails by mid-Jan: Robotiq as main gripper (last resort) or the printed copy ([[D01 Handheld gripper body]]).
 
 | Item | Tag | Where |
 | --- | --- | --- |
