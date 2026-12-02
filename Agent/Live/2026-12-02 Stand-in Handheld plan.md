@@ -129,3 +129,15 @@ Source: Robotiq [2F-85 / 2F-140 General manual, 2021-06-23](https://blog.robotiq
 - Checked with coupling and gripper moved 11 mm back and turned 180°: no overlap with rod, coupling, cable or gripper. Control: 0.1 mm shift gives 190.7 mm³. Gaps (mm): camera to coupling 4.9, camera to gripper base 5.0, spring to head 3.5, to rod 20.9; overmold to head 0.25. Head to camera: overlap test failed (as before), gap 0 (the camera mounts on the plate; that plate is unchanged).
 - Offset from CAD, open pads: (0.0415, -0.0133, -0.2303) m, provisional, in no config (old offset minus 11 mm along the gripper axis; the axis came from the camera rotation in the d435i README).
 - Not checked: strength (6.8 mm plate outside the ring, web to the camera now 6.8 mm under the coupling), cable bend, print orientation and supports, M6 tool access in print, real parts.
+
+## 13. Draft 2: team adapter with rod fittings only (2026-12-02; replaces section 12)
+
+**Plain version.** Martyn: keep the team CAD's angle and thickness, change only what the handheld needs. Draft 2 is the team's `D435_Angled_Offset.step` itself (7.000 mm disc, 15° plate, Ø75, camera holes, dowel and M6 holes unchanged) turned so the camera is on top. Example: the pads are again 234.4 mm from the tracked point. For the comparison: camera and gripper mount follow the robot's own part; the robot's fitted row and rim contact are still not checked.
+
+- Added: centre hole (Ø33.5) filled, because the 4 M3 holes fall inside it (5669 mm³). Removed: tongue groove, 4 × Ø3.4 holes, 4 M3 nut pockets in the front (280 mm³). Nothing else; volume 57.4 cm³, team part 52.1 cm³.
+- Camera plate above z 50: 22 117.0 mm³ against 22 116.6 mm³ in the printed head.
+- No ring into the coupling: the coupling rests on its rim and is placed by dowel and screws, like the robot part.
+- Screws (reasoned): M3 × 16 (tip 0.96 mm from the coupling) or M3 × 14; M6 × 20 with plain nuts behind the disc, 0.68 mm beside the rod, no room for washers.
+- Checked, coupling and gripper moved as in section 12: no overlap with coupling, cable or gripper (control 94.2 mm³ at 0.1 mm shift); overlap with the rod 0.23 mm³ (likely rounding at the shared face, not traced); camera overlap test failed, gap 0. Gaps (mm): spring to part 4.1, overmold to part 1.8. Camera to coupling 4.9 and to gripper base 5.0 (section 12, same positions). Offset as in section 12: provisional, in no config.
+- Not checked: strength. The robot's disc is backed by the flange, this one only by the 24 mm wide rod plate. Cable bend, print orientation, real parts.
+- Fusion: body `robotiq-head-team` in the unsaved "Untitled" document (draft 1 hidden there). STEP of that document: `robotiq-head-drafts-1-2.step`, git-ignored; it may contain all bodies.
