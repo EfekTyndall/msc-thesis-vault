@@ -80,3 +80,16 @@ Source: Robotiq [2F-85 / 2F-140 General manual, 2021-06-23](https://blog.robotiq
 - Local copy `hardware/robotiq-2f85-reference/files/GRP-CPL-062_20190819.step` (git-ignored); Fusion `0 Reference/GRP-CPL-062_20190819` (imported, not placed in any assembly).
 - Read from it: thickness 16.9 mm, Ø75, same 4 × Ø6.4 at 25 mm radius, dowel hole at 90 deg, locating spigot r31.5 on the robot side; the cable leaves radially, 90 deg around the ring from the dowel. Cable height along the axis and exact side not yet confirmed.
 - Next (fresh thread): replace the ES coupling in `ASM robotiq-path`, check the cable path against clamp and rod, fix the clamp's cable notch, then re-run the checks.
+
+## 9. Handoff (10 lines, 2026-12-02)
+
+1. Goal: Robotiq 2F-85 on the printed v16 handheld until the Dex1-1 arrives; rod, sleeve and D435i head stay, only the clamp is printed. Martyn wants everything tested: hold, camera view, offset and rotation replay, trigger, delay.
+2. Fusion: `1 Parts/robotiq-clamp` v1, `2 Assemblies/ASM robotiq-path` (still holds the wrong ES coupling). Right one: `0 Reference/GRP-CPL-062_20190819`. Never mix with ASM real-path. `real-adapter v16` shows as modified (cause probably the hidden clamp bodies): do not save it; `2F85_Opened` had unsaved changes before this work.
+3. In the STEP frame of GRP-CPL-062: axis (x -65.8, y 1.9), rear rim z 202.56, contact face z 205.56 (3.0 mm deep cup, r 31.5), front rim z 219.46, dowel at +y; the cable spring leaves along +x, centre z 210.6, i.e. 8.0 mm in front of the rear rim (spring bounding box).
+4. With the dowel down (CAD -z) as in the clamp, +x stays +x: the cable leaves along the jaw axis, 5.0 mm in front of the contact face (computed, not yet placed). The notch at the bottom of the clamp is then probably not needed.
+5. Next: swap the coupling, re-run the overlap checks, remove the notch if free, find the 5.3 mm3 clamp/coupling overlap, recompute the offset (provisional (0.0428, -0.0140, -0.2412) m).
+6. Screws planned: 4 x M3 x 25, 4 x M6 x 12, nuts; stock not checked; dowel pin.
+7. Not valid: caliper check 4; controller position still unconfirmed. Readings were not independent of the CAD value.
+8. To measure at the robot: flange face to pad middle (`robot_tip_m` 0.154 may be about 6 mm long, section 7). Do not change it without Martyn.
+9. Driver: first the Pi bridge (`software/gripper/robotiq_2f85.py`), Jetson-direct not checked. RL4 (replay with gripper) has no gripper while it is on the handheld.
+10. Ask Martyn before any download; nothing is printed before Martyn reviews the CAD.
