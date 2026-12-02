@@ -59,7 +59,7 @@ Gate and dates: `msc-thesis/docs/thesis-plan.md` §5. Task definition (step 5) r
 ## Steps
 
 ### Done: handheld prototype and RL1–RL3 (replay in MuJoCo, URSim, real UR10e)
-- Prototype: plate 4 v23 front + plate 1 v22 back sleeve, real-adapter v14, clamp-ring joint screwed (24 Nov) ([[D10 Handheld mechanism]]).
+- Prototype: plate 4 v23 front + plate 1 v22 back sleeve, real-adapter v14 (clamp-ring joint screwed 24 Nov), replaced by real-adapter v16 (printed, reported by Martyn 2026-12-02) ([[D10 Handheld mechanism]]).
 - RL1–RL3 passed 23 Nov: real UR10e within 1.0 mm RMS of the MuJoCo prediction ([[2026-11-23 RL3 real UR10e replay procedure]]).
 
 ### 1. RL4: Robotiq open/close during replay (sim, then real) — PASSED 2026-11-25
