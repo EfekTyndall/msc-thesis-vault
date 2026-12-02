@@ -6,6 +6,8 @@ tags: [live, hardware, stand-in-handheld, robotiq, plan]
 
 Related: [[2026-12-02 v16 hold check caliper checklist]], [[2026-11-24 RL4 Robotiq pick-and-place procedure]], [[2026-11-30 Sync test plan]], [[D10 Handheld mechanism]].
 
+> Sections 2, 5 and 6 contain errors. Section 7 corrects them and wins where they differ.
+
 ## 1. Plain version
 
 **Idea (Martyn, 2026-12-02).** The Dex1-1 arrives early to mid-January. Until then, build a complete handheld from what exists: the printed v16 rod, sleeve, controller and D435i head, plus the lab's Robotiq 2F-85 (with its UR coupling plate) in place of the Dex1-1. Only one new part is printed: a clamp between the v16 rod and the Robotiq. Everything is then tested as a real handheld (delay measurement, calibration, trigger to gripper, cables), so the later Dex1-1 swap only changes the clamp and the offset file.
@@ -53,3 +55,20 @@ Source: Robotiq [2F-85 / 2F-140 General manual, 2021-06-23](https://blog.robotiq
 - Concept: sandwich plate (thickness t about 6 to 10 mm) on the head front face: shallow pocket 45.5 × 55 to locate on the head plate (the head front has no locating feature), 4 × Ø3.4 at x ±5, z ±15 with nut pockets and longer M3 screws (16 mm + t), Ø50 / 4 × M6 + dowel pattern on the front for the coupling, cable exit for the pigtail.
 - Lever arm: pad midpoint y = −7.94 + t + 147.1; tracked point (−13.21, −99.97, 0); distance 245.5 mm for t = 6, 249.2 mm for t = 10 (computed; 147.1 mm from the manual, open pads). Dex1-1 v16: 204.4 mm.
 - Unverified: jaw direction (the dowel position fixes the coupling's rotation; must be matched to the jaw axis x so `hand_tip_rot_cols` stays valid), real thread/hole fit of the printed plate.
+
+## 7. First CAD concept and corrections (2026-12-02, Fusion)
+
+**Plain version.** A first clamp is drawn and sits in its own assembly, but it is not ready to print: the cable plug on the official coupling model hits the rod. Everything else that was checked is clear. Example: with this clamp the pad middle is 245.4 mm from the tracked point instead of 204.4 mm.
+
+- New Fusion files: `1 Parts/robotiq-clamp` (one body, not parametric, 43.6 cm³) and `2 Assemblies/ASM robotiq-path`. ASM real-path was not changed.
+- Clamp: 12 mm plate, Ø62.8 boss 3.2 mm high (the coupling's back is a cup, Ø63 and 3 mm deep), 4 M6 with nuts, dowel hole, 4 M3 with nuts in the front, 3 locating lips, cable notch. Screws planned: 4 × M3 × 25, 4 × M6 × 12 (reasoned only).
+- Checked (solid overlap / nearest gap): camera to coupling 4.9 mm, camera to gripper base 6.0 mm, camera to clamp 6.2 mm, clamp to rod 6.0 mm, coupling plug to head 0.4 mm. Clamp to coupling: 5.3 mm³ overlap, cause not found. Camera to head: overlap test failed, distance 0.
+- **Open collision:** M8 plug of GRP-ES-CPL-062 overlaps the rod (78 + 233 + 191 mm³) at y about -27 to -17, z about -42 to -29. Whether the fitted coupling is this one is not checked: the photo shows a cable leaving sideways.
+- Offset from CAD, open pads: (0.0428, -0.0140, -0.2412) m, provisional, not in any config. Method check: the same calculation gives back the v16 Dex1-1 value.
+- Closing moves the pads 13.6 mm forward (thread "Check a printed clamp ring for the Robotiq", 2026-11-24), so one fixed offset fits one opening only.
+
+**Corrections to this note:**
+- Section 6 camera clearance of 8.5 mm counted the camera plate only, not the camera. A 6 mm plate is too thin.
+- Section 6 lever arm used 147.1 mm. In the CAD the gripper sinks 2.9 mm into the coupling and the flange sinks 3.0 mm into its back, so flange to open pad middle is 141.0 mm. `robot_tip_m` (0.154) may therefore be about 6 mm too long; the ruler gave 150 mm. Not changed; to be measured.
+- Section 2 "921 g with coupling": manual table, not weighed. Section 2 says the pendant TCP agrees; with the 7.25 mm adapter that is not settled.
+- v16 caliper check 4 is not valid: the rear cap face is covered by the clamp plate, and the sleeve "front end" is a bounding-box edge of a tilted part. All four readings repeat the CAD number because the caliper was set to it first; check 3 was reported that way by Martyn, the others are not known.

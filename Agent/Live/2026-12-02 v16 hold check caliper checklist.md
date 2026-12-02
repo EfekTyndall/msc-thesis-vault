@@ -40,3 +40,7 @@ Check: record a short take with the Dex1-1 pad tip resting on a fixed mark on th
 - Calipers results (Martyn).
 - Replay take with rotation, after the caliper check.
 - Config switch: already done by Martyn on 2026-12-02 (`dex1-1-handheld` commit `defacf0`, pushed); value verified here against `real-adapter/README.md`, this note and Fusion (204.4 mm length), no change needed.
+
+## 5. Readings (Martyn, 2026-12-02) and correction
+
+Reported: 30.94 mm; Ø49.2; 133.26 × 115.88 mm; 85.23 mm. Check 3 was done by setting the expected length and comparing with the part. All readings equal the CAD value to 0.01 mm, so they show "no visible difference", not a measured error. **Check 4 is withdrawn:** the rear cap face is covered by the clamp plate and the sleeve "front end" is a bounding-box edge of a tilted part. The position of controller and sleeve is therefore not confirmed. A replacement check is open.
