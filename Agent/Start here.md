@@ -36,6 +36,7 @@ Source tags in the Research list: **bib** = papers in `msc-thesis/thesis/literat
 - [[2026-11-26 Test data layout]]: where every recording and replay log lives (Mac `msc-thesis/data/`), rules for new data
 - [[2026-11-30 Sync test plan]]: plan for the locked sync method (D06): T1 camera vs PICO pose at a marker board, T2 gripper sine test, delay file, checks; scripts proposed, not built
 - [[2026-12-02 Hardware folder cleanup and v16 hand tip]]: 80 MB of finished or superseded hardware files archived, RL4 (Robotiq pick-and-place) hand tip switched to the printed v16 rod, PICO official model licence (internal use only)
+- [[2026-12-02 v16 hold check caliper checklist]]: four caliper checks of the printed v16 rod against the CAD (the fixed controller-to-pad offset) and the short replay check with wrist rotation; not run yet
 
 ## By Red Line step
 
