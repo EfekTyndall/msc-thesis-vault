@@ -46,6 +46,7 @@ Source tags in the Research list: **bib** = papers in `msc-thesis/thesis/literat
 - [[2026-11-20 Interim hardware while the Dex1-1 is delayed]] (report): why the Replay Ladder exists, interim hardware
 - [[2026-11-23 RL3 real UR10e replay procedure]] (report): how to replay on the real robot
 - [[2026-11-12 Lab computers and gripper connections]] (report): Robotiq power and serial, lab wiring
+- [[2026-12-02 Bigger multicolor axis cube]] (research, wide): bigger axis cube with X red, Y green, Z blue; AMS painting vs glued parts vs marker
 - [[2026-11-10 Research gaps from the PICO sim test]] (research, wide): gaps G1–G9 (trigger, force cap and others)
 
 **Step 2, RL5 (D435i + recorder)**
