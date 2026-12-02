@@ -38,3 +38,10 @@ Source: Robotiq [2F-85 / 2F-140 General manual, 2021-06-23](https://blog.robotiq
 
 - Martyn's OK for the plan; where the gripper cable ends (Pi bridge vs Jetson).
 - Whether to print the clamp before or after reading the manual pattern.
+
+## 5. Clamp concept (proposed 2026-12-02, nothing drawn)
+
+- **Finding:** per `hardware/realsense-d435i/README.md` the D435i head bolts onto the rod plate in place of the gripper clamp (4 × M3 × 16, 4 × Ø3.4 at x ±5, z ±15, tongue groove). Rod plate, head and gripper clamp therefore share one slot; the head cannot sit beside a clamp on the rod plate as built.
+- **Option A (reuse head, print only the clamp):** a sandwich plate fixed to the head's front face with the same four M3 holes (longer screws, nut pockets in the new plate), carrying the Ø50 / 4 × M6 + dowel pattern of the Robotiq coupling and a cable exit. Needs the head's front face to be free and the camera (row 1, z 40 to 64) to clear the coupling disc (radius 37.5): to be checked in Fusion.
+- **Option B:** one new part that replaces the head and carries both the camera plate and the Robotiq pattern; reprints the head, so it goes against "print only the clamp".
+- **Lever arm (estimate):** manual 147.1 mm from the coupling face to the pad midpoint (open, RL4 note) plus the plate stack puts the pad about 245 to 250 mm from the tracked point, against 204.4 mm for the Dex1-1 v16. Computed in CAD later; the offset goes in its own versioned file.
