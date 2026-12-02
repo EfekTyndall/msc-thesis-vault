@@ -38,6 +38,8 @@ Source: Robotiq [2F-85 / 2F-140 General manual, 2021-06-23](https://blog.robotiq
 
 ## 4. Open
 
+> Status 2026-12-02 evening (end-day): Martyn's OK given; one part `robotiq-head` saved (§14–16). Still open: print orientation and supports (decide 2026-12-03, then print); v16 hold check (caliper check 4 invalid, needs a replacement); `robot_tip_m` (flange to pad middle, measure at the robot); the printed d435i-head notes say row 1 but the robot uses row 3 (§16); optional cleanup in Fusion (Untitled drafts, two draft STEP backups, `robotiq-clamp`, `GRP-ES-CPL-062`). Older list below is superseded.
+
 - Martyn's OK for the plan; where the gripper cable ends (Pi bridge vs Jetson).
 - Whether to print the clamp before or after reading the manual pattern.
 
