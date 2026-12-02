@@ -146,3 +146,11 @@ Source: Robotiq [2F-85 / 2F-140 General manual, 2021-06-23](https://blog.robotiq
 
 - Martyn: save as `1 Parts/robotiq-head` (done, only the draft 2 body); thickening the back beside the rod is allowed; camera and gripper must keep the same position relative to each other. Not thickened for now, see estimate.
 - **Estimate (hand calculation, not FEA, not tested):** 0.921 kg (manual), centre of mass 60 mm from the coupling plus 7 mm disc: 0.61 Nm at rest, 1.8 Nm with an assumed factor of 3 for movement. 26 N per M6 screw, 12.7 mm between M6 and the M3 hole line, 25 x 7 mm section (assumed): 1.6 MPa and 0.012 mm bend (E 2000 MPa assumed). A drop or a knock, layer adhesion and the camera plate are not covered.
+
+## 15. New part in the assembly (2026-12-02)
+
+- Martyn: camera on the robot is in the second row from the top, right holes; coupling and adapter have the same diameter; cable bend is fine; printing is decided 2026-12-03.
+- `ASM robotiq-path`: `robotiq-head` replaces `robotiq-clamp` and `d435i-mount`; coupling and gripper 11 mm back and turned 180°. Camera in row 2, holes x -10 and 35 (12.5 mm to the +x side). Reading used: "top" = row nearest the disc, "right" = the +x pair seen from in front of the camera. To be confirmed by Martyn.
+- Checked in the assembly: camera screw holes line up with the part's holes (35.0 and -10.0, measured). Gaps (mm): camera to coupling 14.7, to gripper base 14.7; spring to part 4.1, to rod 20.9; overmold to part 1.8. No overlap except 0.23 mm³ with the rod (not traced); camera to part: overlap test failed, gap 0. Coupling to gripper model overlap as in section 10 (147.9 mm³, not resolved).
+- Section 11 view numbers and the camera pose used row 1 centred; not redone for row 2.
+- Offset unchanged, provisional, in no config.
