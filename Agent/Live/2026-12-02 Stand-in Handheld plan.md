@@ -118,3 +118,14 @@ Source: Robotiq [2F-85 / 2F-140 General manual, 2021-06-23](https://blog.robotiq
 - With rim contact the CAD gives flange to open pad middle 7.25 + 144.0 = 151.25 mm (ruler 150, `robot_tip_m` 154). The "about 6 mm" in section 9 becomes about 3 mm. Not changed, to be measured.
 - Option B (one new part replacing head and clamp, rim 7.25 mm in front of the rod plate, 10.25 mm thick at the ring) would remove the mismatch and is still one print. Strength and nut pockets not checked. Section 5 had rejected it only because it reprints the head.
 - **Disc thickness 7 mm (Martyn, 2026-12-02; the 7.25 mm caliper value may be a wrong measurement).** With 7.0: gripper 11.0 mm further from the camera than on the robot, pads about 7.6 % smaller and about 20 px higher, flange to open pad middle 151.0 mm. The design target for option B is 7.0 mm. `rl4_robotiq.json` and the sim still use 7.25 mm (not changed).
+
+## 12. One-part head, first draft (2026-12-02, Martyn's yes to design; not printed, not saved in Fusion)
+
+**Plain version.** One part replaces camera head and clamp: the camera plate stays the same, the Robotiq coupling bolts straight on, with its rim 7.0 mm in front of the rod plate as on the robot. Example: pad middle 234.4 mm from the tracked point instead of 245.4 mm. For the comparison: same nominal camera-to-gripper distance as on the robot (row 1 and rim contact assumed, not checked on the robot).
+
+- Unsaved Fusion document "Untitled" (body `robotiq-head`, one solid, 63.9 cm³); backup `dex1-1-handheld/hardware/robotiq-2f85-reference/files/robotiq-head-draft.step` (git-ignored). Existing Fusion files not changed by this step.
+- Made from the d435i-head solid: camera plate kept; rod plate 6.8 mm plus Ø62.8 ring 10.0 mm thick; tongue groove, 4 M3 with nuts in the front; 4 M6 with nut pockets open at the back beside the rod; dowel hole on the camera side (as on the robot), so the cable leaves at -x.
+- Screws (reasoned): M3 × 16 as before; M6 × 16 fits here (end 2.5 mm behind the back, beside the rod; nut fully engaged).
+- Checked with coupling and gripper moved 11 mm back and turned 180°: no overlap with rod, coupling, cable or gripper. Control: 0.1 mm shift gives 190.7 mm³. Gaps (mm): camera to coupling 4.9, camera to gripper base 5.0, spring to head 3.5, to rod 20.9; overmold to head 0.25. Head to camera: overlap test failed (as before), gap 0 (the camera mounts on the plate; that plate is unchanged).
+- Offset from CAD, open pads: (0.0415, -0.0133, -0.2303) m, provisional, in no config (old offset minus 11 mm along the gripper axis; the axis came from the camera rotation in the d435i README).
+- Not checked: strength (6.8 mm plate outside the ring, web to the camera now 6.8 mm under the coupling), cable bend, print orientation and supports, M6 tool access in print, real parts.
