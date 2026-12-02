@@ -93,3 +93,17 @@ Source: Robotiq [2F-85 / 2F-140 General manual, 2021-06-23](https://blog.robotiq
 8. To measure at the robot: flange face to pad middle (`robot_tip_m` 0.154 may be about 6 mm long, section 7). Do not change it without Martyn.
 9. Driver: first the Pi bridge (`software/gripper/robotiq_2f85.py`), Jetson-direct not checked. RL4 (replay with gripper) has no gripper while it is on the handheld.
 10. Ask Martyn before any download; nothing is printed before Martyn reviews the CAD.
+
+## 10. Right coupling placed and clamp notch closed (2026-12-02, Fusion, not yet saved)
+
+**Plain version.** The real coupling (GRP-CPL-062) now sits in `ASM robotiq-path` in place of the ES one. Its cable leaves sideways along the jaw line, 5.0 mm in front of the contact face, so the clamp needs no cable notch. Example: the cable's spring stays 3.5 mm from the clamp and 29.7 mm from the rod. For the comparison: the gripper did not move, so the pad is still 245.4 mm from the tracked point.
+
+- **Clamp:** notch at the bottom closed (volume 43.57 to 44.54 cm³, one solid body). Checked against every visible solid in the assembly: no overlap.
+- **5.3 mm³ overlap:** gone. Old clamp and new coupling give 0.00 mm³ (control: shifting the clamp 0.01 mm forward gives 13.7 mm³, so the check does see overlaps). It was found with the ES coupling; its cause there was not searched.
+- **Nearest gaps (mm):** spring to clamp 3.5, to gripper base 2.4, to head 18.9, to rod 29.7; cable to clamp 3.7; overmold to clamp 0.25 (ring clearance is 0.1 on radius, so the ring touches first); clamp screws to clamp 0.2; coupling to head 9.0, to rod 16.6, to camera 4.9; camera to gripper base 6.0.
+- **Offset:** not recomputed from scratch. Gripper, rod and head positions are the same, the new coupling has the same thickness (16.9 mm) and seats, and the pad distance repeats (245.4 mm). Still provisional (0.0428, -0.0140, -0.2412) m, in no config.
+- **Not resolved:** coupling to gripper model overlaps 0.2 mm on one ring (94.7 mm³, gripper ring at y 14.86, coupling floor at 15.06) plus 51.3 mm³ at the contacts. The rims meet at y 17.96, so the rim is taken as the stop (reasoned, not measured).
+- **Model limits:** only the straight cable in the STEP was checked. The real cable bends down after the spring; that path, the camera USB cable and the jaw direction against the dowel are not checked.
+- **Screws (reasoned):** M6 × 12 reaches 8.5 mm past the contact face, 4.5 mm into a pocket with a nut about 5 mm thick; a lock washer makes it less. M6 × 16 would stick out past the clamp back unless a washer of about 1 mm or more is used (12.5 - 12.0 = 0.5 mm).
+- **Swap (reasoned):** the M6 heads sit inside the coupling, so the gripper must come off the coupling (4 × M5) to reach them. Each change between robot and handheld is 4 × M5 plus 4 × M6.
+- **Open:** save `robotiq-clamp` and `ASM robotiq-path` (Martyn's OK), then update the clamp reference in the assembly (it still shows v1) and repeat the check there.
