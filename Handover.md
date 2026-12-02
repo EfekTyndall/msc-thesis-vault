@@ -60,7 +60,7 @@ Local-only files on the Mac (never in Git, never in a zip of the folder):
 CAD and print files (not in Git while in development):
 - [ ] `hardware/real-adapter/files/real-adapter-v9.f3d` and `real-adapter-v9.step` were tracked on `main` from b8ae783 (2026-11-16) until PR #12 removed them (merged 2026-11-19); they stay in the Git history, so the handover method must drop them. The step 1 grep reports "Binary file …real-adapter-v9.f3d matches" (compressed data, strings "D28" and "d05"; no real reference); since PR #12 the file is no longer in the tree, so the grep no longer reports it (2026-11-22)
 - [ ] Export only the latest version of each part (STEP, plus STL if wanted); no earlier versions
-- [ ] Licences: Unitree STEP/URDF derivatives (dummy, dummy shell) have no stated licence: internal use only, not shared; PICO controller scan (CC BY) needs the author credit; the Glock shell folder was removed on 2026-12-02 (its CC BY 4.0 credit is still due if any sleeve part derives from it; D10 says the sleeve follows gun shells); the official PICO controller model in `hardware/pico-4-ultra-official/` has no recorded source or licence yet: record it, or keep it out of the shared repo
+- [ ] Licences: Unitree STEP/URDF derivatives (dummy, dummy shell) have no stated licence: internal use only, not shared; PICO controller scan (CC BY) needs the author credit; the Glock shell folder was removed on 2026-12-02 (Martyn: the sleeve is a new design, no part derives from the shell, so no CC BY credit is due; if the thesis mentions it as related work, cite it); the official PICO controller model in `hardware/pico-4-ultra-official/` is all rights reserved by PICO (SDK `LICENSE.md`): it is git-ignored and must stay out of the shared repo and the handover
 
 ## 3. Done
 
