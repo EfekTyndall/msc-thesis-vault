@@ -1,4 +1,13 @@
 repo,commit,date,author,ai_assisted,subject
+msc-thesis,656fb677d0,2026-12-02,Martyn,yes,DATA.md: T1 sync calibration take (2026-12-01)
+msc-thesis,20a5953461,2026-12-02,Martyn,yes,"CLAUDE.md and instructions mirror: direct-to-main workflow, dex1-1-handheld code stays local (2026-12-02)"
+msc-thesis,b5a6c7f679,2026-12-01,Martyn,yes,DATA.md: T1 sync calibration take (2026-12-01)
+msc-thesis,08f1a551c5,2026-11-30,EfekTyndall,yes,CLAUDE.md and instructions mirror: deep research asks first; thread length rule (#62)
+msc-thesis,c39738631a,2026-11-30,EfekTyndall,yes,"Decision log + hardware specs: handheld rod v16 (D10, handheld mechanism) (#61)"
+msc-thesis,e06c07f2f3,2026-11-30,Martyn,no,Add additional sources
+msc-thesis,b704736881,2026-11-29,Martyn,yes,"setup: allow git commit, push and gh pr create in the dex1-1-handheld local settings"
+msc-thesis,007cb01bc4,2026-11-29,Claude,yes,Project-instructions copy: match the wording added to the project settings
+msc-thesis,173dee9ea2,2026-11-29,Claude,yes,CLAUDE.md rule 12 and project-instructions copy: keep the vault thesis draft gathering note current
 msc-thesis,b6321a0ba3,2026-11-27,Claude,yes,Decision log: sync method (D06 recording and synchronisation)
 msc-thesis,f198821f63,2026-11-27,Claude,yes,docs: add reference-before-building to research rule
 msc-thesis,98e8260b20,2026-11-27,Claude,yes,docs: add reference-before-building rule to project-instructions mirror
@@ -127,6 +136,41 @@ msc-thesis,fd878ec944,2026-10-23,Martyn,no,Add references from Zotero
 msc-thesis,99150c7f5e,2026-10-23,Martyn Devin Somba,yes,"Update thesis plan: proposal approval, open items, docs master copy"
 msc-thesis,91af3448e4,2026-10-23,Martyn Devin Somba,yes,"Add proposal, research notes and thesis plan as Markdown; drop proposal PDF"
 msc-thesis,3d03fbdf19,2026-10-23,Martyn Devin Somba,yes,"Initial thesis repository: structure, conventions, h_da LaTeX template"
+msc-thesis-vault,6a8ddac937,2026-12-02,Martyn,yes,CLAUDE.md and record-decision: direct-to-main workflow for msc-thesis (2026-12-02)
+msc-thesis-vault,7f900018e8,2026-12-02,Claude,yes,Axis cube note: print outcome and final approach
+msc-thesis-vault,3a6a3cb205,2026-12-02,Claude,yes,Update axis cube note: 2x size and text change
+msc-thesis-vault,8c80e1db82,2026-12-02,Claude,yes,Add research note: bigger multicolor axis cube
+msc-thesis-vault,8f479a8133,2026-12-02,Claude,yes,Add Explainers index note and list it in Start here
+msc-thesis-vault,2a862bd306,2026-12-01,Claude,yes,Daily 2026-12-01: T1 delay take failed check noted
+msc-thesis-vault,60d8567f5c,2026-12-01,Claude,yes,"End of day 2026-12-01: daily note closed, Daily/2026-12-02 created, thesis draft sync row updated"
+msc-thesis-vault,2512f18c9a,2026-12-01,Martyn,no,"Sync test T1: first session status, calibration passed, delay take failed bar"
+msc-thesis-vault,a4d0b85a5c,2026-12-01,Martyn,no,Thesis draft gathering: camera-to-controller offset read from CAD (2026-12-01)
+msc-thesis-vault,8c63d5d7a9,2026-12-01,Claude,yes,"Sync plan: A4 board printed, square measured 35 mm"
+msc-thesis-vault,5355a38078,2026-12-01,Claude,yes,"Sync plan and explainer: A4 board (35 mm squares) chosen, robominds board as backup"
+msc-thesis-vault,eba3a28404,2026-12-01,Claude,yes,"Sync plan and explainer: UMI board comes from a generator script, not a PDF"
+msc-thesis-vault,1f5476d8bf,2026-12-01,Claude,yes,Start here: list sync explainer under Explainers
+msc-thesis-vault,ec5899c782,2026-12-01,Claude,yes,Add camera and controller sync explainer
+msc-thesis-vault,4a8fc32536,2026-12-01,Claude,yes,Daily 2026-12-01: clamp print defects as future fix item
+msc-thesis-vault,91e1365693,2026-12-01,Claude,yes,"Daily 2026-12-01: inserts arrived, PR #31 merged, rod v16 print result"
+msc-thesis-vault,ab618a56df,2026-11-30,Claude,yes,"CLAUDE.md: deep research asks first; point rules 1-8 to msc-thesis (token review, Martyn OK 2026-11-30)"
+msc-thesis-vault,8bc59de065,2026-11-30,Claude,yes,Add token use review report
+msc-thesis-vault,b4b6328422,2026-11-30,Claude,yes,"Sync test plan: scripts built (dex1-1-handheld PR #31), desk self-test result"
+msc-thesis-vault,4b7daecb4e,2026-11-30,Claude,yes,2026-12-01 TODO: switch Jetson dex1-1-handheld clone to main
+msc-thesis-vault,6625d9dbde,2026-11-30,Claude,yes,"2026-12-01 daily, Waiting, thesis draft: PRs #29/#30/#61 merged, literature.bib committed, D435i back on Pi"
+msc-thesis-vault,3beaae9f32,2026-11-30,Claude,yes,"Close 2026-11-30: daily summary, open TODOs moved to 2026-12-01"
+msc-thesis-vault,2241a78f94,2026-11-30,Claude,yes,"Sync test plan (D06): camera vs PICO marker-board test, gripper sine test, checks, delay file proposal; index, thesis draft, AI register updated"
+msc-thesis-vault,2d90cc8d7b,2026-11-30,Claude,yes,"Waiting: sleeve halves snap poorly and open easily (Martyn, later)"
+msc-thesis-vault,4fca28816c,2026-11-30,Claude,yes,Thesis draft: recorder buttons tested live with PICO (PR #29)
+msc-thesis-vault,b4bcbe3a5b,2026-11-30,Claude,yes,Zotero sync-method sources added by Martyn: tick in Waiting and daily note; extras stay open
+msc-thesis-vault,d357818dc1,2026-11-30,Claude,yes,"D10: real-adapter v16 rod layout (controller raised, tracked point on gripper axis, flange block dropped)"
+msc-thesis-vault,c4300ef76b,2026-11-30,Claude,yes,Thesis draft: recorder G8 buttons in dex1-1-handheld PR #29 (desk-tested)
+msc-thesis-vault,1d1208dc82,2026-11-30,Martyn,yes,"RL5: 10 min camera-only take passed (17981 frames, max gap 36.2 ms); plan, thesis draft gathering and daily updated"
+msc-thesis-vault,f2bf659ed1,2026-11-30,Claude,yes,Daily 2026-11-30: push out Handheld Rethink decision date until Replay Ladder is done (Martyn)
+msc-thesis-vault,7d6d0720c0,2026-11-29,Claude,yes,Daily 2026-11-30: add D435i rod head print and PR #28 merge
+msc-thesis-vault,128ea45d7d,2026-11-29,Claude,yes,"CLAUDE.md rule 12: keep the thesis draft gathering note current (Martyn, 2026-11-29)"
+msc-thesis-vault,4d412fa31c,2026-11-29,Claude,yes,"Thesis draft gathering: second pass (meetings, daily notes), Chapter 2 outline from bib, results plan"
+msc-thesis-vault,3f49809e70,2026-11-29,Claude,yes,Thesis draft gathering note: all work so far by chapter with status marks; chapter hubs link to it; Start here and AI register updated
+msc-thesis-vault,15e89e3fdb,2026-11-29,Claude,yes,Weekly audit 2026-11-29: Handover new hits and counts; AI-assisted commit list and counts
 msc-thesis-vault,faa86a8199,2026-11-27,Claude,yes,"End of day 2026-11-27: daily note, Monday note, Waiting, sources to add to Zotero"
 msc-thesis-vault,ff87ef62a7,2026-11-27,Claude,yes,Start here: note deleted sync artifact pages
 msc-thesis-vault,f914763214,2026-11-27,Claude,yes,"Lock sync method in D06; archive superseded RL5 sync notes; update index, Waiting, roadmap, daily"
@@ -661,6 +705,15 @@ msc-thesis-vault,8c82029ce4,2026-10-23,Martyn,no,vault: 2026-10-23 21:07:27
 msc-thesis-vault,35ac95af0c,2026-10-23,Martyn,no,vault backup: 2026-10-23 21:01:12
 msc-thesis-vault,86c106c5fc,2026-10-23,Martyn Devin Somba,yes,Templates: switch back to Templater syntax
 msc-thesis-vault,48ee03086b,2026-10-23,Martyn Devin Somba,yes,"Initial vault: notes, decisions, templates, CLAUDE.md, record-decision skill"
+dex1-1-handheld,ef7d6fe477,2026-12-01,Martyn,yes,"D435i head: flat PLA reprint (plate 6), plate 5 caliper check, checksum"
+dex1-1-handheld,25fa34ca8d,2026-12-01,Martyn,yes,D435i head README: camera-body check and camera-to-controller offset
+dex1-1-handheld,9f9fe2541f,2026-12-01,Martyn,no,Ignore downloaded RealSense D400 camera models
+dex1-1-handheld,a8d40fc3c4,2026-12-01,Claude,yes,sync: add A4 print file generator for the UMI ChArUco board
+dex1-1-handheld,430636723e,2026-12-01,EfekTyndall,yes,"Add sync scripts (camera vs PICO rotation matching, gripper sine test) (#31)"
+dex1-1-handheld,218053871b,2026-11-30,EfekTyndall,yes,"real-adapter v16: new rod layout, M3 x 20 rear screws, D435i head pose for v16 (#30)"
+dex1-1-handheld,e421389cf7,2026-11-30,EfekTyndall,yes,"Recorder: grip double-click cancels, 0.35 s double-click window, 2 s trim recorded (#29)"
+dex1-1-handheld,b5c839bb78,2026-11-29,Martyn,no,"print queue 5: D435i head sliced (plate 5, 1 h 43 min, 48.8 g, no support)"
+dex1-1-handheld,49afc5b5f8,2026-11-29,Martyn,no,"realsense-d435i: D435i head for the rod, print queue section 5"
 dex1-1-handheld,f511c05468,2026-11-27,Claude,yes,recorder: remove delay_xcorr.py (delay method not adopted)
 dex1-1-handheld,e0eeee32f8,2026-11-26,Martyn,no,"sim docs: copy the joint log from the replay computer, not a fixed fractal-pc/Desktop path"
 dex1-1-handheld,2d6019c47b,2026-11-26,Claude,yes,inspect_take: list every hole in the camera stream with its time and frames missing
