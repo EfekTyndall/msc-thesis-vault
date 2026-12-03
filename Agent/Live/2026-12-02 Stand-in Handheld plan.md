@@ -238,3 +238,10 @@ Martyn: the PLA in the lab is plain Ultrafuse PLA (version 4.3, 28.02.2020), not
 - Corner (hand calculation, assumed 100 N knock, no stress concentration, solid material): 10.4 MPa against 21.2 MPa across layers (factor 2.0), 34.7 MPa along (3.3); against flexural 54.9 (5.3) and 98 (9.4). Infill and shells lower these.
 - PETG (Spectrum, no direction stated): tensile strength 35 MPa, elongation at break 10 %. The earlier "ten times" stretch claim was wrong: PETG 10 % against PLA 4.2 % flat (2.4 times) and 1.2 % upright (8 times); different standards, PETG direction not stated, so indicative only.
 - Unchanged: lay the plate-and-arm plane flat; ring clearance from the measured gripper body (0.1 mm is too tight).
+
+## 24. Print settings proposal (2026-12-03, to be decided with Martyn; nothing printed)
+
+- Martyn: all prints so far used 15 % sparse infill, including the Dex1-1 clamp that snapped; settings should follow the part. The datasheet strengths in sections 21 to 23 are for solid test pieces, so they do not apply to 15 % infill.
+- Proposal (engineering reasoning, not from a datasheet): plate-and-arm plane flat on the bed (on its side); many walls instead of high infill, because bending stress is highest at the surface where the walls are: 0.4 mm nozzle, 8 to 9 walls make the 7 mm plate solid and 5 walls the 4 mm ring wall; infill about 40 % for the remaining core; the ring clearance set from the measured gripper body.
+- Mass: at most about 100 g if fully solid (78.7 cm3 times 1.29 g/cm3, PETG specific gravity from the Spectrum sheet); 15 % infill is lighter.
+- To test: hang about 2.8 kg (3 times 0.921 kg) on a dummy where the gripper's centre sits and measure the bend.
