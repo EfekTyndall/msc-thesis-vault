@@ -163,3 +163,7 @@ Source: Robotiq [2F-85 / 2F-140 General manual, 2021-06-23](https://blog.robotiq
 - `ASM robotiq-path` v4: camera holes (35.0, -0.99, 78.0) and (-10.0, -0.99, 78.0) mm match the part's row 3 holes (measured). Gaps (mm): camera to gripper base 24.3, to coupling 24.7, no overlap; camera to part: overlap test failed, gap 0 (they touch). Other gaps unchanged.
 - `real-adapter` (v16) and `2F85_Opened` (v1) not saved.
 - The printed d435i-head notes recommend row 1; the robot uses row 3.
+
+## 17. Old clamp not saved (2026-12-03)
+
+`1 Parts/robotiq-clamp` (v1) is superseded by `1 Parts/robotiq-head`. Its notch-closed edit could not be saved: the save reports success but no version 2 appears, and Martyn sees the file stuck on "loading" in the Fusion data panel. v1 on the server is the version with the wrong-coupling notch. Not needed, not printed. Saved and current: `robotiq-head` v1, `ASM robotiq-path` v4.
