@@ -93,3 +93,15 @@ No UMI-family paper uses a clamped-on sleeve around a VR controller as the load-
 
 - Grip-centre position in rod v16 (Fusion read when reachable) and real masses (scale still pending, [[Waiting]]).
 - Whether a brace or balancer is used must be the same in every handheld session and reported (operator effort comparison).
+
+## 8. Update after Martyn's test (2026-12-03, evening)
+
+Martyn: Velcro does not fix it. Held normally, only the pinky and ring finger touch the sleeve; the rest of the hand is on the bare controller. When lifted, those two fingers are all that keeps the sleeve on, and on shaking the sleeve opens and falls. Martyn's choice: a longer grip and a sleeve that is 100 % secure.
+
+**Reading (reasoned, not tested).** The sleeve is not in the hand's load path at all: it is a clip-on that the hand barely holds, so the gripper's weight reaches the hand only through the sleeve's friction on the controller. Strapping the clip cannot fix that; the grip itself must be the part the hand holds.
+
+**Option B1 (recommended): full-wrap grip shell.** One printed grip the whole hand wraps (like the community gun shells D10 followed, Printables 1481698), longer than the controller grip (target at least 100 mm, CCOHS), closed by M3 screws into the heat-set inserts, with a printed stop so the controller cannot slide toward the pommel. Load path: hand to shell to rod; the controller only rides inside. Leverage (computed, idealised): the hand reacts the 1.8 N·m as a force pair of M / grip length, 47 N over 38 mm against about 18 N over 100 mm.
+- Open design checks before CAD: (1) the PICO 4 Ultra pommel has 2 LEDs that D10 keeps uncovered, so a longer grip cannot simply extend past the pommel; the extension may have to go as a palm-heel or web rest beside the LEDs (tracking test needed); (2) trigger, grip-button and A/B window clearance; (3) tracked point and hand-tip offset must be recomputed and the calibration version bumped if the controller moves in the shell.
+- Carries over to the Dex1-1 path (same shell, same rod).
+
+**Option B2: screws only (S2).** Quicker, keeps the tracked point, but the sleeve stays a friction clip with two fingers on it and no extra length. Does not answer Martyn's "longer".
