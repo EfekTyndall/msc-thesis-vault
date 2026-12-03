@@ -253,3 +253,16 @@ Martyn: the PLA in the lab is plain Ultrafuse PLA (version 4.3, 28.02.2020), not
 - **Correction to section 23:** the ring is bore 75.2 on 75.0, a clearance of 0.2 mm on the diameter, the same as the Dex1-1 clamp (49.2 on 49.0). I called it "too tight" by mixing 0.1 mm on the radius with 0.2 mm on the diameter. It stays; a fit-test set of three 4 mm gauge rings (bore 75.2, 75.4, 75.6) checks the printer. Closing the 0.5 mm split shrinks the bore by about 0.16 mm (reasoned), so with 75.2 the cap clamps lightly.
 - Files (local, git-ignored, `dex1-1-handheld/hardware/robotiq-2f85-reference/files/`, STL in mm, high refinement): `robotiq-head-ring-v1-print-A-on-its-side.stl` (100 mm high, resting on the ring ear), `robotiq-head-ring-v1-print-B-plate-flat.stl` (plate back face on the bed, the orientation that snapped the Dex1-1 clamp), `robotiq-ring-cap-v1-print.stl` (flat, ring axis vertical), `robotiq-gauge-ring-75.2/75.4/75.6.stl`, `robotiq-ring-print-orientation.step`.
 - Orientation A needs support under the plate and cradle side (the ring ear is the lowest point; plate side about 22 mm and cradle about 28 mm above the bed, estimated, not sliced). Not checked in a slicer.
+
+## 26. Handoff to a printing thread (10 lines, 2026-12-03)
+
+1. Goal: print the Stand-in Handheld head (`1 Parts/robotiq-head-ring`: one part with the 7 mm camera disc, curved cradle and gripper ring, plus a screwed cap), test it, mount the Robotiq 2F-85. Martyn prints today; nothing is printed yet.
+2. Fusion: `robotiq-head-ring` v1 and `ASM robotiq-path` v5 saved; `robotiq-clamp` and `robotiq-head` are obsolete (clamp stuck on save). `real-adapter v16` and `2F85_Opened` show unsaved changes that are not from this work: do not save.
+3. Files (local, git-ignored, `dex1-1-handheld/hardware/robotiq-2f85-reference/files/`): head STL A (on its side) and B (plate flat), cap STL, gauge rings 75.2/75.4/75.6, `robotiq-ring-print-orientation.step`. Not sliced; A needs support (section 25).
+4. First print: the three 4 mm gauge rings on the real gripper body (75.0 mm confirmed); ring bore 75.2 equals the Dex1-1 clamp clearance (0.2 mm on the diameter).
+5. Layers: Martyn's Dex1-1 clamp snapped when printed standing up (layers across the corner load); datasheets in sections 21 to 23; the lab PLA is Ultrafuse PLA v4.3 (upright tensile 21.2 vs flat 34.7 MPa), PETG Spectrum High Speed has no direction data.
+6. Settings proposal (section 24, not from a datasheet): 8 to 9 walls, about 40 % infill (all earlier prints used 15 %), plastic open (PETG leaning), do not anneal the ring.
+7. Test: hang about 2.8 kg on a dummy at the gripper centre (mass 0.921 kg from the manual, factor 3), measure the bend; Fusion has a Static Stress study (not tried).
+8. Camera: row 3 from the coupling (second from the far end), right holes, as on the robot (Martyn); rim contact assumed (Martyn: same diameter).
+9. Open: provisional offset (0.0415, -0.0133, -0.2303) m not in any config; gripper and coupling model overlap 147.9 mm3 (assumed rim stop); `robot_tip_m` (0.154) and the 7.25 vs 7.0 mm disc in configs; v16 hold check still open.
+10. Ask Martyn before saving Fusion files, downloading anything, or changing configs; nothing goes to `dex1-1-handheld` Git.
