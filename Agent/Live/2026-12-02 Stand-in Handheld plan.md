@@ -245,3 +245,11 @@ Martyn: the PLA in the lab is plain Ultrafuse PLA (version 4.3, 28.02.2020), not
 - Proposal (engineering reasoning, not from a datasheet): plate-and-arm plane flat on the bed (on its side); many walls instead of high infill, because bending stress is highest at the surface where the walls are: 0.4 mm nozzle, 8 to 9 walls make the 7 mm plate solid and 5 walls the 4 mm ring wall; infill about 40 % for the remaining core; the ring clearance set from the measured gripper body.
 - Mass: at most about 100 g if fully solid (78.7 cm3 times 1.29 g/cm3, PETG specific gravity from the Spectrum sheet); 15 % infill is lighter.
 - To test: hang about 2.8 kg (3 times 0.921 kg) on a dummy where the gripper's centre sits and measure the bend.
+
+## 25. Assembly updated, print files (2026-12-03)
+
+- Martyn confirmed the gripper body is 75 mm (calipers) and asked for the print files; printing planned for today.
+- `ASM robotiq-path` v5 (saved): `robotiq-head-ring` replaces `robotiq-head`. Checks as in sections 18 and 19: no overlap with coupling, cable or gripper (open); rod sliver 0.23 mm3; gap head to cap 0.5 mm (the split); ring to gripper body 0.1 mm radial; camera holes at (35.0, -0.99, 78.0) and (-10.0, -0.99, 78.0) as before.
+- **Correction to section 23:** the ring is bore 75.2 on 75.0, a clearance of 0.2 mm on the diameter, the same as the Dex1-1 clamp (49.2 on 49.0). I called it "too tight" by mixing 0.1 mm on the radius with 0.2 mm on the diameter. It stays; a fit-test set of three 4 mm gauge rings (bore 75.2, 75.4, 75.6) checks the printer. Closing the 0.5 mm split shrinks the bore by about 0.16 mm (reasoned), so with 75.2 the cap clamps lightly.
+- Files (local, git-ignored, `dex1-1-handheld/hardware/robotiq-2f85-reference/files/`, STL in mm, high refinement): `robotiq-head-ring-v1-print-A-on-its-side.stl` (100 mm high, resting on the ring ear), `robotiq-head-ring-v1-print-B-plate-flat.stl` (plate back face on the bed, the orientation that snapped the Dex1-1 clamp), `robotiq-ring-cap-v1-print.stl` (flat, ring axis vertical), `robotiq-gauge-ring-75.2/75.4/75.6.stl`, `robotiq-ring-print-orientation.step`.
+- Orientation A needs support under the plate and cradle side (the ring ear is the lowest point; plate side about 22 mm and cradle about 28 mm above the bed, estimated, not sliced). Not checked in a slicer.
