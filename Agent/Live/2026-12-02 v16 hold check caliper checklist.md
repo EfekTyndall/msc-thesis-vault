@@ -44,3 +44,30 @@ Check: record a short take with the Dex1-1 pad tip resting on a fixed mark on th
 ## 5. Readings (Martyn, 2026-12-02) and correction
 
 Reported: 30.94 mm; Ø49.2; 133.26 × 115.88 mm; 85.23 mm. Check 3 was done by setting the expected length and comparing with the part. All readings equal the CAD value to 0.01 mm, so they show "no visible difference", not a measured error. **Check 4 is withdrawn:** the rear cap face is covered by the clamp plate and the sleeve "front end" is a bounding-box edge of a tilted part. The position of controller and sleeve is therefore not confirmed. A replacement check is open.
+
+## 6. Replacement check 4' (2026-12-03, Dex1-1 not needed) — readings pending
+
+**Plain version.** Why: `hand_tip` (the 204.4 mm from the PICO tracked point to the pad midpoint) is only right if the controller sits where the CAD puts it relative to the head interface (the rod plate and the D435i head plate). Check 4 used the Dex1-1 rear cap, which is not here and was hidden by the clamp, and Martyn's readings were set to the CAD value first. Example: if the controller seats 2 mm further back in the sleeve than in the CAD, the real tracked point is 2 mm further from the pad and every handheld tip pose is off by 2 mm along the gripper axis. What it means for the comparison: one fixed offset error on the handheld side only, never on the VR side.
+
+**What is measured.** One gap in open air along the gripper axis (CAD y): from the exposed rear face of the D435i head plate to the front-most point of the controller's tracking ring. Both surfaces face each other, nothing is between them (the rod plate is only x ±12 mm wide; the sleeve starts 50 mm further back).
+
+| Item | Value | Source |
+|---|---|---|
+| Head plate rear face | y = −16.94 mm, flat, exposed strip x −27.5 to −12 mm, z −33 to 22 mm | Fusion `ASM camera-offset` v5, head `d435i-mount` v4 (read-only, 2026-12-03); printed on this face on the bed (flat) |
+| Controller ring front-most point | y = −44.91 mm at x −15.4, z 15.0 mm (nodes within 3 mm of it: x −29.7 to −1.7, z 9.3 to 19.5) | scan mesh `PICO 4 Ultra controller (scan reduced to 1 mm)`, nodes in world frame (computed) |
+| **Target gap** | **27.97 mm**, pass **27.0 to 29.0 mm** (±1.0, 1 mm of gap is 1 mm of tip offset) | computed; matches README 28.0 / 28.1 mm |
+
+Caution: the scan is reduced to 1 mm and the controller shape differs slightly between units; read ±1 mm as the combined uncertainty. Fusion's bounding box of the mesh is looser than the mesh itself (it gave y = −32.14 mm), so the number above comes from the mesh nodes.
+
+**Caliper steps for Martyn (head on the rod, no Dex1-1, no Fusion needed):**
+1. Look at the head plate from the controller side. The rod plate sits in its middle; on one side the head plate overhangs by 27.5 mm, on the other by 18 mm. Use the side with the **larger overhang** (the exposed flat strip, 15.5 mm wide beyond the rod plate).
+2. Find the front-most point of the controller's tracking ring in front of that strip (the ring part nearest the head). It is about 12 mm in from the strip's outer edge and about 7 mm below the head plate's top edge.
+3. Close the caliper, press zero. **Do not set it to 27.97 first.** Use the small inside jaws (upper jaws).
+4. Put one jaw tip flat on the strip (head plate rear face) and the other against the ring's front-most point, caliper kept parallel to the gripper axis (in line with the rod plate normal). Rock it slightly sideways and take the **smallest** reading.
+5. Repeat 3 times (re-seat the caliper each time) and write down all three numbers before looking at the target.
+6. Also write down the head's own thickness at the same spot if easy: head plate rear face to front face should be 9.0 mm (CAD −16.94 to −7.94), as a cross-check that the strip is the plate face and not a fillet.
+7. Pass if the mean is 27.0 to 29.0 mm and the three readings agree within 0.5 mm. If it fails: a smaller gap means the controller sits further forward than the CAD, a larger gap further back; the pad-to-tracked-point distance is then (204.4 − Δ) or (204.4 + Δ) mm, Δ = |mean − 27.97|. Do not edit the config silently.
+
+**Not covered:** the controller's position across (x) and up (z). The x and z error of the tracked point stays with the sync calibration (T1 and T2 of [[2026-11-30 Sync test plan]]); the ring front is not a point that locates x or z within 1 mm. The tracked point itself is inside the controller (not caliper-checkable).
+
+Result (Martyn's three readings and pass or fail): **not yet measured**.
