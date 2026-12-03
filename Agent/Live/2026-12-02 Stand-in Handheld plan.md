@@ -192,3 +192,14 @@ Source: Robotiq [2F-85 / 2F-140 General manual, 2021-06-23](https://blog.robotiq
 - Martyn: "looks good". Saved as `1 Parts/robotiq-head-ring` v1 (both bodies). Not in the assembly, not printed.
 - Strength has not been measured. Three ways: hand calculation, simulation in Fusion, load test on the printed part.
 - Hand calculation at the corner (44 x 7 mm section, bending resistance 359 mm3, the plate alone, the bolts ignored): gripper at rest 0.61 Nm gives 1.7 MPa; an assumed 100 N knock at the ring (37.4 mm from the plate front) gives 10.4 MPa. Print material limit not looked up.
+
+## 21. Print direction and plastic (2026-12-03, datasheets read; nothing printed)
+
+**Plain version.** Martyn's test: the Dex1-1 clamp base (`adapter-clamp`) printed standing up (plate vertical, arm horizontal, slicer screenshot) snapped when the base was bent by hand. Example: bending the arm pulls the vertical plate along its height, which is the build direction, so the layers are pulled apart. For the comparison: the same applies to the stand-in head, so it is printed with the plate-and-arm plane lying flat on the bed (on its side).
+
+- Datasheets (Martyn's links, read 2026-12-03; both PDFs had to be read from a local copy):
+  - **PLA, "Innofil3D PLA"** (the shop listing says BASF Ultrafuse PLA; same product assumed, unverified), ISO 527, printed on an Ultimaker 2 at 210 °C, 2 shells, 45° infill. Tensile strength, XY / Z: 38.08 / 28.84 MPa at 100 % infill (Z = 76 %); 24.12 / 14.68 MPa at 50 % infill (Z = 61 %). Elongation at break XY / Z at 100 %: 2.84 / 1.10 %. E modulus XY / Z at 100 %: 2852 / 3150 MPa. Tg about 60 °C. Source: sheet p. 2.
+  - **PETG, "PET-G Premium High Speed" (Spectrum)**: tensile strength 35 MPa, elongation at break 10 %, tensile modulus 2990 MPa (D 638), flexural strength 64 MPa and modulus 2000 MPa (D 790), Tg 80 °C, HDT 70 °C. Print orientation of the specimens and any Z value: not stated. Source: sheet p. 1.
+  - Both sheets say the values are indicative only, not for design (the PETG sheet in its disclaimer). The PLA and PETG tests use different standards and specimens, so the numbers are not directly comparable.
+- Corner check (hand calculation from section 20, assumed 100 N knock, no stress concentration): 10.4 MPa. Against PLA across layers: 2.8 at 100 % infill, 1.4 at 50 %; along layers: 3.7 and 2.3. PETG: no Z value, so no factor.
+- Orientation reasoning: lie the plate-and-arm plane flat so the corner bends within the layers; the camera plate (tilted about x) lies in the same plane. Weak spots: ring bottom (hoop stress across layers, mostly compression), ear screws. Supports, overhangs and bed contact area not checked.
