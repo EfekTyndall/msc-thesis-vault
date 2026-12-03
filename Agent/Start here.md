@@ -82,6 +82,7 @@ Source tags in the Research list: **bib** = papers in `msc-thesis/thesis/literat
 - [[2026-11-12 Real-path handheld improvement proposals]] (research, wide)
 - [[2026-11-18 Plate 2c fit and sleeve slip diagnosis]] (report): sleeve slip still open
 - [[2026-11-09 Grip sleeve snap-fit closure]] (research, wide): closure survey deferred
+- [[2026-12-03 Stand-in Handheld sleeve hold and grip leverage]] (research): sleeve opens and grip too short with the Robotiq; strap test, then screwed seams; brace or balancer only if still front-heavy
 - [[2026-11-06 M3 heat-set inserts for the adapter boss]] (research, wide)
 - [[2026-11-16 PETG plate 1 stringing and snap fit]] (report)
 - [[2026-11-02 Handheld trigger survey]] (research, bib): related work for D10 (handheld mechanism)
