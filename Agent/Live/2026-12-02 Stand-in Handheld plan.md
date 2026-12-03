@@ -178,3 +178,11 @@ Source: Robotiq [2F-85 / 2F-140 General manual, 2021-06-23](https://blog.robotiq
 - Checked against the bodies of `ASM robotiq-path` v4: no overlap with coupling, cable or gripper (open). Gaps (mm): ring to gripper 0.1 all round, cap to camera 20.7, ring to cable spring 19.5. The 0.23 mm3 rod overlap is a sliver at the shared face y -16.94 (rounding). Camera overlap test failed as before.
 - Not checked: strength, gripper closing (only the open model), real body diameter, printing (the arm stands 50 mm off the plate).
 - One more step per gripper swap: 2 x M3.
+
+## 19. Ring variant, stronger corner (2026-12-03, replaces the arm in section 18; not saved, not printed)
+
+- Martyn: the corner between plate and arm must be thick enough, curved like the Dex1-1.
+- The flat arm (20 x 6 mm) is now a curved cradle 44 mm wide around the underside of the coupling: inner radius 38.5, outer radius 47 at the plate going down to 43 at the ring (8.5 to about 5 mm thick). Groove below the rod's tongue (z -33 down) closed.
+- Solid cross-sections (measured): plate just under the coupling 308 mm2 (was 140, calculated), arm at y 0 351 mm2 and at y 15 288 mm2 (was 120, calculated). The plate stays 7 mm thick there; the gain is width. No inside rounding at the corner: the coupling fills it.
+- Checked: no overlap with coupling, cable, gripper (open); only the 0.23 mm3 rod sliver; cradle to rod 1.9 mm; nothing removed from `robotiq-head`. A first try filled part of the tongue groove (52.7 mm3 overlap with the rod) and was corrected.
+- Volume 78.7 cm3 plus cap 6.8. STEP: `robotiq-head-ring-draft-2.step`. Strength still not calculated.
