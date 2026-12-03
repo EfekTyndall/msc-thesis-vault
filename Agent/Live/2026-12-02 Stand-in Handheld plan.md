@@ -167,3 +167,14 @@ Source: Robotiq [2F-85 / 2F-140 General manual, 2021-06-23](https://blog.robotiq
 ## 17. Old clamp not saved (2026-12-03)
 
 `1 Parts/robotiq-clamp` (v1) is superseded by `1 Parts/robotiq-head`. Its notch-closed edit could not be saved: the save reports success but no version 2 appears, and Martyn sees the file stuck on "loading" in the Fusion data panel. v1 on the server is the version with the wrong-coupling notch. Not needed, not printed. Saved and current: `robotiq-head` v1, `ASM robotiq-path` v4.
+
+## 18. Ring variant of the head (2026-12-03, draft, not saved in Fusion, not printed)
+
+**Plain version.** Like the Dex1-1 clamp: an arm runs under the coupling from the plate and carries a ring around the gripper body; the top half is a screwed cap. Example: if the gripper is knocked downwards, the ring carries part of the load instead of only the 7 mm disc. For the comparison: camera and gripper positions are unchanged, so view and offset are unchanged.
+
+- Martyn's sketch, measured from the screenshot: ring at about y 22 to 34 around the gripper body, arm below at z -38 to -44. The first reading in chat (collar on the coupling) was wrong, as was "gripper rear 84.9 mm wide": the rear body is a Ø75 cylinder from y 7.0 to 33.8; 84.9 mm is further forward.
+- Reference: real-adapter v16 clamp base and cap (ring Ø49.2 on Ø49.0, 4 mm wall, 12 mm long, 0.5 mm split, 2 x M3 ears). Ours: Ø75.2 on Ø75.0, 4 mm wall, y 21.5 to 33.5, 0.5 mm split, 2 x M3 ears at x +-46 (M3 x 12 and nut, reasoned); arm 20 wide, 6 thick (Dex1-1: 10 wide).
+- Two bodies in an unsaved "Untitled" document: `robotiq-head-ring` (69.8 cm3, head alone 57.4) and `robotiq-ring-cap` (6.8 cm3). STEP: `robotiq-head-ring-draft.step` (git-ignored).
+- Checked against the bodies of `ASM robotiq-path` v4: no overlap with coupling, cable or gripper (open). Gaps (mm): ring to gripper 0.1 all round, cap to camera 20.7, ring to cable spring 19.5. The 0.23 mm3 rod overlap is a sliver at the shared face y -16.94 (rounding). Camera overlap test failed as before.
+- Not checked: strength, gripper closing (only the open model), real body diameter, printing (the arm stands 50 mm off the plate).
+- One more step per gripper swap: 2 x M3.
