@@ -203,3 +203,21 @@ Source: Robotiq [2F-85 / 2F-140 General manual, 2021-06-23](https://blog.robotiq
   - Both sheets say the values are indicative only, not for design (the PETG sheet in its disclaimer). The PLA and PETG tests use different standards and specimens, so the numbers are not directly comparable.
 - Corner check (hand calculation from section 20, assumed 100 N knock, no stress concentration): 10.4 MPa. Against PLA across layers: 2.8 at 100 % infill, 1.4 at 50 %; along layers: 3.7 and 2.3. PETG: no Z value, so no factor.
 - Orientation reasoning: lie the plate-and-arm plane flat so the corner bends within the layers; the camera plate (tilted about x) lies in the same plane. Weak spots: ring bottom (hoop stress across layers, mostly compression), ear screws. Supports, overhangs and bed contact area not checked.
+
+## 22. Correction: PLA datasheet (2026-12-03, replaces the PLA numbers in section 21)
+
+Martyn: the PLA is Ultrafuse PLA Tough, not Innofil3D PLA. Source: BASF Ultrafuse PLA Tough technical data sheet, version 2.2 (20.10.2023), mechanical properties table; test specimens milled from printed blocks (solid), printed on an Ultimaker S5 at 220 °C, 0.4 mm nozzle, 40 mm/s.
+
+| Property (ISO) | XY, flat | ZX, upright (layers across the load) |
+| --- | --- | --- |
+| Tensile strength | 40 MPa | 28 MPa (70 %) |
+| Elongation at break | 7.4 % | 2.5 % |
+| Flexural strength | 73 MPa | 51 MPa (70 %) |
+| Charpy unnotched | 33 kJ/m2 | 10 kJ/m2 (30 %) |
+| Charpy notched | 18 kJ/m2 | 2.5 kJ/m2 (14 %) |
+
+- On its edge (XZ, annealed per the column header): flexural 75 MPa, Charpy unnotched 34 (54.1 annealed), notched 8.6 (19.8 annealed) kJ/m2. HDT A 55 °C, 65 °C annealed. Glass transition 62 °C.
+- Annealing: 120 °C for 30 min; the sheet reports up to +2 % thickness and -1 % width on tensile bars. Not done to the ring unless the fit is measured afterwards.
+- Corner (hand calculation, assumed 100 N knock, no stress concentration, solid material): 10.4 MPa against 28 MPa across layers (factor 2.7), 40 MPa along (3.8); against flexural 51 (4.9) and 73 (7.0). Infill and shells lower these.
+- The earlier statement that PETG stretches "about ten times" further than PLA came from the wrong sheet. PLA Tough is 7.4 % flat against PETG 10 % (different standards and specimens, PETG print direction not stated), so the choice is open.
+- Ring bore: 0.1 mm clearance on 75 mm is too tight for printing (the v16 clamp uses 0.2 mm; the D435i head note records prints up to 0.4 mm thicker on small features). Set from the measured gripper body.
