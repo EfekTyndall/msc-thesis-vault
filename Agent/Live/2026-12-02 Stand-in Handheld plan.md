@@ -186,3 +186,9 @@ Source: Robotiq [2F-85 / 2F-140 General manual, 2021-06-23](https://blog.robotiq
 - Solid cross-sections (measured): plate just under the coupling 308 mm2 (was 140, calculated), arm at y 0 351 mm2 and at y 15 288 mm2 (was 120, calculated). The plate stays 7 mm thick there; the gain is width. No inside rounding at the corner: the coupling fills it.
 - Checked: no overlap with coupling, cable, gripper (open); only the 0.23 mm3 rod sliver; cradle to rod 1.9 mm; nothing removed from `robotiq-head`. A first try filled part of the tongue groove (52.7 mm3 overlap with the rod) and was corrected.
 - Volume 78.7 cm3 plus cap 6.8. STEP: `robotiq-head-ring-draft-2.step`. Strength still not calculated.
+
+## 20. Saved, and how strength is checked (2026-12-03)
+
+- Martyn: "looks good". Saved as `1 Parts/robotiq-head-ring` v1 (both bodies). Not in the assembly, not printed.
+- Strength has not been measured. Three ways: hand calculation, simulation in Fusion, load test on the printed part.
+- Hand calculation at the corner (44 x 7 mm section, bending resistance 359 mm3, the plate alone, the bolts ignored): gripper at rest 0.61 Nm gives 1.7 MPa; an assumed 100 N knock at the ring (37.4 mm from the plate front) gives 10.4 MPa. Print material limit not looked up.
