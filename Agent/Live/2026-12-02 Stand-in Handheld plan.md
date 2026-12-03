@@ -266,3 +266,12 @@ Martyn: the PLA in the lab is plain Ultrafuse PLA (version 4.3, 28.02.2020), not
 8. Camera: row 3 from the coupling (second from the far end), right holes, as on the robot (Martyn); rim contact assumed (Martyn: same diameter).
 9. Open: provisional offset (0.0415, -0.0133, -0.2303) m not in any config; gripper and coupling model overlap 147.9 mm3 (assumed rim stop); `robot_tip_m` (0.154) and the 7.25 vs 7.0 mm disc in configs; v16 hold check still open.
 10. Ask Martyn before saving Fusion files, downloading anything, or changing configs; nothing goes to `dex1-1-handheld` Git.
+
+## 27. Gauge-ring fit test and bore 75.4 mm (2026-12-03)
+
+- Fit test (Martyn, PETG, 2 walls, 15 % infill, on the gripper body measured at 75.0 mm): 75.2 too small, 75.4 fits best, 75.6 a bit looser than 75.4.
+- Split checked in Fusion before the edit: head and cap are two half rings with the same centre; each split face is 0.25 mm off the centre plane (gap 0.5 mm). So the bore stays round when open, and closing the gap would make it 0.5 mm shorter in the screw direction. The "about 0.16 mm" in section 25 was the rule for a ring with one slit and does not apply to this cap clamp.
+- Result (reasoned, from the gauge test): at 75.4 the head and cap slide on snugly; the screws then squeeze the body before the 0.5 mm gap closes, so the gap stays partly open when tight. At 75.2 the halves would already be too tight before clamping.
+- Edit: `robotiq-head-ring` saved as v2 in Fusion: one Offset Faces feature, "bore 75.4 (gauge fit 2026-12-03)", on both bore faces (head and cap), 0.1 mm on the radius. Checked after the edit: both bores 75.400 mm, outer 83.2 mm and the split faces unchanged, feature healthy. `ASM robotiq-path` not updated (still v1 of the part).
+- Files (local, git-ignored, same folder as section 25): `robotiq-head-ring-v2-print-A-on-its-side.stl`, `robotiq-head-ring-v2-print-B-plate-flat.stl`, `robotiq-ring-cap-v2-print.stl`. Placed in the same print pose as the v1 files (bounding boxes match to 0.01 mm). The cap changed too. v1 files kept; the folder `tmp-v2-designframe/` holds design-frame exports and can be deleted.
+
