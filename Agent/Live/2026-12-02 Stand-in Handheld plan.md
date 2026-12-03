@@ -221,3 +221,20 @@ Martyn: the PLA is Ultrafuse PLA Tough, not Innofil3D PLA. Source: BASF Ultrafus
 - Corner (hand calculation, assumed 100 N knock, no stress concentration, solid material): 10.4 MPa against 28 MPa across layers (factor 2.7), 40 MPa along (3.8); against flexural 51 (4.9) and 73 (7.0). Infill and shells lower these.
 - The earlier statement that PETG stretches "about ten times" further than PLA came from the wrong sheet. PLA Tough is 7.4 % flat against PETG 10 % (different standards and specimens, PETG print direction not stated), so the choice is open.
 - Ring bore: 0.1 mm clearance on 75 mm is too tight for printing (the v16 clamp uses 0.2 mm; the D435i head note records prints up to 0.4 mm thicker on small features). Set from the measured gripper body.
+
+## 23. Correction 2: PLA datasheet (2026-12-03, replaces sections 21 and 22 for the PLA numbers)
+
+Martyn: the PLA in the lab is plain Ultrafuse PLA (version 4.3, 28.02.2020), not Innofil3D PLA (section 21) and not PLA Tough (section 22); the RS-Online copy was read from a local copy (the page refused a direct download). Source: BASF Ultrafuse PLA technical data sheet v4.3, mechanical properties table. The sheet does not state specimen print settings.
+
+| Property (ISO) | XY, flat | ZX, upright | Upright as a share of flat |
+| --- | --- | --- | --- |
+| Tensile strength | 34.7 MPa | 21.2 MPa | 61 % |
+| Elongation at break | 4.2 % | 1.2 % | 29 % |
+| Flexural strength | 98.0 MPa | 54.9 MPa | 56 % |
+| Charpy unnotched | 13.2 kJ/m2 | 4.3 kJ/m2 | 33 % |
+| Charpy notched | 2.5 kJ/m2 | 1.7 kJ/m2 | 68 % |
+
+- On its edge (XZ): flexural strength 105 MPa, Charpy unnotched 14.3, notched 1.9 kJ/m2. HDT 55 °C (1.8 MPa), 65 °C (0.45 MPa), glass transition 61 °C; drying 60 °C for 4 to 16 h.
+- Corner (hand calculation, assumed 100 N knock, no stress concentration, solid material): 10.4 MPa against 21.2 MPa across layers (factor 2.0), 34.7 MPa along (3.3); against flexural 54.9 (5.3) and 98 (9.4). Infill and shells lower these.
+- PETG (Spectrum, no direction stated): tensile strength 35 MPa, elongation at break 10 %. The earlier "ten times" stretch claim was wrong: PETG 10 % against PLA 4.2 % flat (2.4 times) and 1.2 % upright (8 times); different standards, PETG direction not stated, so indicative only.
+- Unchanged: lay the plate-and-arm plane flat; ring clearance from the measured gripper body (0.1 mm is too tight).
