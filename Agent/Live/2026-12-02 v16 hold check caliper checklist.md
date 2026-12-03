@@ -74,4 +74,6 @@ Picture (2026-12-03): side view and rear view with the measuring point marked, d
 
 **Not covered:** the controller's position across (x) and up (z). The x and z error of the tracked point stays with the sync calibration (T1 and T2 of [[2026-11-30 Sync test plan]]); the ring front is not a point that locates x or z within 1 mm. The tracked point itself is inside the controller (not caliper-checkable).
 
-Result (Martyn's three readings and pass or fail): **not yet measured**.
+**Method change 2026-12-03 (no room for caliper jaws):** go/no-go blocks slid into the gap. A block goes in only if the gap is at least as thick as the block. Pass: the 27.0 mm block goes in and the 29.0 mm block does not go in at all. Fail low: 27.0 does not go in (gap < 27.0, controller too far forward). Fail high: 29.0 goes in (gap >= 29.0, controller too far back). Block sizes are measured with the caliper on the bench.
+
+Result (Martyn, 2026-12-03, 17:06 UTC): a square block of 27.25 to 27.30 mm (caliper, bench) fits into the gap between the ring front-most point and the head plate rear face. So the gap is at least 27.3 mm: **lower bound passed** (>= 27.0). Upper bound (< 29.0) **not tested yet**; it needs a block of 29.0 mm that must not fit. How snug the 27.3 block was is not recorded. Overall: open (half done).
