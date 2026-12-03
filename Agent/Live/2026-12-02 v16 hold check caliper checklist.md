@@ -59,6 +59,10 @@ Reported: 30.94 mm; Ø49.2; 133.26 × 115.88 mm; 85.23 mm. Check 3 was done by s
 
 Caution: the scan is reduced to 1 mm and the controller shape differs slightly between units; read ±1 mm as the combined uncertainty. Fusion's bounding box of the mesh is looser than the mesh itself (it gave y = −32.14 mm), so the number above comes from the mesh nodes.
 
+![[2026-12-03-v16-check4-where-to-measure.png]]
+
+Picture (2026-12-03): side view and rear view with the measuring point marked, drawn from the Fusion controller scan nodes and head plate faces (`Agent/Live/img/`).
+
 **Caliper steps for Martyn (head on the rod, no Dex1-1, no Fusion needed):**
 1. Look at the head plate from the controller side. The rod plate sits in its middle; on one side the head plate overhangs by 27.5 mm, on the other by 18 mm. Use the side with the **larger overhang** (the exposed flat strip, 15.5 mm wide beyond the rod plate).
 2. Find the front-most point of the controller's tracking ring in front of that strip (the ring part nearest the head). It is about 12 mm in from the strip's outer edge and about 7 mm below the head plate's top edge.
