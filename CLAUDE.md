@@ -1,6 +1,6 @@
 # MSc thesis vault: notes and decisions
 
-Obsidian vault for the MSc thesis (handheld vs VR-teleop demonstrations for GR00T / π0.5). This vault holds the thinking; the sibling repo `msc-thesis` holds LaTeX, analysis, data index and `docs/` (proposal, research notes, thesis plan, hardware specs); `dex1-1-handheld` holds code and CAD documentation (shared with the company at the end, so no vault IDs, vault paths or Claude files there; handover list in `Handover.md`). `Home.md` is the dashboard.
+Obsidian vault for the MSc thesis (handheld vs VR-teleop demonstrations for GR00T / π0.5). This vault holds the thinking; the sibling repo `msc-thesis` holds LaTeX, analysis, data index and `docs/` (proposal, research notes, thesis plan, hardware specs); `dex1-1-handheld` holds code and CAD documentation (shared with the company at the end, so no vault IDs or vault paths there, and no Claude files or mentions in tracked files; local, untracked `.claude/` and `CLAUDE.local.md` are allowed because `.git/info/exclude` hides them, never commit them (Martyn, 2026-12-03); handover list in `Handover.md`). `Home.md` is the dashboard.
 
 ## Layout
 - `Literature/@<citekey>.md` from Zotero Integration; citekey = Better BibTeX key in `msc-thesis/thesis/literature.bib`

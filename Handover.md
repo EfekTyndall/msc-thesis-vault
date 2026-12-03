@@ -7,7 +7,7 @@ tags: [handover]
 
 **Kept current by:** the weekly cloud audit (Sundays), which runs the check below and adds new hits to section 2.
 
-**Rule until then:** no new vault IDs, vault paths, thesis-repo paths or Claude mentions go into `dex1-1-handheld`. If one is unavoidable, add it to the list below.
+**Rule until then:** no new vault IDs, vault paths, thesis-repo paths or Claude mentions go into tracked files of `dex1-1-handheld` (local, untracked `.claude/` and `CLAUDE.local.md` are fine, hidden by `.git/info/exclude`). If one is unavoidable, add it to the list below.
 
 ## 1. Re-run the check (finds everything, also items added later)
 
