@@ -278,3 +278,5 @@ Martyn: the PLA in the lab is plain Ultrafuse PLA (version 4.3, 28.02.2020), not
 ## 28. Grip shell, variant 2 (2026-12-04, draft)
 
 Martyn gave the go for the full-wrap shell (option B1 (screwed full-wrap grip) in [[2026-12-03 Stand-in Handheld sleeve hold and grip leverage]]), variant 2 (pommel LEDs left open, palm rest beside them). Draft in an unsaved Fusion document: two halves with 4 × M3 lugs into inserts, 0.4 mm seam gap, same seat and rod boss as sleeve A, yoke behind the pommel (grip about 34 mm longer). No overlap with `ASM robotiq-path` v5; tracked point unchanged by construction. Details, checks and print directions: [[2026-12-04 Stand-in Handheld grip shell variant 2]].
+
+Rejected by Martyn the same day (screw lugs affect comfort; the yoke has no clear purpose; the hand must hold the whole sleeve surface). Alternatives: [[2026-12-04 Stand-in Handheld grip alternatives]].

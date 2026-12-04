@@ -4,6 +4,8 @@ tags: [report, hardware, stand-in-handheld, grip-shell, cad]
 ---
 # Stand-in Handheld: grip shell, variant 2 (draft CAD, not saved, not printed)
 
+> **Rejected by Martyn, 2026-12-04, 11:04.** Reasons: (1) the side screw lugs sit where the hand holds, so they affect comfort; (2) the yoke behind the pommel has no clear purpose to him. His point: the rod loads the sleeve from underneath and nothing on top counters it, so the hand must hold the whole sleeve surface. Two alternatives were named: a sleeve whose whole surface the hand can hold, or a controller mounted at the back with the trigger sent to the gripper some other way. Follow-up: [[2026-12-04 Stand-in Handheld grip alternatives]]. The sections below stay as the record of the draft.
+
 Related: [[2026-12-03 Stand-in Handheld sleeve hold and grip leverage]] (option B1, full-wrap shell), [[2026-12-02 Stand-in Handheld plan]], [[2026-11-18 Plate 2c fit and sleeve slip diagnosis]], [[D10 Handheld mechanism]].
 
 ## 1. Plain version
