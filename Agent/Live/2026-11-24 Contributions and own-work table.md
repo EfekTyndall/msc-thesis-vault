@@ -33,6 +33,7 @@ Each contribution names the result that backs it. Status as of 2026-11-24.
 | Grip sleeve around the PICO controller (PETG, two halves) | built | own CAD, Fusion | design, 20+ versions, print tests | CAD edits partly via the Fusion connector |
 | Adapter rod + two-piece clamp ring to the Dex1-1 | built | own CAD | design, fit tests on the printed dummy; v16 layout set by Martyn (2026-11-30) | partly: v15/v16 rod and assembly edits via the Fusion connector |
 | Robotiq head `robotiq-head` (Stand-in Handheld; replaces the clamp plate and the D435i mount) | built (CAD saved 2026-12-02; printed and assembled 2026-12-03) | own idea and constraints; team adapter and Robotiq coupling STEP as reference | separate assembly, one-new-part limit, camera row and rim contact set by Martyn (2026-12-02); print decision 2026-12-03 | yes: drawn by Claude via the Fusion connector |
+| Grip shell `grip-shell` (Stand-in Handheld, variant 2; replaces the snap sleeve) | built (draft CAD 2026-12-04, not printed) | sleeve A seat and boss (own); Glock shell pommel frame as precedent | option and variant chosen by Martyn | yes: drawn by Claude via the Fusion connector |
 | PICO 4 Ultra Enterprise controller and headset | reused | PICO | — | no |
 | Controller shape reference | reused | Thingiverse 7350019 scan, CC BY | used as reference geometry | no |
 | Gun-shell reference for grip and trigger | reused (reference only) | Printables 1481698, CC BY 4.0 | not printed | no |
