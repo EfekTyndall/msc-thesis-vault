@@ -53,3 +53,15 @@ No source found for a trigger-less controller used as a tracker with a separate 
 - Finger map of the current hold (not measured).
 - Whether the Dex1-1, which loads the hand with 0.84 N·m, also needs the shorter lever (B) or only the sleeve fix (A).
 - Whether B should be built before mid-January at all, given the Robotiq stand-in lives about six weeks.
+
+## 6. Update after Martyn's hold photos and a slide-on check (2026-12-04, computed from the scan, reasoned for the rest)
+
+**Photos (Martyn, 2026-12-04, three views of the hold).** Read from the pictures, not measured: the thumb lies on top over the thumbstick plate; the index, middle and ring fingertips sit on the bare white controller at and just in front of the green sleeve's front edge; the palm heel and the little finger are on the green sleeve near the pommel. So most of the hand holds the bare controller and the sleeve only takes the back end of the grip, as Martyn reported on 2026-12-03.
+
+**Slide-on check (computed).** For a rigid one-piece sleeve slid on from the pommel end, every controller section behind the sleeve's front edge must fit inside the sleeve's front opening (inner profile = scan section plus 0.3 mm). Method: scan sections every 1.5 mm, polar radius per angle from the front-edge centre, centres following the fitted grip axis (drift 0.12 mm in x and 0.89 mm in z per 10 mm of y). Result: the grip swells between about y 35 and 45, so a front edge at y 12 (today's sleeve) is blocked by about 2.8 mm; y 20 by 1.4 mm; y 24 by 0.6 mm; y 30 is the first edge that passes (0.02 mm, i.e. no clearance); y 40 passes. With a straight push along y instead of the fitted axis the blocking is larger (4.96 mm at y 12, 0.64 mm at y 30). Model limits: rigid sleeve, no tilt, scan noise a few tenths of a millimetre.
+
+**Consequence.** A rigid one-piece sleeve can only start at about y 30, which leaves the fingers' zone (y below about 30) bare, so option A1 as written (one-piece, extended to where the hand sits) does not work. A sleeve that covers the finger zone has to be in at least two pieces, so a seam and a closure remain. Remaining forms, none drawn or tested:
+- Two pieces closed by screw lugs, as in variant 2 (rejected for comfort).
+- Two pieces closed by a sliding dovetail along the seam and locked by an underside stop (no screws on the hand surface); no precedent found for this on a controller sleeve; fit depends on print tolerance at the 0.05 to 0.1 mm level, the problem of the A2 snap seam ([[2026-11-18 Plate 2c fit and sleeve slip diagnosis]]).
+- A flexible one-piece sleeve (TPU) that stretches over the swell: it holds by friction but does not carry the torque rigidly.
+- Option B (controller at the back).
