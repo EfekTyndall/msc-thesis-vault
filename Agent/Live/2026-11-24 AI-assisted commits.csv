@@ -1,4 +1,11 @@
 repo,commit,date,author,ai_assisted,subject
+msc-thesis,136fcc1f3f,2026-12-03,Martyn,yes,Root CLAUDE.md backup: add review-before-commit rule (ponytail-review)
+msc-thesis,61325628ce,2026-12-03,Martyn,yes,Allow local untracked .claude/ and CLAUDE.local.md in dex1-1-handheld; add run-location rule
+msc-thesis,87dfe3b8bf,2026-12-02,Claude,yes,"Thesis plan: Dex1-1 delivery expected around January, latest mid-Jan 2027"
+msc-thesis,399839b5e5,2026-12-02,Martyn,yes,hardware-specs: dummy shell folder renamed to dex1-1-dummy-shell
+msc-thesis,a7d893c0c7,2026-12-02,Martyn,yes,Back up ~/thesis/CLAUDE.md and add sync rule
+msc-thesis,30125029be,2026-12-02,Claude,yes,"Local settings template: keep git commit and git push allowed, gh pr create stays removed (Martyn, 2026-12-02)"
+msc-thesis,1549fa0c77,2026-12-02,Claude,yes,"Apply 2026-11-29 and 2026-12-02 audit decisions: thesis-plan, DATA.md, hardware-specs, instructions mirror, local settings template"
 msc-thesis,656fb677d0,2026-12-02,Martyn,yes,DATA.md: T1 sync calibration take (2026-12-01)
 msc-thesis,20a5953461,2026-12-02,Martyn,yes,"CLAUDE.md and instructions mirror: direct-to-main workflow, dex1-1-handheld code stays local (2026-12-02)"
 msc-thesis,b5a6c7f679,2026-12-01,Martyn,yes,DATA.md: T1 sync calibration take (2026-12-01)
@@ -136,6 +143,57 @@ msc-thesis,fd878ec944,2026-10-23,Martyn,no,Add references from Zotero
 msc-thesis,99150c7f5e,2026-10-23,Martyn Devin Somba,yes,"Update thesis plan: proposal approval, open items, docs master copy"
 msc-thesis,91af3448e4,2026-10-23,Martyn Devin Somba,yes,"Add proposal, research notes and thesis plan as Markdown; drop proposal PDF"
 msc-thesis,3d03fbdf19,2026-10-23,Martyn Devin Somba,yes,"Initial thesis repository: structure, conventions, h_da LaTeX template"
+msc-thesis-vault,7667855fc4,2026-12-04,Martyn,no,vault backup: 2026-12-04 14:45:54
+msc-thesis-vault,dddcec7f50,2026-12-04,Martyn,no,vault backup: 2026-12-04 14:25:49
+msc-thesis-vault,262a2ed883,2026-12-04,Martyn,yes,Grip alternatives: hold photos and slide-on check
+msc-thesis-vault,4d1f6bfd50,2026-12-04,Martyn,yes,"Stand-in Handheld: variant 2 rejected, grip alternatives note"
+msc-thesis-vault,592af280f6,2026-12-04,Martyn,no,vault backup: 2026-12-04 12:05:29
+msc-thesis-vault,ec1edbd5c0,2026-12-04,Martyn,yes,"Stand-in Handheld: grip shell variant 2 draft (report, plan §28, index, gathering, AI register)"
+msc-thesis-vault,b19d7adf4b,2026-12-03,Claude,yes,"Close day 2026-12-03: daily notes, thesis draft and AI register rows"
+msc-thesis-vault,3ee63c9439,2026-12-03,Claude,yes,"Stand-in Handheld: record sleeve test result, recommend full-wrap grip shell"
+msc-thesis-vault,8816dab014,2026-12-03,Claude,yes,"Stand-in Handheld: diagnose sleeve opening and short grip, fix options"
+msc-thesis-vault,3215466bf8,2026-12-03,Martyn,no,Record v16 hold check 4' passed (gripper axis)
+msc-thesis-vault,65e9a20c9e,2026-12-03,Martyn,no,Record 27.3 mm block fit for v16 check 4'
+msc-thesis-vault,37b525d3a4,2026-12-03,Martyn,no,"Record v16 check 4' go/no-go: gap >= 27.3 mm, upper bound untested"
+msc-thesis-vault,86d7aaba21,2026-12-03,Martyn,no,Add where-to-measure picture for v16 check 4'
+msc-thesis-vault,46b42503a5,2026-12-03,Martyn,yes,Allow local untracked .claude/ and CLAUDE.local.md in dex1-1-handheld; add run-location rule
+msc-thesis-vault,efa886cbff,2026-12-03,Martyn,no,"Add replacement v16 hold check 4' (no Dex1-1), readings pending"
+msc-thesis-vault,bfc54d7f19,2026-12-03,Claude,yes,Stand-in Handheld: head-ring v2 save pending
+msc-thesis-vault,10928ca3d1,2026-12-03,Claude,yes,"Stand-in Handheld: gauge-ring fit test, bore 75.4 mm (head-ring v2)"
+msc-thesis-vault,208e5402de,2026-12-03,Martyn,yes,Stand-in Handheld: handoff to a printing thread
+msc-thesis-vault,ed0a2f7d55,2026-12-03,Martyn,yes,"Stand-in Handheld: assembly v5, print files"
+msc-thesis-vault,dac9a58073,2026-12-03,Martyn,yes,Stand-in Handheld: print settings proposal
+msc-thesis-vault,d118ab82d3,2026-12-03,Martyn,yes,Stand-in Handheld: Ultrafuse PLA datasheet v4.3
+msc-thesis-vault,564f271f73,2026-12-03,Martyn,yes,Stand-in Handheld: PLA Tough datasheet correction
+msc-thesis-vault,d470b58b31,2026-12-03,Martyn,yes,Stand-in Handheld: print direction and datasheets
+msc-thesis-vault,c5fb171ef9,2026-12-03,Martyn,yes,"Stand-in Handheld: ring head saved, strength check"
+msc-thesis-vault,262a943d5a,2026-12-03,Martyn,yes,"Stand-in Handheld: ring variant, stronger corner"
+msc-thesis-vault,0f0242e9e1,2026-12-03,Martyn,yes,Stand-in Handheld: ring variant draft
+msc-thesis-vault,2a8e37fcd2,2026-12-03,Martyn,yes,"Stand-in Handheld: old clamp not saved, superseded"
+msc-thesis-vault,5fdaffb60a,2026-12-02,Martyn,no,Stand-in Handheld: camera row wording (2nd from far end = 3rd from coupling)
+msc-thesis-vault,b9e9f3e87d,2026-12-02,Martyn,no,"End of day 2026-12-02: daily notes, Stand-in Handheld status, AI register, contributions, thesis draft row"
+msc-thesis-vault,7254a804e8,2026-12-02,Martyn,yes,Stand-in Handheld: camera row 3
+msc-thesis-vault,facbab860a,2026-12-02,Martyn,yes,Stand-in Handheld: robotiq-head in assembly
+msc-thesis-vault,e2422aafb8,2026-12-02,Martyn,yes,"Stand-in Handheld: robotiq-head saved, strength estimate"
+msc-thesis-vault,4f42e79fc6,2026-12-02,Martyn,yes,Stand-in Handheld: head draft 2 from team adapter
+msc-thesis-vault,554811dc30,2026-12-02,Martyn,yes,Stand-in Handheld: one-part head draft
+msc-thesis-vault,8f8066642a,2026-12-02,Martyn,yes,Stand-in Handheld: robot disc 7 mm
+msc-thesis-vault,f3bf0e0baf,2026-12-02,Martyn,yes,Stand-in Handheld: camera view vs robot
+msc-thesis-vault,52f8bc0d8c,2026-12-02,Martyn,yes,Stand-in Handheld: fix wording
+msc-thesis-vault,66be14a21c,2026-12-02,Martyn,yes,"Stand-in Handheld: right coupling placed, clamp notch closed"
+msc-thesis-vault,65d4ce8553,2026-12-02,Martyn,yes,Stand-in Handheld: handoff
+msc-thesis-vault,c52665fa7d,2026-12-02,Martyn,yes,Stand-in Handheld: GRP-CPL-062 coupling model
+msc-thesis-vault,a8fbda6747,2026-12-02,Martyn,yes,"Stand-in Handheld: first CAD concept, corrections; v16 caliper check 4 withdrawn"
+msc-thesis-vault,b7021f3134,2026-12-02,Martyn,no,Stand-in Handheld: option A check
+msc-thesis-vault,886b1916ce,2026-12-02,Martyn,no,Stand-in Handheld: clamp concept
+msc-thesis-vault,a83f795e93,2026-12-02,Martyn,no,Stand-in Handheld: Robotiq manual facts
+msc-thesis-vault,6681ca8e28,2026-12-02,Martyn,no,Stand-in Handheld plan (Robotiq on v16 until Dex1-1)
+msc-thesis-vault,963c5cc885,2026-12-02,Martyn,no,"v16 hold check caliper checklist; link from Start here, thesis draft, daily"
+msc-thesis-vault,d601ce8ada,2026-12-02,Claude,yes,"Dex1-1 delivery now expected around January, latest mid-Jan 2027"
+msc-thesis-vault,56405032b6,2026-12-02,Martyn,yes,"Hardware cleanup 2026-12-02: v16 hand tip note, AI register row P12, Handover licences"
+msc-thesis-vault,7bece9eb38,2026-12-02,Martyn,no,vault backup: 2026-12-02 17:05:35
+msc-thesis-vault,b20a0cb287,2026-12-02,Claude,yes,"Apply 2026-11-29 and 2026-12-02 audit decisions: D06/D07/D09 history, roadmap, Start here, AI register, contributions, draft gathering"
+msc-thesis-vault,acd7a5e0a7,2026-12-02,Claude,yes,"Weekly repo audit 2026-12-02: handover hits, AI-assisted commit list and counts"
 msc-thesis-vault,6a8ddac937,2026-12-02,Martyn,yes,CLAUDE.md and record-decision: direct-to-main workflow for msc-thesis (2026-12-02)
 msc-thesis-vault,7f900018e8,2026-12-02,Claude,yes,Axis cube note: print outcome and final approach
 msc-thesis-vault,3a6a3cb205,2026-12-02,Claude,yes,Update axis cube note: 2x size and text change
@@ -705,6 +763,13 @@ msc-thesis-vault,8c82029ce4,2026-10-23,Martyn,no,vault: 2026-10-23 21:07:27
 msc-thesis-vault,35ac95af0c,2026-10-23,Martyn,no,vault backup: 2026-10-23 21:01:12
 msc-thesis-vault,86c106c5fc,2026-10-23,Martyn Devin Somba,yes,Templates: switch back to Templater syntax
 msc-thesis-vault,48ee03086b,2026-10-23,Martyn Devin Somba,yes,"Initial vault: notes, decisions, templates, CLAUDE.md, record-decision skill"
+dex1-1-handheld,c2e3fc902b,2026-12-03,Martyn,no,Add live check page for T1 recording on the Jetson
+dex1-1-handheld,ab0d0a9858,2026-12-02,Martyn,no,delete extra space
+dex1-1-handheld,335de6f1b6,2026-12-02,Martyn,no,Ignore the official PICO controller model; README folder and licence tables
+dex1-1-handheld,defacf0a1e,2026-12-02,Martyn,no,RL4 setup: hand tip for the printed v16 rod
+dex1-1-handheld,6288177357,2026-12-02,Martyn,no,"Hardware cleanup: v16 hand tip, folder renames, docs match the files"
+dex1-1-handheld,c1b3e15408,2026-12-02,Martyn,no,Correct some comands and README information
+dex1-1-handheld,ae1cb037c2,2026-12-02,Claude,yes,"Docs: clamp-ring screws done 24 Nov, recorder in README folder table"
 dex1-1-handheld,ef7d6fe477,2026-12-01,Martyn,yes,"D435i head: flat PLA reprint (plate 6), plate 5 caliper check, checksum"
 dex1-1-handheld,25fa34ca8d,2026-12-01,Martyn,yes,D435i head README: camera-body check and camera-to-controller offset
 dex1-1-handheld,9f9fe2541f,2026-12-01,Martyn,no,Ignore downloaded RealSense D400 camera models

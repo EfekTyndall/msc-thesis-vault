@@ -42,15 +42,18 @@ Found 2026-11-29 (weekly audit; step 1 grep on `main` at 3d12de9). Line numbers 
 
 - [ ] Found 2026-12-02 (weekly audit; step 1 grep on `main` at dbe322f): gap code G8 (does pressing a control move the controller) in `software/recorder/record.py:27,281`; "G0" and `rl4_robotiq.json` in `software/sync/gripper_sine.py:11`; the Replay Ladder RL1 code in `software/xr/pose_log.py:3` and `software/sim/README.md:57` are listed above (line numbers may have moved)
 
+- [ ] Found 2026-12-06 (weekly audit; step 1 grep on `main` at c2e3fc9, 94 lines): gap code G8 (does pressing a control move the controller) in `software/recorder/README.md:34` "about 1 mm median in the G8 press test". The G8 hits in `software/recorder/record.py` and the G0 / `rl4_robotiq.json` hit in `software/sync/gripper_sine.py` listed on 2026-12-02 no longer show in the grep (not ticked; Martyn checks)
+
 Internal values:
 - [ ] `software/xr/trigger_udp.py` usage example: Mac IP `10.36.1.125`; replace with a placeholder
 - [ ] UR10e IP `10.36.11.3` in usage examples: `software/sim/README.md:112,113`, `software/sim/ur10e_replay_rtde.py:39,40`; lab PC name `fractal-pc` in `software/sim/README.md` (5 lines) and `software/sim/ur10e_replay_rtde.py` (2 lines); replace with placeholders or keep (company's choice) (found 2026-11-29)
+- [ ] Station Jetson ssh host alias in a usage comment: `software/sync/t1_record.sh:3` "ssh -L 8080:localhost:8080 station-jetson"; replace with a placeholder or keep (company's choice) (found 2026-12-06)
 - [ ] Personal names in test notes ("Martyn", e.g. `PRINT-TEST-QUEUE.md`, `SLICER-SETTINGS.md`): keep or neutralise (company's choice)
 
 Git history and GitHub:
-- [ ] 51 commits authored by `Claude <noreply@anthropic.com>` and 83 `Co-Authored-By: Claude` lines on `main` (count of 2026-12-02, weekly audit; was 51 and 75 on 2026-11-29, 43 and 66 on 2026-11-22, 34 and 55 on 2026-11-19; re-count with step 1). The step 1 author grep also matches merge subjects naming `claude/…` branches (87 lines in all)
+- [ ] 52 commits authored by `Claude <noreply@anthropic.com>` and 84 `Co-Authored-By: Claude` lines on `main` (count of 2026-12-06, weekly audit; was 51 and 83 on 2026-12-02, 51 and 75 on 2026-11-29, 43 and 66 on 2026-11-22, 34 and 55 on 2026-11-19; re-count with step 1). The step 1 author grep also matches merge subjects naming `claude/…` branches (94 lines in all on 2026-12-06)
 - [ ] Commit messages with vault or thesis references, e.g. 046fe49 "Name the vault decision codes in reference notes", f32681e "(rules carried over from msc-thesis)", 9ed8bb1 "Thesis plan §7: …", 1887328 "(D01 work order)", e15efe4 "assemblies per D01 path" (found 2026-11-22; dropped with a history rewrite or a fresh repository)
-- [ ] PR history: PRs #1–#34 (count of 2026-12-02; #1–#26 on 2026-11-29, #1–#15 on 2026-11-22) came from `claude/…` and similar branches; PR titles and bodies stay on GitHub
+- [ ] PR history: PRs #1–#34 (count of 2026-12-06, no new PRs since 2026-12-02; #1–#26 on 2026-11-29, #1–#15 on 2026-11-22) came from `claude/…` and similar branches; PR titles and bodies stay on GitHub
 - [ ] Before any history rewrite: regenerate the AI-assisted commit list (`Agent/Live/2026-11-24 AI-assisted commits.csv`) as evidence for the thesis AI register ([[2026-11-24 AI use register]])
 - [ ] Decide: rewrite history (`git filter-repo` for authors and message lines) or hand over a fresh repository with one initial commit. A fresh repository drops both the history and the PR list
 
