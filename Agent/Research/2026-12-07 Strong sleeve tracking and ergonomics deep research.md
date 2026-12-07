@@ -79,3 +79,11 @@ Usable: keep LEDs open; positive stop under the trigger; battery door reach (two
 - Real LED count and position, battery type (two AA vs one) on the controller itself.
 - Whether D is acceptable to Martyn; the grip form choice is his.
 - Tracking-degradation test design (see §7.4).
+
+## 10. Pommel-covering mounts (Martyn's picture, 2026-12-07)
+
+Picture: ProtubeVR ProTas joystick mount for the PICO 4 Ultra: a rigid cup with a rubber liner; the controller goes in pommel first from the top, so the cup covers the lower grip and the pommel, and leaves the top face, rim and trigger area open ([product page](https://protubevr.com/en/joystick-and-throttle/571-protas-joystick-pico-4.html): "Insert your Pico 4 controller into the mount", black rubber inner layer; no statement about tracking, LEDs or coverage; vendor help PDF unreadable).
+
+- **Why it can work (reasoned, unverified):** (1) in a joystick the controller stays up and in front of the headset, so rim and top-face LEDs face the cameras and the pommel LEDs are rarely needed; (2) the product is sold for the PICO 4 Ultra, which is indirect evidence that tracking is acceptable, but no tracking claim was found; (3) our D10 (handheld mechanism) rule "keep the pommel LEDs uncovered" rests on a Reddit video with an unverified LED count, not on a measurement.
+- **Why it matters for the sleeve:** a cup closed at the pommel end is **one rigid piece with no seam**: the controller enters pommel first, so every section it passes is smaller than the mouth, the grip taper helps, and the swell that blocked our slide-on check ([[2026-12-04 Stand-in Handheld grip alternatives]] §6, which assumed a sleeve open at both ends sliding on from the pommel) does not apply. Open points: the mouth must clear the side lump at y 5 to 22 if the cup reaches that far; the controller needs a retaining stop at the mouth; batteries (two AA) need the door reachable.
+- **What decides it:** whether the PICO headset still tracks the controller with the pommel covered in our hold (headset position and wrist angles in a take). No reference test found; reference-before-building rule: I name the question and ask before proposing a procedure.
