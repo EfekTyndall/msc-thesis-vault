@@ -83,3 +83,16 @@ Checks not done: trigger gap and finger room were not re-measured (extension kep
 Picture: ![[2026-12-07-R2-draft-top.png]]
 
 **Martyn, 2026-12-07 (rejects the §7 draft):** the lugs are on the wrong side: the palm covers −x. The palm-free strip of his hold photos is on the +x grip-button side, above today's seam (the seam itself is under the fingertips). So the +x seam moves up into the strip and the screws go there; −x keeps its snap. Also: extend the back half too (it carries the pull-out), make the extension flush with the sleeve surface (the §7 loft was built off the scan, so it stepped), and the lug boxes are far too big. Earlier "red strip = −x long seam" mapping was wrong (Claude's error). Proposal picture: ![[2026-12-07-R2-seam-move-proposal.png]] (seam about 8 mm higher on +x, screw points at y 32 and 56, blended bumps about 7 mm wide, at most 3 mm proud); waits for Martyn's check.
+
+## 8. Seam move: assembly check before the redraw (2026-12-07, second thread; no CAD changed)
+
+Plain version: the seam on the grip-button side (+x) cannot sit at Martyn's orange line (z about +12) over its whole length, because the front half would then curl over the controller near the pommel and the controller could not be put in. Proposed: on the line from the window down to y 40, then sloping to z +6 near the pommel. Waits for Martyn's OK.
+
+- Orange line read from the marked picture, calibrated on the model sketch `R2 proposal marks +x` (about 10 px/mm): z ≈ +12, about 14 mm above today's seam (z −2).
+- Controller (alonym scan) at +x is widest near z 0 to +2 (x 7.8 mm at y 32); at z +12 it is 4.6 mm (y 32) and −1.6 mm (y 64).
+- 2D simulation (roll and shift in the cross-section plane, cuts at y 25, 32, 40, 48, 56, 64 moving together, 0.5 mm interference allowed; reasoned model, not a print test): flat seam up to z +8.5 assembles; flat z +9, +10, +12 does not; seam z (12, 12, 12, 10, 8, 6) at those cuts assembles.
+- Wall of sleeve A along the new seam: 3.6 to 4.2 mm (CAD tessellation).
+- M2 × 3 insert (CNC Kitchen): outer 3.6, hole 3.2, minimum wall 1.3 mm ([3DJake listing](https://3djake.com/cnc-kitchen/threaded-inserts-m2-standard), not in bib; the make bought via Storefront is open). Boss about 6 mm wide, about 2 mm proud (computed).
+- Proposed screws: y 31 and y 50.
+
+![[2026-12-07-R2-seam-layout-v2.png]]
