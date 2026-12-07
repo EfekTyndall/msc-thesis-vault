@@ -129,3 +129,18 @@ Martyn: much better, but the extended edges looked like separate pieces and had 
 
 ![[2026-12-07-R2-v3-opening.png]]
 
+## 11. Checks repeated on the official PICO model (2026-12-07)
+
+Why: §1 to §10 measured against the alonym scan (CC BY), because the official PICO model in `controller-scan` is marked local use only and pictures go to the vault. Martyn asked why the scan was used. The same scripts were rerun with the official mesh (4,731 triangles, bounding box within 0.2 mm of the scan). No picture with the official model is stored here.
+
+| Check | Scan | Official |
+|---|---|---|
+| Finger room under controller, y 0 / 6 / 12 / 15 (mm) | 33.8 / 31.6 / 29.8 / 28.9 | 33.8 / 31.6 / 29.8 / 28.9 |
+| Trigger gap along z at y -27 (mm) | 16.71 | 16.69 |
+| New contact with controller, max depth (mm) | 0.11 | 0.14 |
+| Back half comes off (2D) | yes | yes |
+| Front half comes off (2D), 0.5 mm local give | yes | no (stuck after 6.6 mm) |
+| Front half comes off (2D), 0.75 mm local give | yes | yes |
+
+Reading: all numbers agree except the front half removal, which needs about 0.25 mm more give on the official model. The conflict is between the y 25, 32 and 40 sections together (each passes alone), i.e. the raised button-side seam where the screws sit. A PETG half shell likely flexes this much (unverified, test on the first print); otherwise lower the seam 0.5 mm near y 25 to 40.
+
