@@ -58,3 +58,5 @@ Design goal: the sleeve must not open regardless of the gripper and object weigh
 | R4 One-piece pommel cup | Seam-free cup, rod at the bottom | none needed | none needed | up to y ≈ 12 | 1 cup + rod interface | Tracking with the pommel covered (tape test) first | Tracking; mouth must clear the side lump |
 
 Recommendation: R2 first (sleeve-only change, keeps the rod, carries to the Dex1-1 because it uses the same v16 rod); run the R4 tape test on the same lab day because it costs no print; go to R3 only if the boss joint shows trouble. Open before CAD: where fingertips touch the +x side (decides screws vs snap there).
+
+**Martyn, 2026-12-07:** screws only on the −x side (the strip no finger or palm touches); no screws on the +x side, which the palm and fingers fully cover. So the +x seam stays a snap in every route. Consequence (reasoned): with screws on one side only, the halves can open only by swinging about the screwed seam, so the +x snap must hold that swing; a deeper interlock on +x (inside the wall, nothing on the surface) is the candidate if the lift test shows it opening.
