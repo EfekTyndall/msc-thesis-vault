@@ -45,3 +45,16 @@ Rod to front half: boss with 2 × M3 into heat-set inserts (Ø4.1 × 7 holes; gl
 - Red strip is the −x side, the long seam: confirmed by Martyn 2026-12-07.
 - Finger thickness (Martyn, 2026-12-07, ruler, all three fingers about equal): about 4 mm at the middle of the fingertip segment and about 5 mm at the joint below. Martyn: the values are low because the soft finger flattens on the table, so they are pressed thicknesses; the unpressed thickness is larger and not measured (use 10 to 15 mm as a cautious assumption, unverified). Even at 10 to 15 mm, a 3 mm front wall leaves room in the y −15 to 12 zone (22 to 34 mm); the tight spot is the 16.3 mm trigger gap, not the finger zone.
 - Trigger and LED positions are inferred, not measured; confirm on the controller.
+
+## 6. Routes compared (2026-12-07, after Martyn's "no more ideas"; reasoned only)
+
+Design goal: the sleeve must not open regardless of the gripper and object weight (Martyn); working design load about 4 N·m (Claude's assumption). Controller seat unchanged in R1 to R3, so tracked point, offsets and calibration stay as they are.
+
+| Route | What | Closure on −x (palm strip, long seam y 12–62) | Closure on +x (grip-button side, y 23.4–70) | Contact length | Prints | Lab test needed | Main risk |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| R1 Screws on today's halves | Add screw lugs in the −x strip | 2 × M3 into inserts | Snap, or screws only where no fingertip sits (unknown) | 58 mm | 2 sleeve halves | Lift and shake test | +x snap still opens; halves hinge about the screwed side |
+| R2 Longer front half + screws | Front half grows to y ≈ −15, rest as R1 | as R1 | as R1 | ≈ 85 mm | 2 sleeve halves | as R1 | as R1, but the load is spread over more length |
+| R3 Rod + front half as one part, back half as lid | Boss joint removed; lid screwed | as R1 | as R1 | ≈ 85 mm | Rod and front half in one print (42 × 147 × 116 mm) + lid | as R1 + print-orientation check | Layer direction at the former boss; reprints the whole rod |
+| R4 One-piece pommel cup | Seam-free cup, rod at the bottom | none needed | none needed | up to y ≈ 12 | 1 cup + rod interface | Tracking with the pommel covered (tape test) first | Tracking; mouth must clear the side lump |
+
+Recommendation: R2 first (sleeve-only change, keeps the rod, carries to the Dex1-1 because it uses the same v16 rod); run the R4 tape test on the same lab day because it costs no print; go to R3 only if the boss joint shows trouble. Open before CAD: where fingertips touch the +x side (decides screws vs snap there).
