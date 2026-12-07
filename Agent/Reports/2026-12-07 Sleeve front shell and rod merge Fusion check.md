@@ -155,3 +155,13 @@ Martyn marked the free areas beside the grip button and asked for wall up to the
 
 ![[2026-12-07-R2-v4-button-opening.png]]
 
+
+## 13. Palm-side screws replace the snap hold (2026-12-07, Martyn: "go"; NOT saved)
+
+Why: Martyn reported that the barbed-tongue snap on the palm (−x) seam has been tested several times and does not hold. Of four options (palm screws, palm hinge, band in a groove, sliding collar), option 1 (palm screws) is built first; option 2 (hinge) follows as an alternative variant. Layout agreed on a Fusion screenshot of the official model (thread only).
+
+- Reference: the button-side screws of §9 (same M2 × 3 heat-set insert, hole Ø3.2 × about 5, Ø2.4 clearance, Ø4.2 head recess, M2 × 8) and CNC Kitchen insert sizes (minimum wall 1.3 mm), as in §9.
+- Layout: two M2 screws straight across the palm seam (axis along z, no tilt; the wall already runs across the seam there, unlike the curved button-side seam that needed 25°), at y 31 and 50, level with the button-side screws. Axis x −28.6 (y 31) and −27.2 (y 50), set so the insert keeps 1.4 mm wall to the inner skin. Head sunk in the front half (head seat 3.1 mm below the seam face at z −1), insert in the back half.
+- Build in `sleeve-R2 v2`: a revolved pad per screw (same profile as the §9 bosses, Ø5.8), split at the seam face z −1 and joined to each half. Inside the pad (y ±2.7, z −3.4 to −1) the back tongue is removed and the front groove filled, so the screw clamps solid material; the tongue stays everywhere else for alignment. Pads blended R2.5 (back) and R1.5 (front, below z −3.3; the seam band is left sharp).
+- Checks against the official model: one solid per half, overlap 0 cm³, front 16.82 and back 12.50 cm³, no unhealthy features; pads stand 1.9 mm (y 31) and 2.2 mm (y 50) proud of the skin, about 7 mm along the grip and 16 to 21 mm across the seam (tapered ends); new controller contact unchanged (max 0.17 mm, none at the pads); 2D assembly unchanged (both halves come off); finger room and trigger gap unchanged (33.8 mm at y 0, 16.69 mm at y −27).
+- Open: comfort of the palm pads in the hand and the zero-clearance contact between the front fill and the cut tongue ends (first print); buy M2 × 8 screws and M2 × 3 inserts (2 more).
