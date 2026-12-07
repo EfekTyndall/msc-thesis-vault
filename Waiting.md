@@ -44,8 +44,7 @@ Talk held 2026-11-16: outcome in [[2026-11-16 Yanmei]] (D01 (handheld gripper bo
 Sorted 2026-11-11 (Martyn): before the gripper arrives vs after. Storefront orders need the manager's approval and a colleague to place them.
 
 **Before the gripper arrives**
-Inserts expected 23–27 Nov; not arrived on 2026-11-24. Screws collected 2026-11-23; clamp-ring joint screwed 2026-11-24.
-- [ ] Screwed sleeve-boss joint, once the inserts are here: 2 × M3 × 10 into inserts at the sleeve boss; until then sleeve–rod and rod–base are superglued ([[2026-11-18 Plate 2c fit and sleeve slip diagnosis]]). (since 2026-11-18)
+Inserts arrived 2026-12-01 (Martyn). Screws collected 2026-11-23; clamp-ring joint screwed 2026-11-24. The insert check and the screwed sleeve-boss joint are in the daily TODO ([[2026-12-07]]).
 - [ ] Digital scale: Martyn borrows one from a friend; tells Claude when it is there. Then weigh the controller, the printed parts and (after delivery) the gripper; Fusion masses assume PETG at 100 % infill ([[2026-11-05 D01 real vs copy side-by-side]], [[2026-11-12 Real-path handheld improvement proposals]]). (since 2026-11-11)
 - Ballast for the dummy: spare lab screws and nuts, nothing to buy.
 
