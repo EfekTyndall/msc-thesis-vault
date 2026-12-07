@@ -144,3 +144,14 @@ Why: §1 to §10 measured against the alonym scan (CC BY), because the official 
 
 Reading: all numbers agree except the front half removal, which needs about 0.25 mm more give on the official model. The conflict is between the y 25, 32 and 40 sections together (each passes alone), i.e. the raised button-side seam where the screws sit. A PETG half shell likely flexes this much (unverified, test on the first print); otherwise lower the seam 0.5 mm near y 25 to 40.
 
+## 12. Opening tightened around the grip button (2026-12-07; NOT saved)
+
+Martyn marked the free areas beside the grip button and asked for wall up to the button edge, with room to press it, no straight top edge, and the head edges of the official PICO model left uncovered. Layout agreed on a Fusion screenshot of the official model (thread only).
+
+- Outline: the grip-button part of the official model (its own mesh shell), projected from the button side, offset 2.5 mm. The edge leaves the rim at each corner, sweeps down and follows the lower half of the button. On the back side above the button it follows the §10 edge, so the head flare next to the button stays open (a wall there would have had to follow the head flare outward).
+- Build in `sleeve-R2 v2`: the §10 opening and its rounds are suppressed (not deleted). The button-side wall from the rim to y 24 (angles -57 to 69 deg around the grip axis) is replaced by one lofted wall: controller surface (official model, smoothed) plus the wall offset and thickness taken from the kept wall at the boundary, so it meets the old wall without a step. Split at the existing seam (front z < 11.8, back z > 12), opening cut, joined, rim and opening edges rounded R1.2 (short end edges 0.3 to 0.8).
+- Checks against the official model: one solid per half, overlap 0 mm³, front 16.77 and back 12.43 cm³, no unhealthy features; nothing above the rim (lowest y 0.0); new controller contact max 0.17 mm (old sleeve 0.42); 2D assembly: both halves come off, front now with 0.5 mm local give (was 0.75 mm in §11); finger room and trigger gap unchanged from §9 (33.8 mm at y 0, 16.69 mm at y -27).
+- Open: how pressing the button through the 2.5 mm gap feels (first print).
+
+![[2026-12-07-R2-v4-button-opening.png]]
+
