@@ -85,6 +85,7 @@ Source tags in the Research list: **bib** = papers in `msc-thesis/thesis/literat
 - [[2026-12-03 Stand-in Handheld sleeve hold and grip leverage]] (research): sleeve opens and grip too short with the Robotiq; strap test, then screwed seams; brace or balancer only if still front-heavy
 - [[2026-12-04 Stand-in Handheld grip shell variant 2]] (report): draft CAD of the screwed grip shell with a yoke behind the pommel; rejected by Martyn 2026-12-04; unsaved, not printed
 - [[2026-12-04 Stand-in Handheld grip alternatives]] (research): after variant 2: (A) one-piece sleeve the hand holds whole, (B) controller at the back with a separate trigger; reasoned only, A first
+- [[2026-12-07 Strong sleeve tracking and ergonomics deep research]] (research, wide): sources on PICO tracking, sleeve strength and handle ergonomics; options A to D (load path decides), recommendation reasoned only; deep research used 2026-12-07
 - [[2026-11-06 M3 heat-set inserts for the adapter boss]] (research, wide)
 - [[2026-11-16 PETG plate 1 stringing and snap fit]] (report)
 - [[2026-11-02 Handheld trigger survey]] (research, bib): related work for D10 (handheld mechanism)
