@@ -81,3 +81,5 @@ Where: Fusion `controller-grip v27`, new component `sleeve-R2 draft` inside `con
 
 Checks not done: trigger gap and finger room were not re-measured (extension kept inside the x < 5 limit of §2); seam groove left unchanged under the lugs (lug webs stop at z −3.5 on the front, start at z +0.5 on the back).
 Picture: ![[2026-12-07-R2-draft-top.png]]
+
+**Martyn, 2026-12-07 (rejects the §7 draft):** the lugs are on the wrong side: the palm covers −x. The palm-free strip of his hold photos is on the +x grip-button side, above today's seam (the seam itself is under the fingertips). So the +x seam moves up into the strip and the screws go there; −x keeps its snap. Also: extend the back half too (it carries the pull-out), make the extension flush with the sleeve surface (the §7 loft was built off the scan, so it stepped), and the lug boxes are far too big. Earlier "red strip = −x long seam" mapping was wrong (Claude's error). Proposal picture: ![[2026-12-07-R2-seam-move-proposal.png]] (seam about 8 mm higher on +x, screw points at y 32 and 56, blended bumps about 7 mm wide, at most 3 mm proud); waits for Martyn's check.
