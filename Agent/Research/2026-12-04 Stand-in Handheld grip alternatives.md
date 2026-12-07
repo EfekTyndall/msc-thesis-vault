@@ -65,3 +65,21 @@ No source found for a trigger-less controller used as a tracker with a separate 
 - Two pieces closed by a sliding dovetail along the seam and locked by an underside stop (no screws on the hand surface); no precedent found for this on a controller sleeve; fit depends on print tolerance at the 0.05 to 0.1 mm level, the problem of the A2 snap seam ([[2026-11-18 Plate 2c fit and sleeve slip diagnosis]]).
 - A flexible one-piece sleeve (TPU) that stretches over the swell: it holds by friction but does not carry the torque rigidly.
 - Option B (controller at the back).
+
+## 7. Martyn's Google AI-mode chat (2026-12-07), compared with the options
+
+Source: Google AI mode conversation shared by Martyn (four prompts: pommel covering, grip cover for a handheld data device, controller embedded in a PETG handle, motorised gripper). It cites only an LML Repair teardown and a Reddit camera test for the LED claim (links not opened) and a CGTrader scan; everything else carries no source. **Treated as unverified leads, reasoned only.**
+
+| AI-mode advice | Our state | Use |
+| --- | --- | --- |
+| Do not cover the pommel and top-plate LEDs; flare the pommel opening 45° to 60° | Already a rule (D10 (handheld mechanism): keep LEDs uncovered) | Check the flare at the sleeve's pommel edge; check LEDs with a phone camera at home (unverified claim) |
+| Two-piece clamshell, M3 screws into heat-set inserts, 0.5 mm radial offset with 0.5 mm silicone or foam lining | This is variant 2 (rejected for comfort) and the 2026-12-03 sleeve | No new evidence for the form; it does not address the finger zone or the 1.8 N·m twist |
+| Key into rigid features (step under the trigger) | Not used yet; sleeve only wraps the shaft | Option for the dovetail or TPU form: a positive stop |
+| Mechanical trigger lever on a pin pressing the controller trigger | Same as option B1 (Glock shell precedent) | Supports B1 as a known pattern, still no handheld-with-real-gripper precedent |
+| Vibration isolation (TPU or rubber bobbins) between motor and controller | Not considered; Robotiq and Dex1-1 motors sit on the same rod | New question: does gripper motion add IMU noise to the PICO pose? Testable in the T1 or replay takes (lab) |
+| Battery door must stay reachable without re-fitting | Not checked in the sleeve CAD | Check in Fusion on the next sleeve draft |
+| Grip button as clutch or deadman | Team bindings already use side grip to cancel | No change |
+
+Claims not usable without a source: "any opaque filament blocks the tracking signal", hall sensor interference at 40 to 50 mm, PETG Tg 75 to 80 °C, AA battery detail. Possible lead (not opened, not in bib): LML Repair PICO 4 Ultra controller teardown.
+
+**Take.** The chat confirms rules already in the project and mostly points at the clamshell with screws that Martyn rejected; it gives no evidence that decides between dovetail, TPU and option B. Three small items are worth adding to the next draft: pommel flare, battery door reach, and a positive stop under the trigger.
