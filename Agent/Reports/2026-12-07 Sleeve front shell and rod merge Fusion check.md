@@ -60,3 +60,24 @@ Design goal: the sleeve must not open regardless of the gripper and object weigh
 Recommendation: R2 first (sleeve-only change, keeps the rod, carries to the Dex1-1 because it uses the same v16 rod); run the R4 tape test on the same lab day because it costs no print; go to R3 only if the boss joint shows trouble. Open before CAD: where fingertips touch the +x side (decides screws vs snap there).
 
 **Martyn, 2026-12-07:** screws only on the −x side (the strip no finger or palm touches); no screws on the +x side, which the palm and fingers fully cover. So the +x seam stays a snap in every route. Consequence (reasoned): with screws on one side only, the halves can open only by swinging about the screwed seam, so the +x snap must hold that swing; a deeper interlock on +x (inside the wall, nothing on the surface) is the candidate if the lift test shows it opening.
+
+## 7. R2 draft in Fusion (2026-12-07, Martyn: "Go ahead"; NOT saved)
+
+Plain version: the front half now reaches 12 mm further toward the controller head, and two screw blocks sit on the side no finger or palm touches. Each block is a pair: the lower one (front half) takes a heat-set insert, the upper one (back half) has a screw hole with a recess for the head. The +x side keeps its snap. Nothing was printed or saved.
+
+Where: Fusion `controller-grip v27`, new component `sleeve-R2 draft` inside `controller-scan` (copy of sleeve-A; sleeve-A, sleeve-B and grip-sleeve left unchanged and hidden). Timeline 593 → 642 items. Document unsaved: saving waits for Martyn.
+
+| Item | Value (CAD) |
+| --- | --- |
+| Front-half extension | y 12 → y 0 (loft of 4 sections at y 12/8/4/0, inner = scan + 0.4 mm, outer = scan + 3.85 mm, x < 5, z < −2) |
+| Why y 0, not y −15 | ring LEDs may sit lower on the head; −15 only after checking the LEDs on the real controller. Contact length about 70 mm instead of 58 mm (not the 85 mm of §6) |
+| Lugs | 2, at y 25 and y 45, on the −x seam only; 10 mm long (y), stick out 8.5 mm beyond the shell |
+| Front lug | z −11 to −1.0, Ø4.1 × 7 mm insert hole from the seam face |
+| Back lug | z −0.8 to +4.0, Ø3.4 through, counterbore Ø6.5 × 2.5 mm; gap 0.2 mm between lugs |
+| Screw | M3 × 8 DIN 912 (2.3 mm clamp + 0.2 gap + about 5.5 mm in the insert; computed) |
+| Front / back volume | 16.01 / 12.99 cm³, one solid each |
+| Front-back overlap | 0.04 mm³ (contact only) |
+| Controller clash | extension: 0 of 2 809 scan nodes in y 0–12.5 inside it; lug zone: same 35 scan nodes inside the sleeve as sleeve-A (pre-existing tight spots at x −26.4 to −24.6, not added by R2) |
+
+Checks not done: trigger gap and finger room were not re-measured (extension kept inside the x < 5 limit of §2); seam groove left unchanged under the lugs (lug webs stop at z −3.5 on the front, start at z +0.5 on the back).
+Picture: ![[2026-12-07-R2-draft-top.png]]
