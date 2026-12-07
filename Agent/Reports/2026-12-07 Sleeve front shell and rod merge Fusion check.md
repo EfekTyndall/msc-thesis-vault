@@ -43,5 +43,5 @@ Rod to front half: boss with 2 × M3 into heat-set inserts (Ø4.1 × 7 holes; gl
 ## 5. Open
 
 - Red strip is the −x side, the long seam: confirmed by Martyn 2026-12-07.
-- Finger thickness (Martyn, 2026-12-07, ruler, all three fingers about equal): about 4 mm at the middle of the fingertip segment and about 5 mm at the joint below. These look thin for a finger (unverified; re-measure with a side photo). Even at 10 to 15 mm, a 3 mm front wall leaves room in the y −15 to 12 zone (22 to 34 mm); the tight spot is the 16.3 mm trigger gap, not the finger zone.
+- Finger thickness (Martyn, 2026-12-07, ruler, all three fingers about equal): about 4 mm at the middle of the fingertip segment and about 5 mm at the joint below. Martyn: the values are low because the soft finger flattens on the table, so they are pressed thicknesses; the unpressed thickness is larger and not measured (use 10 to 15 mm as a cautious assumption, unverified). Even at 10 to 15 mm, a 3 mm front wall leaves room in the y −15 to 12 zone (22 to 34 mm); the tight spot is the 16.3 mm trigger gap, not the finger zone.
 - Trigger and LED positions are inferred, not measured; confirm on the controller.
