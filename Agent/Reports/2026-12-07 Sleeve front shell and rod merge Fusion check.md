@@ -96,3 +96,25 @@ Plain version: the seam on the grip-button side (+x) cannot sit at Martyn's oran
 - Proposed screws: y 31 and y 50.
 
 ![[2026-12-07-R2-seam-layout-v2.png]]
+
+## 9. R2 version 2 built in Fusion (2026-12-07, Martyn: "go"; NOT saved)
+
+Plain version: the sleeve now splits higher up on the grip-button side, with two M2 screws there, and both halves reach 12 mm further toward the controller head. The palm side keeps its snap and has no screws. Nothing is printed. The screw bumps are larger than announced (2.7 and 3.3 mm instead of about 2 mm).
+
+Where: `controller-grip v27`, new component `sleeve-R2 v2` (copy of sleeve A; the rejected `sleeve-R2 draft` is hidden, not deleted). Document unsaved.
+
+| Item | Value (CAD) |
+| --- | --- |
+| +x seam | z +12 from the window (y 23.5) to y 40, flat at z +9.5 for y 47 to 53, z +6 at y 64, +4.5 at y 70; butt joint, 0.2 mm gap, old tongue, groove and pry notch removed |
+| Screws | y 31 and y 50, axis tilted 25° along the wall; M2 × 3 insert (hole Ø3.2 × about 5) in the front half, Ø2.4 clearance and Ø4.2 head recess in the back half; M2 × 8 (computed) |
+| Bumps | 6 mm wide, about 15 mm long along the screw, 2.7 mm (y 31) and 3.3 mm (y 50) proud of sleeve A; at least 1.2 mm material around each insert hole |
+| Head end | y 0; old rounded end cut at y 14.5 and rebuilt from the outline there (0.05 mm inward to allow the union), rim rounded 1.2 mm |
+| Solids | one solid each, front-back overlap 0 mm³; front 16.30, back 12.74 cm³ |
+| Controller fit | scan nodes inside the sleeve: 502 (sleeve A) vs 548; the new ones are at most 0.11 mm deep (sleeve A up to 0.36 mm) |
+| Assembly | 2D roll-and-shift simulation (cuts y 2 to 64): both halves go on; not a print test |
+| Finger room under the controller (to the rod) | y 0 to 9: 30.7 to 33.8 mm (was 34.6 to 36.7); y 12: 29.8 (was 30.4); y −15 to −5 unchanged |
+| Trigger gap (y −27) | unchanged, the sleeve ends at y 0; 16.7 mm by this script's method (earlier 16.3 mm) |
+
+Open: the window outline has a small jog where the old rounded rim ends; the insert goes in at 25° to the seam face (sits slightly below it on one side); no tongue on the moved seam; M2 inserts and M2 × 8 screws to be bought; LED positions on the head still unverified.
+
+![[2026-12-07-R2-v2-built.png]]

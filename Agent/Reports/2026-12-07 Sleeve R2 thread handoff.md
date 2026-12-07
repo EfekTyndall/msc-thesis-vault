@@ -20,3 +20,6 @@ tags: [handoff]
 - Joint at the moved seam: M2 heat-set inserts (Martyn chose on the card over self-tappers and a dovetail). Insert dimensions still to read from the maker's sheet (unverified); inserts must be bought via Storefront (lab stock has M3 only, per earlier notes).
 - Both halves extend toward the head (y 12 to 0), built off the sleeve's own y 12 end outline so the surface is flush (first loft used the scan offset and stepped).
 - Screw points small and blended, no boxes. Draft component `sleeve-R2 draft` (unsaved) holds the rejected first try; start the redraw from sleeve-A again.
+
+## Update after the redraw (2026-12-07)
+- Built as `sleeve-R2 v2` in `controller-grip v27`, unsaved; details in [[2026-12-07 Sleeve front shell and rod merge Fusion check]] §9. Waits for Martyn to look at it; then save, export STL, insert coupon, print.
