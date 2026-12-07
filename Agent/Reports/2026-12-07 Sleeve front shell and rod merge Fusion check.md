@@ -118,3 +118,14 @@ Where: `controller-grip v27`, new component `sleeve-R2 v2` (copy of sleeve A; th
 Open: the window outline has a small jog where the old rounded rim ends; the insert goes in at 25° to the seam face (sits slightly below it on one side); no tongue on the moved seam; M2 inserts and M2 × 8 screws to be bought; LED positions on the head still unverified.
 
 ![[2026-12-07-R2-v2-built.png]]
+
+## 10. Head end redone after Martyn's review (2026-12-07; NOT saved)
+
+Martyn: much better, but the extended edges looked like separate pieces and had no rounded edges. Change in `sleeve-R2 v2`: the old window frame and the two extension tabs on the grip-button side are replaced by one smooth opening (single outline from the head rim down to y 26 and back up), and its edges and the head rim are rounded (mostly 1.2 mm; some short edges 0.5 to 0.8 mm). The palm side is unchanged.
+
+- Checks (CAD): one solid per half, overlap 0 mm³, front 15.38 and back 12.09 cm³; new controller contact at most 0.11 mm; 2D assembly simulation passes; finger room under the controller as in §9.
+- Cost: less wall on the grip-button side near the head than in §9.
+- Left: a thin face line at y 14.5 where old and new surfaces meet (step 0.05 mm, designed); one small corner in the rod-side edge of the opening.
+
+![[2026-12-07-R2-v3-opening.png]]
+
