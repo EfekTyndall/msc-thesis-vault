@@ -51,9 +51,9 @@ Internal values:
 - [ ] Personal names in test notes ("Martyn", e.g. `PRINT-TEST-QUEUE.md`, `SLICER-SETTINGS.md`): keep or neutralise (company's choice)
 
 Git history and GitHub:
-- [ ] 52 commits authored by `Claude <noreply@anthropic.com>` and 84 `Co-Authored-By: Claude` lines on `main` (count of 2026-12-06, weekly audit; was 51 and 83 on 2026-12-02, 51 and 75 on 2026-11-29, 43 and 66 on 2026-11-22, 34 and 55 on 2026-11-19; re-count with step 1). The step 1 author grep also matches merge subjects naming `claude/…` branches (94 lines in all on 2026-12-06)
+- [ ] 52 commits authored by `Claude <noreply@anthropic.com>` and 84 `Co-Authored-By: Claude` lines on `main` (count of 2026-12-07, extra audit, unchanged since 2026-12-06 (52 and 84); was 51 and 83 on 2026-12-02, 51 and 75 on 2026-11-29, 43 and 66 on 2026-11-22, 34 and 55 on 2026-11-19; re-count with step 1). The step 1 author grep also matches merge subjects naming `claude/…` branches (94 lines in all on 2026-12-06)
 - [ ] Commit messages with vault or thesis references, e.g. 046fe49 "Name the vault decision codes in reference notes", f32681e "(rules carried over from msc-thesis)", 9ed8bb1 "Thesis plan §7: …", 1887328 "(D01 work order)", e15efe4 "assemblies per D01 path" (found 2026-11-22; dropped with a history rewrite or a fresh repository)
-- [ ] PR history: PRs #1–#34 (count of 2026-12-06, no new PRs since 2026-12-02; #1–#26 on 2026-11-29, #1–#15 on 2026-11-22) came from `claude/…` and similar branches; PR titles and bodies stay on GitHub
+- [ ] PR history: PRs #1–#34 (count of 2026-12-07, no new PRs since 2026-12-02; #1–#26 on 2026-11-29, #1–#15 on 2026-11-22) came from `claude/…` and similar branches; PR titles and bodies stay on GitHub
 - [ ] Before any history rewrite: regenerate the AI-assisted commit list (`Agent/Live/2026-11-24 AI-assisted commits.csv`) as evidence for the thesis AI register ([[2026-11-24 AI use register]])
 - [ ] Decide: rewrite history (`git filter-repo` for authors and message lines) or hand over a fresh repository with one initial commit. A fresh repository drops both the history and the PR list
 
