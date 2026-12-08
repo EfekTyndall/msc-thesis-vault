@@ -61,5 +61,21 @@ Question: is there a fault in take 4 (`take-06`, +29.9 ms) that shows without us
 
 So option 1 (find a fault) is closed with no fault; options 2 and 3 remain.
 
+## Lost-stretches-removed check (2026-12-08, diagnostic only)
+Same five takes and same curves as the script (50 ms smoothing, 2 s trimmed at each end), but the stretches where the board was lost (fewer than 6 corners) plus a margin were left out of the matching instead of being bridged by a straight line. My own matching routine (lags within 100 ms), not a change to `camera_pose_offset.py`; with nothing removed it reproduces the script's numbers within 0.3 ms.
+
+| Take | Script | Nothing removed (own routine) | Lost stretches removed, margin 0.1 s | Share of curve kept |
+|---|---|---|---|---|
+| take-02 | +11.2 | +11.3 | +8.4 | 78 % |
+| take-03 | +15.6 | +15.6 | +13.6 | 82 % |
+| take-04 | +14.3 | +14.3 | +14.3 | 99 % |
+| take-06 (burst, outlier) | +29.9 | +30.0 | +21.1 | 86 % |
+| take-07 (burst) | +12.9 | +13.0 | +12.5 | 95 % |
+| Mean, SD (ms) | +16.8, 7.5 | | +14.0, 4.6 | |
+
+With margin 0.2 s: mean +13.8 ms, SD 4.4 ms. Margin 0 s: mean +15.1 ms, SD 5.2 ms.
+
+**Reading.** The lost stretches explain part of the spread: take 4 (`take-06`) falls from +30 to +21 ms and the SD drops below the 5 ms bar. Take 4 still sits about 7 ms above the rest, and take 1 (`take-02`) moved down by 3 ms. **This is not a pass:** the removal rule and margin were chosen after seeing the data, and the check on a rule has to be run on new takes with the rule fixed beforehand. Sensitivity to the margin (SD 4.4 to 5.2 ms) shows the result is near the bar. Reasoned only: the lost frames are where the camera is turning fastest.
+
 ## Data
 Mac `msc-thesis/data/rl5/2026-12-08-t1-sync-delay/` (19 files, md5 checked); Jetson copy kept in `~/handheld/t1/` (`~/t1` is a link to it).
