@@ -174,3 +174,37 @@ Why: option 2 of the four closures, kept next to §13 so both can be printed and
 - Build in `sleeve-R2 v2`: palm seam cleaned over y 14.5 to 64.5: all of the back half below the seam face z −1 (tongue and barb) removed, the front groove filled, so the seam is a flat face and the halves can swing apart. Five knuckles y 22 to 53.7 (6.1 mm long, 0.3 mm gaps), alternating front, back, front, back, front; knuckle Ø4.2, pin bore Ø2.2 for a 2 mm steel pin (wall 1.0 mm), 0.3 mm radial clearance cut around each knuckle in the other half. Axis is a straight line in the seam plane, 0.55 mm outside the skin at both ends and 0.21 mm in the middle.
 - Checks against the official model: one solid per half, no voids, overlap 0 cm³, front 17.02 and back 12.33 cm³, no unhealthy features; outer skin outside the hinge unchanged (≤ 0.08 mm); knuckles 2.3 to 2.65 mm proud; inner wall left behind the clearance cut ≥ 0.9 mm (y 46, thinnest); 2D swing of the back half about the pin axis from 0 to 90° at 8 sections (y 23 to 53): no contact with the controller or the front half (one 0.25 mm raster cell at y 23, the check's resolution); controller contact, 2D removal, finger room and trigger gap unchanged from §12.
 - Open: hand comfort of the 32 mm ridge along the palm (bigger than the §13 pads); thin end slivers (about 0.15 mm) where the tilted knuckle ends meet the wall at y 21.5, too thin to print, check in the slicer; pin retention (press fit or a drop of glue); first print.
+
+## 15. Clean rebuild `sleeve-R3` (2026-12-08, Martyn: "Go" / "You can start"; NOT saved)
+
+Plain version: the sleeve was drawn again from scratch as one smooth shell, then cut into two halves, instead of patching sleeve A again. The patch lines, the tongue and notch on the palm seam and the short hanging wall at the head are gone; both button-side screw bumps are now the same shape with the same rounding. Both palm closures exist as separate body pairs in the same component: (a) two palm screws, (b) pin hinge. Nothing is printed; the Fusion document is not saved.
+
+Where: `controller-grip v29`, new component `sleeve-R3` (same frame as the controller model). `sleeve-R2 v2` is unchanged and only hidden. Bodies: `R3a front/back` (palm screws), `R3b front/back` (hinge); hidden helper bodies: `R3 cavity (check body)`, `R3 tool cutter front/back`.
+
+How it was built (reasoned, then checked in CAD):
+- Shell: 36 sections (y 0 to 70, every 2 mm) of the official PICO model, outer envelope per section, smoothed (8 harmonics around, 2 mm along the grip, kept on or outside the controller), offset 0.2 mm (inside) and 3.7 mm (outside), so the wall is 3.5 mm; one loft each. R2 v2 had the same inner surface to within 0.1 to 0.4 mm (median per section).
+- Same as R2 v2: grip-button opening (outline copied from §12), rim at y 0, rod block (x −14 to 0, y 53 to 69, z −31, two Ø4.1 × 7 holes).
+- Changed: the head top edge now ends at x −2 in one flat face with a 3 mm round where it meets the rim (removes the hanging wall); rim and opening rounded R1.2 in one feature.
+- Seams: grip-button side is one spline (z 12.3 at y 14, 12.0 at 30, 11.2 at 40, 9.5 at 50, 7.2 at 60, 4.5 at 70), palm side flat at z −1, 0.2 mm gap, no tongue or groove.
+- Button-side screws: one boss shape (the §9 profile, Ø5.8) at y 31 and y 50, axis along the wall (33° from vertical, same for both), axis 3.35 mm out from the inner skin at the seam; one R1.2 blend for both; M2 insert hole Ø3.2 × 5 in the front half, Ø2.4 clearance and Ø4.2 head recess in the back half.
+- (a) palm screws: same boss shape, vertical axis at x −28.6 (y 31) and −26.6 (y 50), 2.8 mm from the inner skin; head recess in the front half, insert in the back half.
+- (b) hinge: 5 knuckles y 22 to 53.7 (6.1 mm, 0.3 mm gaps; front, back, front, back, front), Ø4.2, axis in the seam plane 0.55 mm outside the skin, 0.3 mm clearance around each knuckle; pin bore Ø2.2, top knuckle closed (first 1 mm solid), bottom knuckle Ø1.9 for a tight pin; pin about 31 mm × Ø2 steel.
+
+Checks (CAD, official model):
+
+| Check | Result |
+|---|---|
+| Solids | one solid per half, 0 mm³ front/back overlap (both variants) |
+| Faces (front / back) | R3b 61 / 60, R3a 57 / 58 (R2 v2: 162 / 111); faces under 0.5 mm²: R3b front 2, R3a front 1, backs 0 (R2 v2: 54 / 21) |
+| Volume (front / back, cm³) | R3a 17.74 / 11.94, R3b 17.88 / 11.92 (R2 v2 17.02 / 12.33) |
+| Controller nodes inside the sleeve | 4 in the front (≤ 0.03 mm), 7 in the back, deepest 0.27 mm at x 3.6, y 22.2, z 15.3 (edge of the opening above the grip button), others ≤ 0.11 mm |
+| Hinge swing (b), back half 0 to 90° about the pin, 15 sections y 23 to 53.5 | no contact with the controller or the front half (only 0.35 mm in the two sections that cut the slanted knuckle ends inside the 0.3 mm gaps, a section effect) |
+| Finger room under the controller (from §9 numbers, corrected by the change of the underside height) | y 0: about 33.3 mm, y 6: 31.7, y 12: 30.2, y 15: 29.1 (R2 v2 33.8 / 31.6 / 29.8 / 28.9); derived, not re-measured to the rod |
+| Trigger gap (y −27) | unchanged, the sleeve still ends at y 0 (16.69 mm, §11) |
+| Removal | not rerun as a motion check; reasoned: inner surface and seam heights match R2 v2 (above), which came off with 0.5 mm local give (§12) |
+
+Open: (a) the back-half palm bosses have no blend (every radius from 0.4 to 1.2 mm failed in Fusion, the front halves have R1.2), and a face line runs on the back skin from the y 50 palm boss toward the head; (b) is clean. One tiny face (about 1 mm²) where the opening meets the rim at the bottom of the front half. Pin retention, comfort of the palm ridge or pads, and the insert outer diameter are to be checked on the first print. Build script and section data stay local next to the official model (git-ignored).
+
+![[2026-12-08-R3-button-side.png]]
+![[2026-12-08-R3b-hinge-palm-side.png]]
+![[2026-12-08-R3a-palm-screws.png]]
