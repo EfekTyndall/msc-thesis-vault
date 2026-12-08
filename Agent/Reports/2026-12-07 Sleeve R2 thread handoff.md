@@ -23,3 +23,10 @@ tags: [handoff]
 
 ## Update after the redraw (2026-12-07)
 - Built as `sleeve-R2 v2` in `controller-grip v27`, unsaved; details in [[2026-12-07 Sleeve front shell and rod merge Fusion check]] §9. Waits for Martyn to look at it; then save, export STL, insert coupon, print.
+
+## Update 2026-12-08 (thread handoff, second)
+1. State: `sleeve-R2 v2` in `controller-grip v27`, NOT saved. Two palm-seam variants in one timeline: §13 palm M2 screws (items "palm …", now suppressed) and §14 palm pin hinge (items "hinge …", active). Report §13 and §14 of [[2026-12-07 Sleeve front shell and rod merge Fusion check]].
+2. Pin: plain 2 mm steel rod, about 31 mm, top knuckle to be closed and bottom bore tightened (not built yet, waits for Martyn). Inserts: Martyn has M2 × 4; outer diameter to check at the lab (holes modelled for about 3.6 mm OD).
+3. Martyn's review 2026-12-08 (four marked screenshots): remove the leftover tongue, groove and notch on the palm seam (head ring y 0–14.5 and both hinge ends), remove the short "hanging wall" where the rim round meets the opening round on the back half, remove all patch lines and steps (wedge fill y 0–24, v2 seam-move piece, 17–19° kinks of the button-side seam polyline at y 40, 47, 53), and make the two button-side screw bosses identical (today boss y 31 has an R2.5 blend, boss y 50 fell back to R0.8, and they sit on different seam heights z 11.9 and 9.4). Valid for both variants.
+4. Measured 2026-12-08: front 162 faces, 54 smaller than 0.5 mm²; back 111 faces, 21 smaller than 0.5 mm². The patching comes from stacking edits on sleeve-A (A2 tongue, v2 seam move, v3/v4 wall replacement).
+5. Proposed next step (waits for Martyn's go): rebuild clean as a new component `sleeve-R3` (keep `sleeve-R2 v2` untouched): one smooth shell from the smoothed official controller plus offset and thickness (the §12 loft method over the whole length), smooth spline seams, flat palm seam, same opening outline (§12), same rim, rod block and hinge or pad geometry, two identical bosses per seam; then rerun fit, removal, swing, finger room and trigger gap.
