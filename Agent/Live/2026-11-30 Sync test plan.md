@@ -147,3 +147,6 @@ Dependencies (approved by Martyn 2026-11-30): OpenCV `aruco` (`opencv-python-hea
 2. On the Mac: `~/t1-record.sh` (opens http://localhost:8080 after 8 s; Ctrl-C ends it). Double-click A starts, B stops, side grip cancels.
 3. Delay takes: 3 continuous (slow rocking of the wrist, half the speed of take 2, about ±15°, keep the frame green) and 2 burst takes (1 s turn, 2 s pause); each must show board found at 90 % or more.
 4. Then `board_pose.py pose`, `camera_pose_offset.py` on the Jetson (intrinsics at `~/t1/intrinsics.json`), checks C to F (section 7), copy takes to `msc-thesis/data/`, checksum, delete on the Jetson, D435i back on the Pi, line in `data/DATA.md`.
+
+## 12. Status 2026-12-08 (T1 delay takes run)
+Five valid delay takes (3 continuous, 2 bursts) plus one rejected (board found 85 %): mean +16.8 ms, SD 7.5 ms against the 5 ms bar, so check D (repeatability) **failed**; no delay file written. Take 4 (+29.9 ms) is the outlier; without it SD would be about 1.9 ms, which is not a pass. Checks F (second estimator) and T1b (camera rotation vs CAD) not run. Data on the Mac, md5 checked. Details and open choices: [[2026-12-08 T1 camera delay result]].
