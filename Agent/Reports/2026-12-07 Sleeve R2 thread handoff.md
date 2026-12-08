@@ -35,3 +35,6 @@ tags: [handoff]
 - `sleeve-R3` built in `controller-grip v29` (NOT saved): smooth shell from the official model, two halves, identical button-side bosses, variants (a) palm screws `R3a front/back` and (b) hinge `R3b front/back`. Details and checks: [[2026-12-07 Sleeve front shell and rod merge Fusion check]] §15. `sleeve-R2 v2` unchanged (hidden).
 - Note: the `sleeve-R2 v2` occurrence is shifted (0.74, −2.31, −2.61) mm from the controller frame in the open document (unsaved move; all other sleeves sit at 0); R3 sits at 0.
 - Next: Martyn reviews R3a and R3b; on OK save, export STL, print.
+## Update 2026-12-08 (R3 step 2)
+- Martyn saved `controller-grip v30` after the first R3 build; R3 then rebuilt with Ø3.2 × 6 insert holes, Ø6.4 bosses, cleaned opening and palm blends (NOT saved). Removal simulation: back half free, front half needs about 1 to 1.8 mm edge flex on the button side. Details: [[2026-12-07 Sleeve front shell and rod merge Fusion check]] §16.
+- Next: Martyn decides snap (as is) or inner chamfer; then save, STL export, print.

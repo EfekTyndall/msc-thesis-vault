@@ -208,3 +208,36 @@ Open: (a) the back-half palm bosses have no blend (every radius from 0.4 to 1.2 
 ![[2026-12-08-R3-button-side.png]]
 ![[2026-12-08-R3b-hinge-palm-side.png]]
 ![[2026-12-08-R3a-palm-screws.png]]
+
+## 16. R3 step 2: screw margin, clean-up, removal motion check (2026-12-08, Martyn: "Do the steps"; NOT saved)
+
+Plain version: the four M2 screw points got deeper insert holes and thicker bosses, the last rough spots were cleaned up, and the removal was simulated instead of reasoned. The back half slides off the controller freely. The front half has to flex its button-side edge by about 1 to 1.8 mm to come off (both variants), because that edge reaches over the widest part of the controller.
+
+Where: `controller-grip v30` (Martyn saved v30 after §15), component `sleeve-R3` rebuilt by the local build script. Document NOT saved after this step.
+
+Changes:
+- M2 insert holes Ø3.2 × 6 mm (was 5; label minimum L + 1 = 5.0 mm, ruthex box label RX-M2x4: d1 3.6, hole 3.2, minimum wall 1.3 mm).
+- All four M2 bosses Ø6.4 (was 5.8), so the wall around the insert hole is 1.6 mm; button-side bosses start 1 mm lower and palm bosses end 2 mm higher to keep that wall along the deeper hole.
+- Boss axes moved 0.25 mm outward (button side +x, palm side −x) after the first rebuild showed only 1.14 mm from the insert hole to the controller pocket.
+- Opening outline: bottom end moved past the rim (y −1.2, z −18), which removed the tiny face at the rim.
+- Shell loft seam line moved to the underside (lowest point of each section), away from the bosses; palm boss blends now made after the split, per half and per boss.
+
+Checks (CAD, official model):
+
+| Check | Result |
+|---|---|
+| Solids | one solid per half, 0 mm³ front/back overlap (R3a and R3b) |
+| Insert hole wall to controller pocket (0.2 mm clearance surface) | button side 1.46 to 1.47 mm, palm side 1.38 to 1.41 mm (minimum wall on label 1.3 mm) |
+| Usable insert depth from the seam face | 5.5 to 5.9 mm (seam surface is sloped across the hole) |
+| Blends | button bosses R2.0 (was R1.2); palm bosses R1.5, one 2 mm stretch on the front y 31 boss R0.6 |
+| Faces under 0.5 mm² | R3b front 1 (0.18 mm², hinge end at y 54), R3a back 2 (≤ 0.15 mm², palm boss tip); 4 zero-area faces at the button-side head recess ends (no effect on print) |
+| Removal, back half: controller pulled straight out (−z), 17 sections y 3 to 67 | ≤ 0.52 mm into the 0.2 mm clearance surface, only at the rim (y 3); tilted 10° or more: free |
+| Removal, front half: pull, tilted 0 to 25° | 4.0 mm straight, best 1.6 mm at 20° tilt |
+| Removal, front half: swing about the palm edge (hinge axis, or the palm screw line once the screws are out), 1 to 90° | free for y 3 to 19; y 23 to 67: 1.0 to 1.4 mm (2.0 mm at y 23), all at the inner edge of the button-side seam (x about 5, z 5 to 12) |
+
+Method: 2D sections of the halves from Fusion (every 2 mm), controller = the 0.2 mm clearance surface (so every value includes 0.2 mm of clearance); each half moved step by step, overlap = deepest point of the half inside that surface. Rotation of the controller in the hand and flex of the whole half are not modelled.
+
+What it means: the back half is fine. The front half comes off only if its button-side edge flexes outward by about 1 to 1.8 mm (value minus the 0.2 mm clearance), a snap fit along the button-side seam. This did not show in the §15 hinge check, which only looked at the knuckles. If a snap is not wanted, a chamfer about 1.5 mm deep on the inner edge of the front half's button-side seam would make the swing free (reasoned only, not built).
+
+![[2026-12-08-R3-step2-button-bosses.png]]
+![[2026-12-08-R3-step2-palm-bosses.png]]
