@@ -38,3 +38,4 @@ tags: [handoff]
 ## Update 2026-12-08 (R3 step 2)
 - Martyn saved `controller-grip v30` after the first R3 build; R3 then rebuilt with Ø3.2 × 6 insert holes, Ø6.4 bosses, cleaned opening and palm blends (NOT saved). Removal simulation: back half free, front half needs about 1 to 1.8 mm edge flex on the button side. Details: [[2026-12-07 Sleeve front shell and rod merge Fusion check]] §16.
 - Next: Martyn decides snap (as is) or inner chamfer; then save, STL export, print.
+- 2026-12-08 (Martyn chose "keep the snap"): `controller-grip` saved as v31; 4 STLs exported to dex1-1-handheld `hardware/controller-grip/print-files/sleeve-R3/` (local, ignored); print item, settings and screws in dex1-1-handheld `hardware/PRINT-TEST-QUEUE.md` §1 (fb7b591). Next: Martyn prints R3a and R3b.
