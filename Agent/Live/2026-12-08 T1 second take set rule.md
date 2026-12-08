@@ -27,8 +27,19 @@ tags: [live, sync, rl5]
 ## Reported in any case
 Delay per take for primary and secondary, mean and SD of both, the score hill (peak height and width) per take, share of lost pictures per take, and set 1 next to set 2. Checks F (second estimator) and T1b (camera rotation vs CAD) stay open.
 
-## What has to be built first (not built yet)
-`software/sync/camera_pose_offset.py` needs a switch to leave out the lost stretches and the smoothing widths as parameters (smoothing already exists as `--smooth`; the lost-stretch switch does not). Local change on the Mac, left uncommitted for Martyn's review; the lost-stretch diagnostic used in this thread was a separate throwaway routine, not a change to the script. Test before the lab day: with the switch off the script must reproduce the set 1 numbers (+11.2, +15.6, +14.3, +29.9, +12.9 ms).
+## Script switch (built 2026-12-08, uncommitted on the Mac for Martyn's review)
+`dex1-1-handheld/software/sync/camera_pose_offset.py` has `--drop-lost` (and `--lost-margin`, default 0.1 s); `latency.py` `estimate_delay` takes an optional `lost` list. The other callers (`gripper_sine.py`, `selftest.py`) pass nothing and behave as before.
+
+**Checked (on the cloud copy with the set 1 recordings):** switch off reproduces set 1 exactly: +11.2, +15.6, +14.3, +29.9, +12.9 ms, mean +16.8, SD 7.5 ms. Switch on, rule as written (margin 0.1 s):
+
+| Setting | take-02 | take-03 | take-04 | take-06 | take-07 | Mean | SD |
+|---|---|---|---|---|---|---|---|
+| 50 ms, lost left out | +9.5 | +14.0 | +14.3 | +23.0 | +11.5 | +14.5 | 5.2 |
+| 20 ms, lost left out (the proposed primary) | +11.6 | +17.0 | +15.3 | +19.0 | +14.3 | +15.4 | 2.8 |
+
+These are set 1 re-analysed after the fact, so they are not a pass: take-02, take-03 and the two burst takes would not be valid under the new rules (more than 2 % lost, or bursts). They only show the switch works and the direction. The earlier throwaway diagnostic used an extra 25 ms around each stretch, hence small differences (50 ms: 4.6 vs 5.2 ms).
+
+**Known caveat (report, not fixed):** the per-segment numbers (10 s windows) become meaningless with `--drop-lost` when a window has few kept points (SD between segments 156 to 195 ms in take-06 and take-07); the pass check uses the SD between whole takes, not these. To fix before the report if segments are wanted.
 
 ## Lab day steps
 Same set-up and network path as set 1 (D435i on the Jetson, headset on Orin-Hotspot, Jetson 10.42.0.124, board 35 mm squares, intrinsics of 2026-12-01); commands in [[2026-12-08 Running T1 commands on station-jetson]]. Copy takes to the Mac with checksum, delete on the Jetson, line in `data/DATA.md`.
