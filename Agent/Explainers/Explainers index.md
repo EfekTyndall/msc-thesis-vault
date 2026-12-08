@@ -16,6 +16,7 @@ Rule: when a new HTML explainer is added to `Agent/`, add its line here in the s
 - [Robot Data Formats](file:///Users/martyn/thesis/msc-thesis-vault/Agent/Explainers/2026-11-23%20Robot%20Data%20Formats.html) (2026-11-23): file formats for demonstrations (MCAP, HDF5, LeRobot) and why the thesis records MCAP and trains from LeRobot.
 - [From Recording to Robot](file:///Users/martyn/thesis/msc-thesis-vault/Agent/Explainers/2026-11-25%20From%20Recording%20to%20Robot.html) (2026-11-25): how a handheld recording becomes robot motion in the Replay Ladder, four steps.
 - [Camera and Controller Sync Explained](file:///Users/martyn/thesis/msc-thesis-vault/Agent/Explainers/2026-12-01%20Camera%20and%20Controller%20Sync%20Explained.html) (2026-12-01): what the camera-to-controller delay is, why a checker board and wrist twist measure it, how UMI does it.
+- [T1 Delay Visualizer](file:///Users/martyn/thesis/msc-thesis-vault/Agent/Explainers/2026-12-08%20T1%20delay%20visualizer.html) (2026-12-08): interactive five steps of the camera-vs-controller delay on real takes 3 and 4 (turning speed, cap and smooth, slide, score, best slide); sliders for smoothing, cap and slide.
 
 ## Archived explainers (`Agent/Archive/`, replaced)
 
