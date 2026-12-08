@@ -2,9 +2,9 @@
 date: 2026-12-08
 tags: [live, sync, rl5]
 ---
-# T1 second take set: rule fixed before recording (proposal, 2026-12-08)
+# T1 second take set: rule fixed before recording (approved 2026-12-08)
 
-**Status: proposal until Martyn approves.** Once approved, nothing below changes before the takes are recorded and analysed; any change afterwards is reported as a change.
+**Status: approved by Martyn 2026-12-08, about 15:15 CET, before any set 2 take.** Analysis code: `dex1-1-handheld` 914c25c. Nothing below changes before the takes are recorded and analysed; any change afterwards is reported as a change.
 
 **Plain version.** Question: does T1 (camera vs controller delay) repeat within 5 ms when the takes are slow and the rules are fixed beforehand? The first set (2026-12-08, SD 7.5 ms, [[2026-12-08 T1 camera delay result]]) was analysed with rules that were looked at after the data. The second set is recorded with the rules below written down first, so the result can be judged without hindsight. Both sets are reported side by side.
 
@@ -27,7 +27,7 @@ tags: [live, sync, rl5]
 ## Reported in any case
 Delay per take for primary and secondary, mean and SD of both, the score hill (peak height and width) per take, share of lost pictures per take, and set 1 next to set 2. Checks F (second estimator) and T1b (camera rotation vs CAD) stay open.
 
-## Script switch (built 2026-12-08, uncommitted on the Mac for Martyn's review)
+## Script switch (built 2026-12-08, committed as 914c25c)
 `dex1-1-handheld/software/sync/camera_pose_offset.py` has `--drop-lost` (and `--lost-margin`, default 0.1 s); `latency.py` `estimate_delay` takes an optional `lost` list. The other callers (`gripper_sine.py`, `selftest.py`) pass nothing and behave as before.
 
 **Checked (on the cloud copy with the set 1 recordings):** switch off reproduces set 1 exactly: +11.2, +15.6, +14.3, +29.9, +12.9 ms, mean +16.8, SD 7.5 ms. Switch on, rule as written (margin 0.1 s):
@@ -41,7 +41,7 @@ These are set 1 re-analysed after the fact, so they are not a pass: take-02, tak
 
 **Segment numbers (corrected 2026-12-08).** The earlier caveat said the 10 s segment spread with `--drop-lost` (156 to 195 ms in take-06 and take-07) came from windows with few kept points. The cause is the 1 s slide range: with `--max-lag 0.1` the same segment spreads are 5 to 10 ms (checked on set 1).
 
-**Further changes 2026-12-08, uncommitted:** the result line prints the board-found share with one decimal (needed for the 2 % limit); the delay file stores smoothing width, slide range, drop switch and margin; `selftest.py` has a lost-stretch case (passes; fails when the mask or the lost detection is broken on purpose).
+**Further changes 2026-12-08 (in 914c25c):** the result line prints the board-found share with one decimal (needed for the 2 % limit); the delay file stores smoothing width, slide range, drop switch and margin; `selftest.py` has a lost-stretch case (passes; fails when the mask or the lost detection is broken on purpose).
 
 ## Analysis commands (run in `dex1-1-handheld/software/sync`, once per setting)
 Primary: `python camera_pose_offset.py <five takes> --board-dir <boards> --drop-lost --smooth 0.02 --max-lag 0.1`
