@@ -10,6 +10,13 @@ tags: [live, sync, rl5]
 
 **For the comparison.** Nothing is measured for handheld vs VR teleop yet; the handheld sync residual stays unmeasured.
 
+**How the delay is found, in five steps** (Martyn's wording, confirmed 2026-12-08; formulas and sources: [[2026-12-08 T1 formulas and sources]]; picture from the real takes: `/mnt/project-files/t1-explainer/t1-how-it-works.png`):
+1. Record the camera pictures and the controller orientations, then turn each into a turning speed (degrees per second; for the camera from the board's tilt).
+2. Smooth both curves; the biggest values are capped first.
+3. Slide the camera curve over the controller curve in 1 ms steps, from -100 to +100 ms.
+4. Calculate a match score at every slide.
+5. The slide with the best score is the delay (positive: camera pictures later than the controller). A flat or noisy score hill makes the best slide unreliable, as in take 4.
+
 ## Takes
 
 | Take | File | Motion | Board found (6+ corners) | Delay, camera minus pose | SD between 10 s segments | Curve peak |
