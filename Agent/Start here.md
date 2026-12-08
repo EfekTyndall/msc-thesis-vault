@@ -36,6 +36,7 @@ Source tags in the Research list: **bib** = papers in `msc-thesis/thesis/literat
 - [[2026-11-26 Test data layout]]: where every recording and replay log lives (Mac `msc-thesis/data/`), rules for new data
 - [[2026-11-30 Sync test plan]]: plan for the locked sync method (D06): T1 camera vs PICO pose at a marker board, T2 gripper sine test, delay file, checks; scripts proposed, not built
 - [[2026-12-08 T1 camera delay result]]: T1 (camera vs PICO delay) run 2026-12-08: five valid takes mean +16.8 ms, SD 7.5 ms, repeatability bar 5 ms **failed**; no delay file yet; open choices listed
+- [[2026-12-08 T1 formulas and sources]]: the four T1 steps (turning speed, clipping, smoothing, slide-and-score) with reference file and lines (ethz-asl, UMI), where ours differs, and the smoothing-width test (20 ms gives SD 4.4 ms, 830 ms gives 40.7 ms)
 - [[2026-12-08 Running T1 commands on station-jetson]]: commands to start/stop/check the PC-Service and run the T1 recording, each argument explained
 - [[2026-12-02 Hardware folder cleanup and v16 hand tip]]: 80 MB of finished or superseded hardware files archived, RL4 (Robotiq pick-and-place) hand tip switched to the printed v16 rod, PICO official model licence (internal use only)
 - [[2026-12-02 v16 hold check caliper checklist]]: four caliper checks of the printed v16 rod against the CAD (the fixed controller-to-pad offset) and the short replay check with wrist rotation; not run yet
