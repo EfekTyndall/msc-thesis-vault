@@ -45,5 +45,21 @@ Station Jetson, code c2e3fc9, D435i on USB 3 at 848 x 480, 30 fps; intrinsics of
 2. If none: new take set with rules fixed beforehand, both sets reported; or apply the Revisit-if of D06 (recording and synchronisation).
 3. Checks F and T1b.
 
+## Take 4 inspection (2026-12-08, later)
+Question: is there a fault in take 4 (`take-06`, +29.9 ms) that shows without using its delay value? Run on the Mac data with the unchanged `camera_pose_offset.py` (checked), compared with the other takes.
+
+| Check | take-06 | Others | Verdict |
+|---|---|---|---|
+| Pose samples, longest gap | 5471 samples, 33 ms | 6016 samples, 23 ms (take-04) | no fault |
+| Camera frame gaps | longest 34 ms | 34 to 35 ms | no fault |
+| Board corner fit error (rms) | 0.161 px | 0.151 to 0.160 px (take-02: 0.275) | no fault |
+| Board-lost gaps over 100 ms | 15, longest 334 ms | take-02: 11, take-03: 10, take-07: 5, take-04: 0 | within the range of takes 2 and 3 |
+| Headset-to-recorder clock line (drift, residual SD) | -55 ppm, 2.6 ms | -36 to +116 ppm, 2.6 ms | no fault; forcing zero drift changes no delay by more than 0.2 ms |
+| Delay per 10 s segment | +29.1, +49.4, +28.9, +23.7, +21.1 ms | take-04: +24.8, +13.6, +15.0, +10.6, +8.7, +20.4 ms (continuous) | whole take sits high, not one bad stretch |
+
+**Result: no recording fault found.** Take 4 is as healthy as the others on every check that does not use its delay. Only a pattern shows: both burst takes have a larger SD between segments (10.0 and 8.3 ms) than the continuous takes (5.3 and 5.6 ms), so bursts (1 s turn, 2 s pause) give a noisier estimate; the camera rotation-speed curve is mostly noise in the pauses (camera median 14 deg/s vs controller 2 to 3 deg/s). Reasoned only: burst takes carry fewer turn events per segment. Not shown: why take 4 sits about 15 ms above the other burst take.
+
+So option 1 (find a fault) is closed with no fault; options 2 and 3 remain.
+
 ## Data
 Mac `msc-thesis/data/rl5/2026-12-08-t1-sync-delay/` (19 files, md5 checked); Jetson copy kept in `~/handheld/t1/` (`~/t1` is a link to it).
