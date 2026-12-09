@@ -122,6 +122,7 @@ Source tags in the Research list: **bib** = papers in `msc-thesis/thesis/literat
 - `Explainers/2026-11-25 From Recording to Robot.html`: the four replay steps (read, rehearse in simulation, safety check, real robot), what each calculates, and why steps 1–3 work as the robot-free check of handheld demos
 - `Explainers/2026-12-01 Camera and Controller Sync Explained.html`: plain-words picture guide to camera calibration, the delay, the ChArUco board, UMI's method, T1/T2 and the A3 board
 - `Explainers/2026-12-08 T1 delay visualizer.html`: interactive five-step view of the T1 delay calculation on real takes (see Explainers index)
+- `Explainers/2026-12-09 Sync Method explained.md`: plain Q&A with worked examples: why sync, what is measured (T1, gripper, teleop), why curves are slid, team lag check vs T1, headset vs Jetson stamp
 
 ## Archive (replaced, kept for history)
 
