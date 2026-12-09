@@ -20,9 +20,9 @@ Status of the numbers (checked in the vault notes, not re-measured here): T1 set
 |---|---|---|---|
 | Controller (T1) | camera and PICO pose | rotation-speed curves from a marker board and from PICO, slid until they match | set 1 failed repeatability; set 2 planned |
 | Gripper (T2) | camera and gripper opening | UMI sine test (Robotiq now, Dex1-1 later) | not run |
-| Robot state (teleop) | camera and recorded joint state | not decided; likely small because robot state is stamped close to the event (unverified) | not measured |
+| Robot state (teleop) | camera and recorded joint state | not decided; likely small because robot state is stamped close to the event (unverified). UMI measured robot stamps by robot-vs-receive timestamps or half a ping (paper A2) | not measured, open |
 
-**Why the camera's own delay is not needed for the dataset.** Say the camera shows a swing 50 ms late. If the pose is also shifted to the camera's time axis, only the 15 ms difference matters; the 50 ms cancels because the camera is the reference. The camera delay does matter when a trained policy runs on a robot: the picture it sees is old by that amount. UMI sets a camera latency number at deployment: `camera_obs_latency: 0.125` in `diffusion_policy/config/task/umi.yaml` and `0.17` in `eval_real.py` l.186 (read from the public repo 2026-12-09). **How UMI measured those numbers: unverified** (not read). Deployment is a later step, not T1.
+**Why the camera's own delay is not needed for the dataset.** Say the camera shows a swing 50 ms late. If the pose is also shifted to the camera's time axis, only the 15 ms difference matters; the 50 ms cancels because the camera is the reference. The camera delay does matter when a trained policy runs on a robot: the picture it sees is old by that amount. UMI sets a camera latency number at deployment: `camera_obs_latency: 0.125` in `diffusion_policy/config/task/umi.yaml` and `0.17` in `eval_real.py` l.186 and the other `scripts_real/eval_*` (checked 2026-12-09 in the public repo, commit d095ba9). **How UMI measured it (checked):** UMI paper appendix A1 (chi2024): film a rolling QR code of the current system time on a monitor with the GoPro (via Media Mod and Elgato capture card), decode it, and take l_camera = t_recv - t_display - l_display (the monitor's known refresh delay). Code: `scripts/calibrate_uvc_camera_latency.py` (QR decode l.55-59, subtraction of the QR display latency l.82 and l.106-110). **What it is used for (checked):** only at deployment and in training-sample building, not for dataset alignment. In `umi.yaml` l.27, 49, 57 each low-dim stream gets `latency_steps = (camera_obs_latency - stream_latency) * dataset_frequency`, and `sampler.py` l.131-148 shifts the sample index by it, so the policy trains on the same lag it will see on the robot; `umi_env.py` l.209 passes `camera_obs_latency` as the camera's `receive_latency`. Paper PD1.1: all streams are aligned to the slowest one, usually the camera. **Open detail:** why `eval_real.py` uses 0.17 while `umi.yaml` and `umi_env.py` default to 0.125 is not documented in the repo or paper (unverified; likely a per-setup re-measurement). Our case: the camera delay matters only when a trained policy is deployed on the robot, not for T1.
 
 **Controller-to-robot lag in teleop** (hand moves, robot follows 100+ ms later) only changes how the operator feels. The dataset stores what the robot actually did, so it does not need that lag for sync.
 
@@ -42,7 +42,7 @@ How the slide works in our code (`dex1-1-handheld/software/sync/latency.py`, rea
 **Why turning speed in T1.** The board gives camera rotation relative to the board; PICO gives rotation relative to its own start. The two reference frames differ, so raw rotation curves do not match, but the turning speed (degrees per second) does not depend on the frame. This follows ethz-asl `hand_eye_calibration` `time_alignment.py` (rotation-speed norms, clip, smooth, cross-correlate) and Kalibr, as named in `camera_pose_offset.py` l.9-11 (script read; those two upstream codes are not in bib).
 
 ## 4. The team's lag check compared with T1
-The team's teleop stack has a similar slide: `teleop/diag/analyze_diag.py`, `_lag_samples` (lines 43-56 as read in the project thread, team repo pinned 7e6c754; not re-read for this note). It slides the PICO wrist target against the robot's measured pose (and commanded vs measured joints), whole samples only, up to 0.5 s or 0.2 s, and prints the lag with raw and lag-compensated error. It is a report only: nothing is shifted and nothing enters a dataset.
+The team's teleop stack has a similar slide: `teleop/diag/analyze_diag.py`, `_lag_samples` (lines 43-56, re-read 2026-12-09 in the local team clone at pinned commit 7e6c754: the loop `for d in range(0, max_lag + 1)` takes the dot-product peak). It slides the PICO wrist target against the robot's measured pose (and commanded vs measured joints), whole samples only, up to 0.5 s (`taskspace_report` l.104-155, `max_lag = int(0.5 / dt)` l.134, wrist target vs FK of measured joints) or 0.2 s (`analyze_ctrl` l.217-233, commanded vs measured joints, l.231-233), and prints the lag with raw and lag-compensated error. It is a report only: nothing is shifted and nothing enters a dataset.
 
 | | Team `_lag_samples` | Our T1 |
 |---|---|---|
@@ -62,5 +62,7 @@ Worked case (take-04, 6016 poses): headset stamps 11.12 ms apart (SD 1.2 ms); ar
 ## What is open
 - T1 set 2 (Thursday); then Martyn decides under D06 Revisit-if if it fails.
 - T2 gripper sine test and the teleop robot-state number: not measured.
-- How UMI measured its camera deployment latency: unverified.
-- Team `analyze_diag.py` lines: taken from the earlier thread, not re-read.
+- Teleop robot-state delay: open, needs a measurement with the teleop recording work (UMI measures its robot stamps via ping/robot timestamps, paper A2; not transferable as is).
+- Why UMI's `eval_real.py` uses 0.17 s instead of 0.125 s: not documented.
+
+Local UMI copy for reading in VS Code: `~/thesis/reference/universal_manipulation_interface` (read-only, commit d095ba9, outside the three repos).
