@@ -37,6 +37,7 @@ Source tags in the Research list: **bib** = papers in `msc-thesis/thesis/literat
 - [[2026-11-30 Sync test plan]]: plan for the locked sync method (D06): T1 camera vs PICO pose at a marker board, T2 gripper sine test, delay file, checks; scripts proposed, not built
 - [[2026-12-08 T1 camera delay result]]: T1 (camera vs PICO delay) run 2026-12-08: five valid takes mean +16.8 ms, SD 7.5 ms, repeatability bar 5 ms **failed**; no delay file yet; open choices listed
 - [[2026-12-08 T1 formulas and sources]]: the four T1 steps (turning speed, clipping, smoothing, slide-and-score) with reference file and lines (ethz-asl, UMI), where ours differs, and the smoothing-width test (20 ms gives SD 4.4 ms, 830 ms gives 40.7 ms)
+- [[2026-12-09 Which PICO timestamp for T1]]: why T1 uses the headset stamp with a straight line (source: stamp is packing time on the headset clock; measured: stamp gaps SD 1.2 ms vs arrival 3.3 ms; re-run: all three time axes within 1 ms), no lab test needed
 - [[2026-12-08 T1 second take set rule]]: approved 2026-12-08 before recording: five slow continuous takes (20 ms smoothing, lost stretches left out, pass at SD 5 ms)
 - [[2026-12-08 Running T1 commands on station-jetson]]: commands to start/stop/check the PC-Service and run the T1 recording, each argument explained
 - [[2026-12-02 Hardware folder cleanup and v16 hand tip]]: 80 MB of finished or superseded hardware files archived, RL4 (Robotiq pick-and-place) hand tip switched to the printed v16 rod, PICO official model licence (internal use only)

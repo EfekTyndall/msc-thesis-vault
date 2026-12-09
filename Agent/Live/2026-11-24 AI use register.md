@@ -82,6 +82,7 @@ Numbered as in the flyer's example 2. Add a prompt when its output enters the th
 | P16 | "Can you further do a deep research based on the google ai answers and what we know so far? ... a proper strong gripper sleeve that minimize the negative effect on tracking accuracy and have good ergonomics" (project thread, 2026-12-07) (output: [[2026-12-07 Strong sleeve tracking and ergonomics deep research]]) | 2026-12-07 |
 | P17 | "Go ahead" to the R2 Fusion draft: longer front half and screws only on the side no finger or palm touches, no save without OK (project thread, 2026-12-07) (output: [[2026-12-07 Sleeve front shell and rod merge Fusion check]] §7) | 2026-12-07 |
 | P18 | "Guide me through the T1 test" (VS Code session, 2026-12-04 to 2026-12-08) (output: [[2026-12-08 T1 camera delay result]]) | 2026-12-04 |
+| P19 | "I need a reasoning why we chose to use the headset timestamp ... research first ... if not sufficient, plan a test" (project thread, 2026-12-09) (output: [[2026-12-09 Which PICO timestamp for T1]]) | 2026-12-09 |
 
 ## Commit evidence
 
