@@ -34,12 +34,13 @@ UMI (real-stanford/universal_manipulation_interface), DexUMI, ViTaMIn-B, FastUMI
 
 ## Added 2026-12-10 (from notes written since 2026-12-04)
 Sync-method papers above were added to Zotero by Martyn (2026-11-30). Not checked against the Zotero library or `literature.bib` today; tick when done.
-| Done | Title | Link | Why | Note |
-|---|---|---|---|---|
-| [ ] | Olson 2010, "A passive solution to the sensor synchronization problem" (IROS) | https://april.eecs.umich.edu/pdfs/olson2010.pdf | Line fit of device clock to host clock (T1 headset stamp) | [[2026-12-09 Which PICO timestamp for T1]] |
-| [ ] | Radwin et al. 2007, handle design chapter | link in the note | Handle diameter and length guidance for the sleeve | [[2026-12-07 Strong sleeve tracking and ergonomics deep research]] §8 |
-| [ ] | CCOHS Tool Design and Powered Hand Tools (web page, optional) | link in the same note | Handle length at least 100 mm | same |
-| [ ] | MDPI Appl. Sci. 14, 5172 (optional) | link in the same note | Heat-set insert strength (PLA+ only) | same |
+
+| Done | Title                                                                         | Link                                            | Why                                                       | Note                                                                  |
+| ---- | ----------------------------------------------------------------------------- | ----------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------- |
+| ✅    | Olson 2010, "A passive solution to the sensor synchronization problem" (IROS) | https://april.eecs.umich.edu/pdfs/olson2010.pdf | Line fit of device clock to host clock (T1 headset stamp) | [[2026-12-09 Which PICO timestamp for T1]]                            |
+| [ ]  | Radwin et al. 2007, handle design chapter                                     | link in the note                                | Handle diameter and length guidance for the sleeve        | [[2026-12-07 Strong sleeve tracking and ergonomics deep research]] §8 |
+| [ ]  | CCOHS Tool Design and Powered Hand Tools (web page, optional)                 | link in the same note                           | Handle length at least 100 mm                             | same                                                                  |
+| [ ]  | MDPI Appl. Sci. 14, 5172 (optional)                                           | link in the same note                           | Heat-set insert strength (PLA+ only)                      | same                                                                  |
 
 Not added: LML Repair PICO 4 Ultra teardown (not opened, unverified).
 Also open from earlier notes: the Handheld Rethink list (HandUMI, RUMI, YUBI, Robot-Matched Soft Fingers, gripper-design study, LEGATO, Mirage, DexUMI) in [[2026-11-25 Handheld Rethink real gripper vs passive design]]; and the three groups above that are only for use if cited (operator effort, data formats and policies, code and manuals).
