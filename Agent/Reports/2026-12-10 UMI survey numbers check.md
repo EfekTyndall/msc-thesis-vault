@@ -6,7 +6,7 @@ date: 2026-12-10
 
 **Plain version.** The pipeline review [[2026-11-19 UMI-style recording and training pipelines]] marked some UMI numbers [S] (from a model summary, not read verbatim). Today the UMI paper (chi2024, arXiv 2402.10329) was downloaded and each [S] claim about UMI was compared with its text. All of them are confirmed, with two corrections to the wording. The other three papers (FastUMI, DM-UMI, RAPID) are checked in part 2; all confirmed.
 
-Method: arXiv PDF text (pdftotext), read 2026-12-10. Page numbers are not given because the arXiv layout has no stable page mapping in the text; section or table names are given instead. Add page numbers from Martyn's Zotero copy before citing in thesis text.
+Method: arXiv PDF text (pdftotext), read 2026-12-10. Page numbers are not given because the arXiv layout has no stable page mapping in the text; section or table names are given instead. Page numbers are in the table below.
 
 | Claim in the review | Result in the UMI paper | Status |
 |---|---|---|
@@ -36,5 +36,27 @@ Sources: arXiv 2409.19499 (zhaxizhuoma2025), 2606.26603 (surendran2026), 2602.06
 
 Not checked here: FastUMI "ACT variants, Diffusion Policy" and FastUMI Sec. V-A to V-C success numbers (not marked [S] in the table rows above; only relevant if cited).
 
+## Page numbers (arXiv PDF pages, found by searching each page's text)
+
+Page = PDF page of the arXiv file listed, which is also the printed page number in these arXiv versions. If the Zotero copy is another version, check the page there before citing.
+
+| Paper (arXiv id, pages) | Claim | Page |
+|---|---|---|
+| chi2024 UMI (2402.10329, 18 p.) | 120 ms gripper / 100 ms arm latency (Fig. 5) | 5 |
+| | 20 Hz / policy rate text ("10-20Hz") | 6 |
+| | 305 episodes, cup arrangement | 7 |
+| | absolute action 5/20, delta 16/20; tossing 105/120 | 8 |
+| | cloth folding 14/20; 250 and 258 demos; tossing without latency matching 69/120 | 9 |
+| | 5 open/close cycles for the width range (starts p. 15, text continues p. 16) | 15–16 |
+| | MP4 per demo; GPU table (4×A10G, 8×A100) | 16 |
+| | frequency per task (10 Hz, 20 Hz for tossing) | 17 |
+| zhaxizhuoma2025 FastUMI (2409.19499, 17 p.) | 20 Hz sub-sampling | 5 |
+| | absolute TCP, relative TCP, joint trajectories | 6 |
+| | zarr conversion; 22 tasks, 10,000 demos | 9 |
+| surendran2026 DM-UMI (2606.26603, 8 p.) | 100 Hz interpolation | 3 |
+| | Table III base demos; relative EE + absolute width, horizon 24 | 5 |
+| yin2026 RAPID (2602.06653, 12 p.) | `timestamp ns` field | 10 |
+| | MCAP recording | 11 |
+
 ## Open
-- Page numbers and the `Literature/@<citekey>.md` entries: those notes (except two) are not in the cloud clone; to be done on the Mac from Zotero.
+- Martyn: when a number is cited, check its page in the Zotero PDF (same version?) and write it into `Literature/@<citekey>.md` above the Annotations section; those notes (except two) are not in the cloud clone.
