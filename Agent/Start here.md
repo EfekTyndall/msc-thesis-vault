@@ -94,6 +94,7 @@ Source tags in the Research list: **bib** = papers in `msc-thesis/thesis/literat
 - [[2026-12-07 Strong sleeve tracking and ergonomics deep research]] (research, wide): sources on PICO tracking, sleeve strength and handle ergonomics; options A to D (load path decides), recommendation reasoned only; deep research used 2026-12-07
 - [[2026-12-07 Sleeve front shell and rod merge Fusion check]] (report): read-only Fusion numbers for a longer front half and a rod + front half part; seams at z ≈ −2 on both side faces, finger space 25 to 37 mm, trigger gap 16.3 mm
 - [[2026-12-07 Sleeve R2 thread handoff]] (report): 10-line handoff of the sleeve thread: R2 draft state, what is unsaved, next steps
+- [[2026-12-10 Sleeve R3a first print result]] (report): R3a printed, "OK" so far; inserts failed so reprint; boss tips flat + longer finger section requested
 - [[2026-11-06 M3 heat-set inserts for the adapter boss]] (research, wide)
 - [[2026-11-16 PETG plate 1 stringing and snap fit]] (report)
 - [[2026-11-02 Handheld trigger survey]] (research, bib): related work for D10 (handheld mechanism)
