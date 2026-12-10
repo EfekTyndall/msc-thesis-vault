@@ -72,7 +72,7 @@ Source tags in the Research list: **bib** = papers in `msc-thesis/thesis/literat
 **Step 3, export to LeRobot**
 - [[2026-11-18 GR00T and pi0.5 action format for handheld data]] (research, bib)
 - [[2026-11-19 UMI-style recording and training pipelines]] (research, bib)
-- [[2026-12-10 UMI survey numbers check]] (report): the UMI [S] claims of the pipeline review checked against the paper, all confirmed; DM-UMI, FastUMI, RAPID still open
+- [[2026-12-10 UMI survey numbers check]] (report): the UMI [S] claims of the pipeline review checked against the paper, plus FastUMI, DM-UMI and RAPID; all confirmed, page numbers still to add
 - [[2026-11-18 UMI variants pose tracking and policy actions]] (research, bib)
 - [[2026-11-17 Controller pose to robot frame]] (research, wide): basis of D09 (calibration)
 
