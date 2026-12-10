@@ -33,7 +33,7 @@ ACT (Zhao et al. 2023), robomimic, Diffusion Policy (Chi 2023; the bib has 3D Di
 UMI (real-stanford/universal_manipulation_interface), DexUMI, ViTaMIn-B, FastUMI repositories (named in [[D06 Recording and synchronisation]]); ethz-asl/hand_eye_calibration and ethz-asl/kalibr; Robotiq 2F-85 manual; librealsense `rs_frame.h`; actuated-umi-gripper (https://github.com/actuated-umi/actuated-umi-gripper); HandUMI hardware and software repos (murobotics-ai). Check which of these the thesis text will actually cite.
 
 ## Added 2026-12-10 (from notes written since 2026-12-04)
-Sync-method papers above were added to Zotero by Martyn (2026-11-30). Not checked against the Zotero library or `literature.bib` today; tick when done.
+Sync-method papers above were added to Zotero by Martyn (2026-11-30). Martyn added these four to Zotero on 2026-12-10 (his word); `literature.bib` not yet checked.
 
 | Done | Title                                                                         | Link                                            | Why                                                       | Note                                                                  |
 | ---- | ----------------------------------------------------------------------------- | ----------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------- |
