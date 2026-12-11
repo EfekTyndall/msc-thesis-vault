@@ -17,6 +17,7 @@ Rule: when a new HTML explainer is added to `Agent/`, add its line here in the s
 - [From Recording to Robot](file:///Users/martyn/thesis/msc-thesis-vault/Agent/Explainers/2026-11-25%20From%20Recording%20to%20Robot.html) (2026-11-25): how a handheld recording becomes robot motion in the Replay Ladder, four steps.
 - [Camera and Controller Sync Explained](file:///Users/martyn/thesis/msc-thesis-vault/Agent/Explainers/2026-12-01%20Camera%20and%20Controller%20Sync%20Explained.html) (2026-12-01): what the camera-to-controller delay is, why a checker board and wrist twist measure it, how UMI does it.
 - [T1 Delay Visualizer](file:///Users/martyn/thesis/msc-thesis-vault/Agent/Explainers/2026-12-08%20T1%20delay%20visualizer.html) (2026-12-08): interactive five steps of the camera-vs-controller delay on real takes 3 and 4 (turning speed, cap and smooth, slide, score, best slide); sliders for smoothing, cap and slide.
+- [T1 Sets 2 and 3 Explained](file:///Users/martyn/thesis/msc-thesis-vault/Agent/Explainers/2026-12-11%20T1%20sets%202%20and%203%20explained.html) (2026-12-11): the camera-vs-controller delay process on real take 3 (curves, zoom, slide and score), the five set 3 results (+6.0 ms, SD 3.2 ms, pass) and why set 2 failed (Jetson clock jump).
 
 ## Archived explainers (`Agent/Archive/`, replaced)
 
