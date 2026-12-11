@@ -301,3 +301,12 @@ Rejected by Martyn the same day (screw lugs affect comfort; the yoke has no clea
 - Grip angle (Martyn, 2026-12-11): holding the controller with the sleeve alone, off the rod, feels fine, so Martyn attributes the discomfort to the gripper's weight (not measured).
 - Open: crack location (photo), how to reduce or counter the weight load on the wrist, prior work on handle joints and grip angle (UMI and other handhelds) before any options.
 
+
+## 31. Sleeve-to-rod joint: why it rolls and what to ask (2026-12-11, reasoned only, nothing in CAD)
+
+**Plain version.** The rod pad is held to the sleeve by two M3 screws on one line along the handle. A twist about that line (what rolling the handheld does to the hanging gripper) is resisted by neither screw, only by friction on the 14 × 16 mm face and by the insert threads. Example: roll 90° and the 0.92 kg gripper pulls sideways on the pad; the pad pivots on its two screws like a door on its hinges. Sketch: `img/2026-12-11 sleeve-rod joint roll sketch.png`.
+
+- Options to discuss (neither drawn): (1) screws side by side across the face, so they form a force pair; (2) rod cheeks or a key (tongue and groove) around the sleeve block so shape takes the twist and the screws only hold it down. Both are common in the handles in `Agent/Research/2026-12-03 Stand-in Handheld sleeve hold and grip leverage.md` §4 (GEAR UMI screws the handle to its body; TacUMI uses a flange-shaped handle); no source gives a sleeve-boss joint for a VR controller, so no direct precedent.
+- Rod crack: photo and location still needed. Printed layers must not be loaded in peel by bending (print-strength rule); a crack in the bow near the pad would also point to the same twist load.
+- Grip angle: Martyn attributes it to the gripper weight (not measured). Weight options are in the 2026-12-03 and 2026-12-04 notes (strap, balancer, forearm brace).
+- Open questions to Martyn: do the screws or inserts turn, or does the pad shift on its face; where exactly the crack runs.
