@@ -36,6 +36,8 @@ All delays in ms, positive: camera later than controller. -100 ms is the edge of
 - Check with a ±3 s search (50 ms): takes 2 to 5 give about -225 to -232 ms; adding 235.3 ms gives roughly +3 to +10 ms. Done after seeing the failure; not a result.
 - A further take saved into set 2 (`take-06`, recorder not yet restarted) has the same fault and is not counted.
 
+**Home button test (same day, one try).** Two takes of 14 and 15 s with the recorder running, Home pressed between them (reported by Martyn): camera arrival median 32.4 then 32.3 ms, no jump; controller gap changed by +9 ms. So pressing Home did not move the Jetson clock in this try. The cause of the jump stays unknown. Takes in `hometest/` of the data folder.
+
 ## Changes to the rule (made after set 2, before set 3)
 Added check: a take is invalid if the median arrival time (whole take, first 30 or last 30 pictures) is more than 5 ms from 32.5 ms. The 5 ms limit is a proposal; all five set 3 takes were within 0.4 ms.
 
