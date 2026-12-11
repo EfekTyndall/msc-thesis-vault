@@ -298,5 +298,6 @@ Rejected by Martyn the same day (screw lugs affect comfort; the yoke has no clea
 
 - Martyn's observations: R3a is enough (R3b pin hinge not pursued further for now); rod starting to crack but still holding; joint between sleeve and rod loosens when rolled left or right; holding angle less comfortable than expected.
 - Joint as built (`r3_work/build_r3.py`): rod block 14 × 16 mm face, two M3 inserts 8 mm apart on one line along the handle. Explanation (reasoned from CAD, not measured): with the line of screws roughly along the roll axis, only the half width of the face (about 7 mm) resists roll.
-- Open: crack location (photo), grip-angle cause, prior work on handle joints and grip angle (UMI and other handhelds) before any options.
+- Grip angle (Martyn, 2026-12-11): holding the controller with the sleeve alone, off the rod, feels fine, so Martyn attributes the discomfort to the gripper's weight (not measured).
+- Open: crack location (photo), how to reduce or counter the weight load on the wrist, prior work on handle joints and grip angle (UMI and other handhelds) before any options.
 

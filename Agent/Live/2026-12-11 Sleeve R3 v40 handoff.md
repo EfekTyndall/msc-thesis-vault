@@ -11,4 +11,4 @@
 9. Print queue item "Sleeve R3, v40" in `dex1-1-handheld/hardware/PRINT-TEST-QUEUE.md` holds the details (commit 9caae2e).
 10. Fusion scripting notes: fillet edge reassignment unreliable, delete and recreate at the same timeline position; long scripts time out, check state with a read-only script.
 
-**Update 2026-12-11 (after assembly with R3a, replaces items 7 and 8 as next step):** sleeve holds; open: rod crack (ask for a close photo), roll play at the sleeve-to-rod joint (blocks data collection), grip angle. Next: read prior work (UMI and other handhelds), then options for the joint and rod. Plan §30.
+**Update 2026-12-11 (after assembly with R3a, replaces items 7 and 8 as next step):** sleeve holds; open: rod crack (ask for a close photo), roll play at the sleeve-to-rod joint (blocks data collection), wrist discomfort (Martyn: sleeve alone feels fine, so it is the gripper's weight). Next: read prior work (UMI and other handhelds), then options for the joint and rod. Plan §30.
