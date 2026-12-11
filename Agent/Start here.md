@@ -40,6 +40,7 @@ Source tags in the Research list: **bib** = papers in `msc-thesis/thesis/literat
 - [[2026-12-09 Which PICO timestamp for T1]]: why T1 uses the headset stamp with a straight line (source: stamp is packing time on the headset clock; measured: stamp gaps SD 1.2 ms vs arrival 3.3 ms; re-run: all three time axes within 1 ms), no lab test needed
 - [[2026-12-08 T1 second take set rule]]: approved 2026-12-08 before recording: five slow continuous takes (20 ms smoothing, lost stretches left out, pass at SD 5 ms)
 - [[2026-12-11 T1 sets 2 and 3 result]]: T1 (camera vs PICO delay) set 3 passes (SD 3.2 ms, mean +6.0 ms); set 2 failed from a Jetson clock jump; means differ from set 1
+- [[2026-12-11 Handoff recorder clock fix]]: the recorder reads the camera clock offset once, so a Jetson clock jump goes unnoticed; where, evidence, first step (read prior work), check
 - [[2026-12-08 Running T1 commands on station-jetson]]: commands to start/stop/check the PC-Service and run the T1 recording, each argument explained
 - [[2026-12-02 Hardware folder cleanup and v16 hand tip]]: 80 MB of finished or superseded hardware files archived, RL4 (Robotiq pick-and-place) hand tip switched to the printed v16 rod, PICO official model licence (internal use only)
 - [[2026-12-02 v16 hold check caliper checklist]]: four caliper checks of the printed v16 rod against the CAD (the fixed controller-to-pad offset) and the short replay check with wrist rotation; not run yet
