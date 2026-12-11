@@ -32,6 +32,7 @@ All delays in ms, positive: camera later than controller. -100 ms is the edge of
 ## Fault in set 2
 - Median time from camera stamp to arrival: 32.5 ms in take 1, 267.7 to 267.8 ms in takes 2 to 5, so the Jetson wall clock moved about 235 ms between take 1 and 2 (measured). `record.py` reads the wall-clock offset for the camera once at start, so camera stamps did not follow; controller stamps did (code read).
 - What moved the clock: unknown. `timedatectl` shows `System clock synchronized: no`, NTP service active.
+- Martyn recalls pressing the headset's home button between takes (which gaps: not recorded). It cannot change the camera figure, which uses Jetson times only (code read). Controller receive minus headset stamp also rose at take 2, by 212 ms against take 1 (measured), which fits a Jetson clock step plus headset clock drift; about 15 to 20 ms of the difference to 235 ms is not explained.
 - Check with a ±3 s search (50 ms): takes 2 to 5 give about -225 to -232 ms; adding 235.3 ms gives roughly +3 to +10 ms. Done after seeing the failure; not a result.
 - A further take saved into set 2 (`take-06`, recorder not yet restarted) has the same fault and is not counted.
 
@@ -45,4 +46,4 @@ Added check: a take is invalid if the median arrival time (whole take, first 30 
 - Checks F (second estimator) and T1b (camera rotation vs CAD): open.
 
 ## Data
-On station-jetson, `~/t1/set2/` (takes 1 to 6, boards) and `~/t1/set3/` (takes 1 to 5, boards, `delay.json`). **Not yet copied to the Mac.** Analysis code: `dex1-1-handheld` dce5215 (includes 914c25c).
+On station-jetson, `~/t1/set2/` (takes 1 to 6, boards) and `~/t1/set3/` (takes 1 to 5, boards, `delay.json`). Copied to the Mac `msc-thesis/data/rl5/2026-12-11-t1-sync-delay/` (md5 of 23 files OK); Jetson copy kept. Analysis code: `dex1-1-handheld` dce5215 (includes 914c25c).
