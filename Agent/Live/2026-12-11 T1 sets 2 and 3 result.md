@@ -32,7 +32,7 @@ All delays in ms, positive: camera later than controller. -100 ms is the edge of
 ## Fault in set 2
 - Median time from camera stamp to arrival: 32.5 ms in take 1, 267.7 to 267.8 ms in takes 2 to 5, so the Jetson wall clock moved about 235 ms between take 1 and 2 (measured). `record.py` reads the wall-clock offset for the camera once at start, so camera stamps did not follow; controller stamps did (code read).
 - What moved the clock: unknown. `timedatectl` shows `System clock synchronized: no`, NTP service active.
-- Martyn recalls pressing the headset's home button between takes (which gaps: not recorded). It cannot change the camera figure, which uses Jetson times only (code read). Controller receive minus headset stamp also rose at take 2, by 212 ms against take 1 (measured), which fits a Jetson clock step plus headset clock drift; about 15 to 20 ms of the difference to 235 ms is not explained.
+- Martyn recalls pressing the headset's home button between takes (which gaps: not recorded; not pressed during set 3, which had no jump, so a link is neither shown nor ruled out). It cannot change the camera figure, which uses Jetson times only (code read). Controller receive minus headset stamp also rose at take 2, by 212 ms against take 1 (measured), which fits a Jetson clock step plus headset clock drift; about 15 to 20 ms of the difference to 235 ms is not explained.
 - Check with a ±3 s search (50 ms): takes 2 to 5 give about -225 to -232 ms; adding 235.3 ms gives roughly +3 to +10 ms. Done after seeing the failure; not a result.
 - A further take saved into set 2 (`take-06`, recorder not yet restarted) has the same fault and is not counted.
 
