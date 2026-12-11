@@ -41,6 +41,9 @@ All delays in ms, positive: camera later than controller. -100 ms is the edge of
 ## Changes to the rule (made after set 2, before set 3)
 Added check: a take is invalid if the median arrival time (whole take, first 30 or last 30 pictures) is more than 5 ms from 32.5 ms. The 5 ms limit is a proposal; all five set 3 takes were within 0.4 ms.
 
+## Decision (Martyn, 2026-12-11)
+Use +6.0 ms for takes recorded under the same setup and add a short T1 take at the start of each recording session, because the mean moved between sessions. Recorded in [[D06 Recording and synchronisation]]. Next measurement: gripper delay (T2, UMI sine test).
+
 ## Open
 - Sets 1 and 3 are each repeatable at 20 ms but their means differ by about 9 to 11 ms (+15.4 or +16.8 vs +6.0 ms). Cause unknown. One delay number per session or per network path may be needed (reasoned only).
 - Recorder fix before demonstration data: read the clock offset per picture and flag an unusual arrival time; prior work not read yet.
